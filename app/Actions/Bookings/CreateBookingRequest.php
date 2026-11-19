@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Actions\Bookings;
+
+use App\Models\BookingRequest;
+use App\Models\Customer;
+use App\Services\NotificationService;
+use App\Support\Idempotency;
+use Illuminate\Support\Facades\DB;
+
+final class CreateBookingRequest
+{
+    public function __construct(private readonly NotificationService $notifications) {}
+
+    public function handle(array $data): array
+    {
+        $scope = 'booking_request';
+        $key = isset($data['idempotency_key']) ? Idempotency::assertKey($data['idempotency_key']) : null;
+
+        return Idempotency::run($scope, $key, function () use ($data, $key) {
+            return DB::transaction(function () use ($data, $key) {
+                $email = $data['email'] ?? null;
+                $phone = $data['phone'] ?? null;
+
+                $customer = null;
+                if ($email) {
+                    $customer = Customer::where('email', $email)->first();
+                } elseif ($phone) {
+                    $customer = Customer::where('phone', $phone)->first();
+                }
+
+                $customer ??= Customer::create([
+                    'customer_no' => madar_unique_reference('customers', 'customer_no', 'CUS', 9),
+                    'name' => $data['contact_name'],
+                    'email' => $email,
+                    'phone' => $phone,
+                    'preferred_locale' => $data['locale'] ?? app()->getLocale(),
+                    'branch_id' => madar_current_branch_id(),
+                    'consents' => ['privacy' => (bool) ($data['consent'] ?? false)],
+                ]);
+
+                $request = BookingRequest::create([
+                    'public_reference' => madar_unique_reference('booking_requests', 'public_reference', 'REQ', 12),
+                    'customer_id' => $customer->id,
+                    'branch_id' => madar_current_branch_id(),
+                    'service_type' => $data['service_type'],
+                    'service_ref_id' => $data['service_ref_id'] ?? null,
+                    'source' => $data['source'] ?? 'website',
+                    'status' => 'new_request',
+                    'contact_snapshot' => [
+                        'name' => $data['contact_name'],
+                        'email' => $email,
+                        'phone' => $phone,
+                        'locale' => $data['locale'] ?? app()->getLocale(),
+                        'travelers' => (int) ($data['travelers_count'] ?? 1),
+                        'departure_id' => $data['departure_id'] ?? null,
+                        'notes' => $data['notes'] ?? null,
+                    ],
+                    'notes' => $data['notes'] ?? null,
+                    'idempotency_key' => $key,
+                ]);
+
+                madar_audit('booking_request.created', $request, null, $request->toArray(), 'Initial booking request received; no seats deducted.');
+
+                $this->notifications->notifyRole('Reservations Agent', 'booking_request.created', [
+                    'reference' => $request->public_reference,
+                    'service' => $request->service_type,
+                ], route('admin.requests.show', [
+                    'locale' => app()->getLocale(),
+                    'request' => $request,
+                ]));
+
+                return $request;
+            });
+        });
+    }
+}

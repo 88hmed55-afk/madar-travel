@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Http\Controllers\Public;
+
+use App\Http\Controllers\Controller;
+use App\Models\BookingRequest;
+use App\Models\OtpCode;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
+
+final class TrackController extends Controller
+{
+    public function create()
+    {
+        return view('public.track.create', [
+            'reference' => request('reference', ''),
+            'devCode' => null,
+        ]);
+    }
+
+    public function send(Request $request)
+    {
+        $data = $request->validate([
+            'reference' => ['required', 'string', 'max:32'],
+            'channel' => ['required', 'in:email,phone'],
+        ]);
+
+        $key = 'otp|'.$request->ip().'|'.$data['reference'];
+        if (RateLimiter::tooManyAttempts($key, 3)) {
+            return back()->with('error', __('messages.too_many_attempts'));
+        }
+        RateLimiter::hit($key, 600);
+
+        $bookingRequest = BookingRequest::where('public_reference', strtoupper($data['reference']))->first();
+        if (! $bookingRequest) {
+            // Generic response prevents reference enumeration.
+            return back()->with('success', __('messages.otp_sent_if_found'));
+        }
+
+        $snapshot = $bookingRequest->contact_snapshot ?? [];
+        $destination = $data['channel'] === 'email' ? ($snapshot['email'] ?? null) : ($snapshot['phone'] ?? null);
+
+        if (! $destination) {
+            return back()->with('success', __('messages.otp_sent_if_found'));
+        }
+
+        $code = (string) random_int(100000, 999999);
+        OtpCode::create([
+            'channel' => $data['channel'],
+            'destination' => $destination,
+            'purpose' => 'track',
+            'code_hash' => Hash::make($code),
+            'expires_at' => now()->addMinutes(10),
+        ]);
+
+        $request->session()->put('madar.otp_channel.'.$bookingRequest->public_reference, $data['channel']);
+
+        // No SMS/email credentials are configured by default. Never log the code.
+        Log::info('MADAR tracking OTP dispatched', [
+            'reference' => $bookingRequest->public_reference,
+            'channel' => $data['channel'],
+            'correlation' => madar_correlation(),
+        ]);
+
+        return back()->with('success', __('messages.otp_sent_if_found'))
+            ->with('reference', strtoupper($data['reference']))
+            ->with('devCode', app()->environment('local') ? $code : null);
+    }
+
+    public function verify(Request $request)
+    {
+        $data = $request->validate([
+            'reference' => ['required', 'string', 'max:32'],
+            'code' => ['required', 'string', 'size:6', 'regex:/^[0-9]{6}$/'],
+        ]);
+
+        $bookingRequest = BookingRequest::where('public_reference', strtoupper($data['reference']))->firstOrFail();
+        $snapshot = $bookingRequest->contact_snapshot ?? [];
+        $channel = $request->session()->get(
+            'madar.otp_channel.'.$bookingRequest->public_reference,
+            isset($snapshot['email']) ? 'email' : 'phone'
+        );
+        $destination = $channel === 'phone' ? ($snapshot['phone'] ?? null) : ($snapshot['email'] ?? null);
+
+        $otp = OtpCode::where('purpose', 'track')
+            ->where('channel', $channel)
+            ->where('destination', $destination)
+            ->whereNull('used_at')
+            ->where('expires_at', '>', now())
+            ->latest('id')
+            ->first();
+
+        if (! $otp || ! Hash::check($data['code'], $otp->code_hash)) {
+            $otp?->increment('attempts');
+
+            return back()->with('error', __('messages.invalid_otp'));
+        }
+
+        if ($otp->attempts >= 5) {
+            return back()->with('error', __('messages.too_many_attempts'));
+        }
+
+        $otp->update(['used_at' => now()]);
+        $request->session()->put('madar.tracked.'.$bookingRequest->public_reference, now()->toIso8601String());
+
+        return redirect()->route('track.show', $bookingRequest->public_reference);
+    }
+
+    public function show(Request $request, string $reference)
+    {
+        abort_unless($request->session()->has('madar.tracked.'.$reference), 403, __('messages.forbidden'));
+
+        $bookingRequest = BookingRequest::with(['booking'])
+            ->where('public_reference', $reference)
+            ->firstOrFail();
+
+        return view('public.track.show', ['request' => $bookingRequest]);
+    }
+}

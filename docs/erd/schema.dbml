@@ -1,0 +1,217 @@
+// MADAR logical ERD (DBML). This is a readable subset of the core workflow;
+// the complete physical schema with all indexes is in docs/DATABASE.md and
+// database/migrations/**.
+
+Table users {
+  id bigint [pk]
+  branch_id bigint [ref: > branches.id]
+  name varchar
+  email varchar [unique, not null]
+  phone varchar
+  password varchar
+  status varchar
+  two_factor_secret varchar
+  two_factor_confirmed_at timestamp
+}
+
+Table branches {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  timezone varchar
+  locale varchar
+  base_currency_id bigint [ref: > currencies.id]
+}
+
+Table customers {
+  id bigint [pk]
+  user_id bigint [ref: > users.id]
+  customer_no varchar [unique]
+  branch_id bigint [ref: > branches.id]
+  name varchar
+  email varchar
+  phone varchar
+  consents json
+}
+
+Table booking_requests {
+  id bigint [pk]
+  public_reference varchar [unique]
+  customer_id bigint [ref: > customers.id]
+  branch_id bigint [ref: > branches.id]
+  service_type varchar
+  status varchar
+  contact_snapshot json
+  idempotency_key varchar
+}
+
+Table bookings {
+  id bigint [pk]
+  booking_no varchar [unique]
+  booking_request_id bigint [ref: > booking_requests.id]
+  customer_id bigint [ref: > customers.id]
+  branch_id bigint [ref: > branches.id]
+  currency_id bigint [ref: > currencies.id]
+  status varchar
+  payment_status varchar
+  supplier_status varchar
+  subtotal decimal
+  fees decimal
+  tax decimal
+  discount decimal
+  total decimal
+  base_total decimal
+  fx_snapshot json
+  policy_snapshot json
+}
+
+Table quotes {
+  id bigint [pk]
+  booking_id bigint [ref: > bookings.id]
+  quote_no varchar [unique]
+  version int
+  currency_id bigint [ref: > currencies.id]
+  total decimal
+  fx_snapshot json
+  terms_snapshot json
+  expires_at timestamp
+  status varchar
+}
+
+Table quote_items {
+  id bigint [pk]
+  quote_id bigint [ref: > quotes.id]
+  description varchar
+  qty int
+  unit_price decimal
+  tax decimal
+  discount decimal
+  total decimal
+  service_ref varchar
+}
+
+Table payments {
+  id bigint [pk]
+  booking_id bigint [ref: > bookings.id]
+  payment_no varchar [unique]
+  method_id bigint [ref: > payment_methods.id]
+  currency_id bigint [ref: > currencies.id]
+  amount decimal
+  base_amount decimal
+  fx_snapshot json
+  status varchar
+  idempotency_key varchar
+}
+
+Table refunds {
+  id bigint [pk]
+  payment_id bigint [ref: > payments.id]
+  booking_id bigint [ref: > bookings.id]
+  refund_no varchar [unique]
+  amount decimal
+  currency_id bigint [ref: > currencies.id]
+  policy_snapshot json
+  status varchar
+}
+
+Table travel_packages {
+  id bigint [pk]
+  code varchar [unique]
+  destination_id bigint [ref: > destinations.id]
+  status varchar
+  duration_days int
+}
+
+Table destinations {
+  id bigint [pk]
+  slug varchar [unique]
+  city_id bigint [ref: > cities.id]
+  status varchar
+}
+
+Table departures {
+  id bigint [pk]
+  code varchar [unique]
+  package_id bigint [ref: > travel_packages.id]
+  starts_at timestamp
+  ends_at timestamp
+  status varchar
+  sale_open boolean
+}
+
+Table departure_inventory {
+  id bigint [pk]
+  departure_id bigint [ref: > departures.id]
+  inventory_key varchar
+  total_capacity int
+  held_count int
+  confirmed_count int
+  version int
+}
+
+Table departure_prices {
+  id bigint [pk]
+  departure_id bigint [ref: > departures.id]
+  currency_id bigint [ref: > currencies.id]
+  passenger_type varchar
+  price decimal
+  is_active boolean
+}
+
+Table seat_allocations {
+  id bigint [pk]
+  booking_id bigint [ref: > bookings.id]
+  departure_id bigint [ref: > departures.id]
+  inventory_key varchar
+  quantity int
+  status varchar
+  expires_at timestamp
+  idempotency_key varchar
+}
+
+Table inventory_movements {
+  id bigint [pk]
+  departure_id bigint [ref: > departures.id]
+  allocation_id bigint [ref: > seat_allocations.id]
+  movement_type varchar
+  quantity int
+}
+
+Table currencies {
+  id bigint [pk]
+  code varchar [unique]
+  decimal_places int
+  is_active boolean
+}
+
+Table payment_methods {
+  id bigint [pk]
+  code varchar [unique]
+  currency_id bigint [ref: > currencies.id]
+  is_active boolean
+}
+
+Table cities {
+  id bigint [pk]
+  country_id bigint [ref: > countries.id]
+  name varchar
+}
+
+Table countries {
+  id bigint [pk]
+  iso2 varchar [unique]
+  name varchar
+}
+
+Ref: users.branch_id > branches.id
+Ref: customers.user_id > users.id
+Ref: booking_requests.customer_id > customers.id
+Ref: bookings.booking_request_id > booking_requests.id
+Ref: quotes.booking_id > bookings.id
+Ref: quote_items.quote_id > quotes.id
+Ref: payments.booking_id > bookings.id
+Ref: refunds.payment_id > payments.id
+Ref: seat_allocations.booking_id > bookings.id
+Ref: seat_allocations.departure_id > departures.id
+Ref: departure_inventory.departure_id > departures.id
+Ref: departure_prices.departure_id > departures.id
