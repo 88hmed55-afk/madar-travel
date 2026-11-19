@@ -66,13 +66,15 @@
 
                 <section>
                     <h2 class="section-title mb-5">{{ __('messages.destinations.related') }}</h2>
-                    @forelse ($packages ?? [] as $package)
-                        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                        @forelse ($packages ?? [] as $package)
                             <x-package-card :package="$package" />
-                        </div>
-                    @empty
-                        <x-empty-state :message="__('messages.destinations.no_packages')" />
-                    @endforelse
+                        @empty
+                            <div class="sm:col-span-2 xl:col-span-3">
+                                <x-empty-state :message="__('messages.destinations.no_packages')" />
+                            </div>
+                        @endforelse
+                    </div>
                 </section>
 
                 @if (count($faqItems))

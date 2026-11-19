@@ -215,7 +215,7 @@
                 </div>
                 <p class="help-text">{{ __('messages.booking.draft_note') }}</p>
                 <a class="btn-primary mt-4 w-full"
-                   x-bind:href="bookingUrl + '&departure_id=' + (departureId || '') + '&travelers_count=' + travelers">
+                   x-bind:href="'{{ $bookingUrl }}' + '&departure_id=' + (departureId || '') + '&travelers_count=' + travelers">
                     {{ __('messages.common.request_booking') }}
                 </a>
                 @if (\Illuminate\Support\Facades\Route::has('contact.create'))

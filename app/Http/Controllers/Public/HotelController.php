@@ -67,6 +67,15 @@ final class HotelController extends Controller
         abort_unless($offer->status === 'quoted' && (! $offer->expires_at || $offer->expires_at->isFuture()), 404);
         $offer->load(['currency', 'supplier', 'searchRequest']);
 
-        return view('public.hotels.show', compact('offer'));
+        $profileId = data_get($offer->snapshot_redacted, 'hotel_profile_id');
+        $profile = null;
+        if ($profileId) {
+            $profile = \App\Models\HotelProfile::with(['city.country', 'coverMedia', 'translations'])->find($profileId);
+        }
+        if (! $profile) {
+            $profile = \App\Models\HotelProfile::with(['city.country', 'coverMedia', 'translations'])->where('name', $offer->property_name)->first();
+        }
+
+        return view('public.hotels.show', compact('offer', 'profile'));
     }
 }
