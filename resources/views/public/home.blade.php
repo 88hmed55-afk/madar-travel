@@ -23,35 +23,39 @@
     @endphp
 
     {{-- 01 — SIGNATURE HERO --}}
-    <section id="home" class="hero-shell" aria-labelledby="home-hero-title">
+    <section id="home" class="hero-shell relative isolate overflow-hidden text-white" aria-labelledby="home-hero-title">
         <div class="hero-media hero-scene" data-hero-parallax aria-hidden="true">
             <x-responsive-image image="hero-main" :alt="''" :priority="true"
                                 sizes="100vw" class="hero-drift" />
         </div>
         <div class="hero-overlay" aria-hidden="true"></div>
 
-        <div class="container-madar relative z-10 flex min-h-[min(880px,calc(100svh-72px))] flex-col justify-between py-12 sm:py-16 lg:py-20">
+        <div class="container-madar relative z-10 flex min-h-[min(920px,calc(100svh-72px))] flex-col justify-between py-12 sm:py-16 lg:py-20">
             <div class="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <div class="max-w-3xl lg:col-span-7">
-                    <div class="hero-step flex flex-wrap items-center gap-4" style="--hero-step: 0">
-                        <x-orbit-mark animated class="size-14 text-brass" :showNodes="true" />
-                        <div>
-                            <p class="type-meta !text-brass">{{ __('messages.hero.eyebrow') }}</p>
-                            @if ($demoMode)
-                                <span class="badge-demo mt-2 bg-ivory/15 text-ivory">{{ __('messages.common.demo') }}</span>
-                            @endif
-                        </div>
+                    {{-- High-tech luxury beacon badge --}}
+                    <div class="hero-step inline-flex items-center gap-3 rounded-full border border-accent/40 bg-carbon/80 px-4 py-2 backdrop-blur-md shadow-lg" style="--hero-step: 0">
+                        <span class="relative flex size-2.5">
+                            <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75"></span>
+                            <span class="relative inline-flex size-2.5 rounded-full bg-accent"></span>
+                        </span>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-accent">
+                            {{ __('messages.hero.eyebrow') }} · {{ __('messages.tagline') }}
+                        </p>
+                        @if ($demoMode)
+                            <span class="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-black uppercase text-accent">{{ __('messages.common.demo') }}</span>
+                        @endif
                     </div>
 
-                    <h1 id="home-hero-title" class="hero-step type-display mt-7 !text-ivory" style="--hero-step: 1">
+                    <h1 id="home-hero-title" class="hero-step type-display mt-6 !text-white leading-[1.08] tracking-tight" style="--hero-step: 1">
                         {{ __('messages.hero.title') }}
                     </h1>
 
-                    <p class="hero-step mt-6 max-w-2xl text-sm leading-relaxed text-ivory/80 sm:text-base" style="--hero-step: 2">
+                    <p class="hero-step mt-6 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base" style="--hero-step: 2">
                         {{ __('messages.hero.subtitle') }}
                     </p>
 
-                    <div class="hero-step mt-8 flex flex-wrap gap-3" style="--hero-step: 3">
+                    <div class="hero-step mt-8 flex flex-wrap gap-4" style="--hero-step: 3">
                         @if (\Illuminate\Support\Facades\Route::has('packages.index'))
                             <a href="{{ route('packages.index') }}" class="btn-primary">
                                 {{ __('messages.hero.cta') }}
@@ -59,21 +63,37 @@
                             </a>
                         @endif
                         @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
-                            <a href="{{ route('destinations.index') }}" class="btn border border-ivory/35 px-5 py-3 text-sm font-semibold text-ivory hover:border-brass hover:text-brass">
+                            <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:border-accent hover:text-accent hover:bg-white/10">
                                 {{ __('messages.hero.secondary') }}
                             </a>
                         @endif
                     </div>
 
-                    <p class="hero-step mt-6 max-w-xl text-[11px] leading-relaxed text-ivory/45" style="--hero-step: 4">
-                        {{ __('messages.hero.note') }}
-                    </p>
+                    {{-- Live Atelier Metrics Bar --}}
+                    <div class="hero-step mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4" style="--hero-step: 4">
+                        <div>
+                            <p class="font-display text-2xl font-black text-white sm:text-3xl">24+</p>
+                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.destinations.title') }}</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl font-black text-white sm:text-3xl">30+</p>
+                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.journeys.title') }}</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl font-black text-white sm:text-3xl">25+</p>
+                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.stays.title') }}</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl font-black text-accent sm:text-3xl">24/7</p>
+                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.footer.help') }}</p>
+                        </div>
+                    </div>
                 </div>
 
-                {{-- Elegant secondary search: opens into an organised panel. --}}
+                {{-- Intelligent Search Pod: opens into an organised panel --}}
                 <div class="hero-step lg:col-span-5" style="--hero-step: 4">
                     <div class="hero-panel" x-data="madarSearch('packages')">
-                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-2">
                             <div class="flex flex-1 gap-1" role="tablist" aria-label="{{ __('messages.search.title') }}">
                                 @foreach (['packages', 'flights', 'hotels'] as $tab)
                                     <button type="button" role="tab" class="search-tab"
@@ -91,8 +111,8 @@
                             </button>
                         </div>
 
-                        <div x-cloak x-show="open" x-transition.opacity.duration.200ms class="mt-3 border-t border-ivory/15 pt-3">
-                            <p class="mb-3 text-[11px] text-ivory/60">{{ __('messages.hero.search_hint') }}</p>
+                        <div x-cloak x-show="open" x-transition.opacity.duration.200ms class="mt-3 border-t border-white/15 pt-3">
+                            <p class="mb-3 px-2 text-[11px] text-white/60">{{ __('messages.hero.search_hint') }}</p>
 
                             <div class="search-panel" x-show="open && tab === 'packages'" role="tabpanel">
                                 <form method="GET" action="{{ route('packages.index') }}" class="grid gap-3 sm:grid-cols-2">
@@ -118,7 +138,7 @@
                                         </select>
                                     </div>
                                     <div class="sm:col-span-2">
-                                        <button type="submit" class="btn-secondary w-full">{{ __('messages.search.button') }}</button>
+                                        <button type="submit" class="btn-primary w-full">{{ __('messages.search.button') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -150,7 +170,7 @@
                                         <x-field name="passenger_mix[adults]" type="number" :label="__('messages.common.adults')" :value="1" min="1" required class="search-control" />
                                     </div>
                                     <div class="sm:col-span-2">
-                                        <button type="submit" class="btn-secondary w-full">{{ __('messages.search.button') }}</button>
+                                        <button type="submit" class="btn-primary w-full">{{ __('messages.search.button') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -172,7 +192,7 @@
                                     <x-field name="rooms_count" type="number" :label="__('messages.search.rooms')" :value="1" min="1" required class="search-control" />
                                     <x-field name="guest_mix[adults]" type="number" :label="__('messages.common.adults')" :value="2" min="1" required class="search-control" />
                                     <div class="sm:col-span-2">
-                                        <button type="submit" class="btn-secondary w-full">{{ __('messages.search.button') }}</button>
+                                        <button type="submit" class="btn-primary w-full">{{ __('messages.search.button') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -181,10 +201,10 @@
                 </div>
             </div>
 
-            <div class="hero-step mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-ivory/15 pt-6" style="--hero-step: 5">
-                <p class="type-meta !text-ivory/45">{{ __('messages.hero.scroll') }}</p>
-                <x-orbit-rule class="max-w-xs flex-1 opacity-40" />
-                <p class="type-meta !text-brass">MADAR — 01</p>
+            <div class="hero-step mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6" style="--hero-step: 5">
+                <p class="type-meta !text-white/50">{{ __('messages.hero.scroll') }}</p>
+                <x-orbit-rule class="max-w-xs flex-1 opacity-50" />
+                <p class="type-meta !text-accent">MADAR ATELIER — 01</p>
             </div>
         </div>
     </section>
@@ -202,7 +222,7 @@
                                :actionLabel="__('messages.common.view_all')" />
 
             @if ($destinations->count() > 0)
-                <div class="grid gap-3 lg:grid-cols-12">
+                <div class="grid gap-4 lg:grid-cols-12">
                     @if ($destinations->get(0))
                         <div class="reveal lg:col-span-7">
                             <x-destination-card :destination="$destinations->get(0)"
@@ -210,7 +230,7 @@
                                                 variant="tall" />
                         </div>
                     @endif
-                    <div class="grid gap-3 sm:grid-cols-2 lg:col-span-5">
+                    <div class="grid gap-4 sm:grid-cols-2 lg:col-span-5">
                         @foreach ($destinations->slice(1, 2) as $destination)
                             <div class="reveal" style="--stagger-index: {{ $loop->index }}">
                                 <x-destination-card :destination="$destination"
@@ -220,7 +240,7 @@
                         @endforeach
                     </div>
                 </div>
-                <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                     @foreach ($destinations->slice(3, 6) as $destination)
                         <div class="reveal" style="--stagger-index: {{ $loop->index }}">
                             <x-destination-card :destination="$destination" variant="compact" />
@@ -237,64 +257,63 @@
     </div>
 
     {{-- 03 — DISCOVER BY MOOD (MADAR ORBIT, DB-linked) --}}
-    <section id="discover-mood" class="editorial-section relative overflow-hidden bg-forest text-ivory" aria-labelledby="mood-title">
-        <div class="pointer-events-none absolute -end-40 -top-40 size-[36rem] rounded-full border border-brass/10" aria-hidden="true"></div>
+    <section id="discover-mood" class="editorial-section relative overflow-hidden bg-carbon text-white border-y border-border-card" aria-labelledby="mood-title">
+        <div class="pointer-events-none absolute -end-40 -top-40 size-[36rem] rounded-full border border-accent/15" aria-hidden="true"></div>
         <div class="container-madar relative">
             <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-7">
-                    <span class="section-index !text-brass">03</span>
-                    <p class="eyebrow mt-3 !text-brass">{{ __('messages.mood.eyebrow') }}</p>
-                    <h2 id="mood-title" class="type-editorial mt-2 !text-ivory">{{ __('messages.mood.title') }}</h2>
+                    <span class="section-index !text-accent">03</span>
+                    <p class="eyebrow mt-3 !text-accent">{{ __('messages.mood.eyebrow') }}</p>
+                    <h2 id="mood-title" class="type-editorial mt-2 !text-white">{{ __('messages.mood.title') }}</h2>
                 </div>
-                <p class="section-lede !text-ivory/65 lg:col-span-5">{{ __('messages.mood.subtitle') }}</p>
+                <p class="section-lede !text-white/70 lg:col-span-5">{{ __('messages.mood.subtitle') }}</p>
             </div>
 
             @if (count($moods ?? []) > 0)
                 <div class="mt-10" x-data="madarMood('{{ $moods[0]['slug'] }}')">
-                    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-7">
+                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
                         @foreach ($moods as $mood)
                             <button type="button"
-                                    class="mood-tile group aspect-[3/4] text-start sm:aspect-[4/5]"
+                                    class="mood-tile group aspect-[3/4] text-start sm:aspect-[4/5] cursor-pointer"
                                     x-on:click="select('{{ $mood['slug'] }}')"
                                     x-bind:aria-pressed="mood === '{{ $mood['slug'] }}' ? 'true' : 'false'"
-                                    x-bind:class="mood === '{{ $mood['slug'] }}' ? 'ring-2 ring-brass ring-offset-2 ring-offset-forest' : ''">
+                                    x-bind:class="mood === '{{ $mood['slug'] }}' ? 'ring-2 ring-accent ring-offset-2 ring-offset-carbon' : 'opacity-85 hover:opacity-100'">
                                 <x-responsive-image :image="$mood['image']"
                                                     :alt="__('messages.mood.'.$mood['slug'])"
                                                     sizes="(max-width: 640px) 50vw, 14vw"
                                                     class="size-full" />
                                 <span class="absolute inset-x-0 bottom-0 z-10 p-3 sm:p-4">
-                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-brass">0{{ $loop->iteration }}</span>
-                                    <span class="mt-1 block text-xs font-bold leading-tight text-ivory sm:text-sm">{{ __('messages.mood.'.$mood['slug']) }}</span>
+                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-accent">0{{ $loop->iteration }}</span>
+                                    <span class="mt-1 block text-xs font-bold leading-tight text-white sm:text-sm">{{ __('messages.mood.'.$mood['slug']) }}</span>
                                 </span>
                             </button>
                         @endforeach
                     </div>
 
-                    <p class="mt-5 text-[11px] text-ivory/50">{{ __('messages.mood.hint') }}</p>
+                    <p class="mt-5 text-[11px] text-white/50">{{ __('messages.mood.hint') }}</p>
 
-                    <div class="mt-5 grid gap-4 border-t border-ivory/15 pt-6 lg:grid-cols-12 lg:items-center">
+                    <div class="mt-6 glass-panel p-6 border-border-card">
                         @foreach ($moods as $mood)
                             @php
                                 $moodPackage = $mood['package'];
                                 $moodSlug = madar_field($moodPackage, 'slug', app()->getLocale(), (string) $moodPackage->slug);
                             @endphp
                             <div x-cloak x-show="mood === '{{ $mood['slug'] }}'"
-                                 x-transition.opacity.duration.200ms
-                                 class="lg:col-span-12">
+                                 x-transition.opacity.duration.200ms>
                                 <div class="grid gap-5 md:grid-cols-12 md:items-center">
                                     <div class="md:col-span-3">
-                                        <p class="type-meta !text-brass">{{ __('messages.mood.'.$mood['slug']) }}</p>
-                                        <p class="mt-2 text-xs text-ivory/60">{{ __('messages.mood.'.$mood['slug'].'.text') }}</p>
-                                        <p class="mt-3 text-[11px] text-ivory/45">{{ $mood['count'] }} {{ __('messages.mood.count') }}</p>
+                                        <p class="type-meta !text-accent">{{ __('messages.mood.'.$mood['slug']) }}</p>
+                                        <p class="mt-1.5 text-xs text-white/70">{{ __('messages.mood.'.$mood['slug'].'.text') }}</p>
+                                        <p class="mt-2 text-[11px] text-white/50">{{ $mood['count'] }} {{ __('messages.mood.count') }}</p>
                                     </div>
                                     <div class="md:col-span-6">
-                                        <p class="type-card !text-ivory">{{ madar_field($moodPackage, 'title') }}</p>
+                                        <p class="type-card !text-white text-lg font-bold">{{ madar_field($moodPackage, 'title') }}</p>
                                         @if ($moodPackage->destination)
-                                            <p class="mt-1 text-xs text-ivory/55">{{ madar_field($moodPackage->destination, 'title') }}</p>
+                                            <p class="mt-1 text-xs text-accent">{{ madar_field($moodPackage->destination, 'title') }}</p>
                                         @endif
                                     </div>
                                     <div class="md:col-span-3 md:text-end">
-                                        <a href="{{ route('packages.show', $moodSlug) }}" class="btn-accent btn-sm">
+                                        <a href="{{ route('packages.show', $moodSlug) }}" class="btn-primary btn-sm">
                                             {{ __('messages.mood.open') }}
                                             <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                         </a>
@@ -305,7 +324,7 @@
                     </div>
                 </div>
             @else
-                <p class="mt-8 text-ivory/60">{{ __('messages.home.empty') }}</p>
+                <p class="mt-8 text-white/60">{{ __('messages.home.empty') }}</p>
             @endif
         </div>
     </section>
@@ -321,28 +340,28 @@
                     <p class="section-lede">{{ __('messages.journeys.subtitle') }}</p>
                 </div>
                 @if (\Illuminate\Support\Facades\Route::has('packages.index'))
-                    <a href="{{ route('packages.index') }}" class="link shrink-0 text-sm">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('packages.index') }}" class="link shrink-0 text-sm font-bold">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
                 @endif
             </div>
 
             @if ($journeys->count() > 0)
                 @php $feature = $journeys->first(); @endphp
-                <div class="journey-feature mt-10 lg:grid-cols-12">
+                <div class="journey-feature mt-10 lg:grid-cols-12 overflow-hidden rounded-2xl border border-border-card shadow-lg">
                     <div class="relative aspect-[4/3] bg-sand reveal-image lg:col-span-7 lg:aspect-auto lg:min-h-[520px]" data-image-skeleton>
                         <x-responsive-image :image="$feature->media?->first()?->media ?? $feature->destination?->coverMedia ?? null"
                                             :alt="madar_field($feature, 'title')"
                                             sizes="(max-width: 1024px) 100vw, 58vw"
-                                            class="size-full" />
+                                            class="size-full object-cover" />
                     </div>
-                    <div class="relative z-10 flex flex-col justify-center bg-obsidian p-7 text-ivory sm:p-10 lg:col-span-6 lg:-ms-16 lg:my-10 lg:p-12">
-                        <p class="type-meta !text-brass">{{ __('messages.journeys.feature_label') }} · 01</p>
-                        <h3 class="type-editorial mt-4 !text-ivory">{{ madar_field($feature, 'title') }}</h3>
-                        <p class="mt-4 text-sm leading-relaxed text-ivory/65">{{ madar_field($feature, 'summary', app()->getLocale(), '') }}</p>
-                        <div class="mt-6 flex flex-wrap items-center gap-3 text-[11px] text-ivory/60">
+                    <div class="relative z-10 flex flex-col justify-center bg-carbon p-7 text-white sm:p-10 lg:col-span-5 lg:p-12">
+                        <p class="type-meta !text-accent">{{ __('messages.journeys.feature_label') }} · 01</p>
+                        <h3 class="type-editorial mt-4 !text-white">{{ madar_field($feature, 'title') }}</h3>
+                        <p class="mt-4 text-sm leading-relaxed text-white/70">{{ madar_field($feature, 'summary', app()->getLocale(), '') }}</p>
+                        <div class="mt-6 flex flex-wrap items-center gap-3 text-[11px] text-white/60">
                             @if ($feature->destination)
-                                <span class="chip !border-ivory/20 !text-ivory/70">{{ madar_field($feature->destination, 'title') }}</span>
+                                <span class="chip !border-white/20 !bg-white/10 !text-white">{{ madar_field($feature->destination, 'title') }}</span>
                             @endif
-                            <span class="chip !border-ivory/20 !text-ivory/70">{{ $feature->duration_days }} {{ __('messages.common.days') }}</span>
+                            <span class="chip !border-white/20 !bg-white/10 !text-white">{{ $feature->duration_days }} {{ __('messages.common.days') }}</span>
                         </div>
                         <a href="{{ route('packages.show', madar_field($feature, 'slug', app()->getLocale(), (string) $feature->slug)) }}"
                            class="btn-primary mt-8 self-start">{{ __('messages.journeys.detail') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
@@ -350,13 +369,13 @@
                 </div>
 
                 @if ($journeys->count() > 1)
-                    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($journeys->slice(1, 3) as $package)
                             <x-package-card :package="$package" :variant="$loop->first ? 'wide' : 'standard'" />
                         @endforeach
                     </div>
                     @if ($journeys->count() > 4)
-                        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                        <div class="mt-5 grid gap-5 sm:grid-cols-2">
                             @foreach ($journeys->slice(4, 2) as $package)
                                 <x-package-card :package="$package" variant="standard" />
                             @endforeach
@@ -370,7 +389,7 @@
     </div>
 
     {{-- 05 — EXCEPTIONAL STAYS --}}
-    <section id="exceptional-stays" class="editorial-section bg-sand/40" aria-labelledby="stays-title">
+    <section id="exceptional-stays" class="editorial-section bg-surface/50 border-y border-border-card" aria-labelledby="stays-title">
         <div class="container-madar">
             <span class="section-index">05</span>
             <x-section-heading :title="__('messages.stays.title')"
@@ -380,48 +399,56 @@
 
             @if ($stays->count() > 0)
                 @php $leadStay = $stays->first(); @endphp
-                <div class="grid gap-6 lg:grid-cols-12">
+                <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
                     <div class="reveal-image lg:col-span-6">
-                        <div class="frame frame-shadow aspect-[4/5] sm:aspect-[4/3]">
+                        <div class="frame frame-shadow aspect-[4/5] sm:aspect-[4/3] rounded-2xl overflow-hidden border border-border-card shadow-xl">
                             <x-responsive-image :image="$leadStay->coverMedia ?? null"
                                                 :alt="madar_field($leadStay, 'name')"
                                                 sizes="(max-width: 1024px) 100vw, 50vw"
-                                                class="size-full" />
+                                                class="size-full object-cover" />
                         </div>
                     </div>
                     <div class="lg:col-span-6">
-                        <div class="border-b border-obsidian/10 pb-5">
-                            <p class="type-meta !text-brass">{{ __('messages.stays.eyebrow') }}</p>
-                            <h3 class="type-section mt-2">{{ madar_field($leadStay, 'name') }}</h3>
+                        <div class="border-b border-border-card pb-5">
+                            <div class="flex items-center gap-2 text-accent">
+                                @for ($s = 0; $s < 5; $s++)
+                                    <svg class="size-4 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                @endfor
+                                <span class="ms-1 text-xs font-bold">{{ __('messages.stays.eyebrow') }}</span>
+                            </div>
+                            <h3 class="type-section mt-2 text-heading">{{ madar_field($leadStay, 'name') }}</h3>
                             @if ($leadStay->city)
-                                <p class="muted mt-2 text-xs">{{ madar_field($leadStay->city, 'name') }}</p>
+                                <p class="muted mt-2 text-xs flex items-center gap-1.5">
+                                    <svg class="size-3 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                    {{ madar_field($leadStay->city, 'name') }}
+                                </p>
                             @endif
                             <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
                                 <x-price :amount="$leadStay->price_from" :currency="$leadStay->currency?->code ?? config('madar.base_currency', 'YER')" />
                                 @if ($leadStay->offer && \Illuminate\Support\Facades\Route::has('hotels.show'))
-                                    <a href="{{ route('hotels.show', $leadStay->offer->id) }}" class="btn-forest btn-sm">{{ __('messages.cta.stay') }}</a>
+                                    <a href="{{ route('hotels.show', $leadStay->offer->id) }}" class="btn-primary btn-sm">{{ __('messages.cta.stay') }}</a>
                                 @endif
                             </div>
                         </div>
 
-                        <ul class="divide-y divide-obsidian/10">
+                        <ul class="divide-y divide-border-subtle">
                             @foreach ($stays->slice(1, 4) as $stay)
                                 @php
                                     $stayCurrency = $stay->currency?->code ?: config('madar.base_currency', 'YER');
                                     $stayOffer = $stay->offer ?? null;
                                 @endphp
                                 <li class="group flex items-center gap-4 py-4 reveal" style="--stagger-index: {{ $loop->index }}">
-                                    <div class="size-20 shrink-0 overflow-hidden bg-sand frame sm:size-24">
+                                    <div class="size-20 shrink-0 overflow-hidden bg-sand rounded-xl border border-border-card sm:size-24">
                                         <x-responsive-image :image="$stay->coverMedia ?? null"
                                                             :alt="madar_field($stay, 'name')"
                                                             sizes="96px"
-                                                            class="size-full" />
+                                                            class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
                                     </div>
                                     <div class="min-w-0 flex-1">
                                         @if ($stay->city)
-                                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-forest">{{ madar_field($stay->city, 'name') }}</p>
+                                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{{ madar_field($stay->city, 'name') }}</p>
                                         @endif
-                                        <p class="type-card mt-1 truncate">{{ madar_field($stay, 'name') }}</p>
+                                        <p class="type-card mt-1 truncate text-heading group-hover:text-accent transition-colors duration-200">{{ madar_field($stay, 'name') }}</p>
                                         <div class="mt-1 flex items-center gap-2">
                                             <x-price :amount="$stay->price_from" :currency="$stayCurrency" />
                                             <span class="text-[10px] text-muted">{{ __('messages.common.per_night') }}</span>
@@ -456,15 +483,15 @@
                                class="!mt-3" />
 
             @if (($services ?? collect())->count() > 0)
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($services as $service)
                         @php
                             $serviceDescription = madar_field($service, 'description', app()->getLocale(), '');
                             $icon = $serviceIcons[$loop->index % count($serviceIcons)];
                         @endphp
-                        <article class="service-tile reveal" style="--stagger-index: {{ $loop->index }}">
-                            <span class="inline-flex size-9 items-center justify-center text-forest" aria-hidden="true">
-                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                        <article class="card p-6 reveal hover:border-accent hover:-translate-y-1 transition-all duration-300" style="--stagger-index: {{ $loop->index }}">
+                            <span class="inline-flex size-11 items-center justify-center rounded-xl bg-accent/15 text-accent shadow-sm" aria-hidden="true">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                                     @if ($icon === 'visa')
                                         <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h10M16 9.5c1.6 0 2.8 1.1 2.8 2.5s-1.2 2.5-2.8 2.5h-1v-5h1Z"/>
                                     @elseif ($icon === 'car')
@@ -480,12 +507,12 @@
                                     @endif
                                 </svg>
                             </span>
-                            <h3 class="type-card mt-4">{{ madar_field($service, 'name') }}</h3>
+                            <h3 class="type-card mt-4 text-heading">{{ madar_field($service, 'name') }}</h3>
                             @if ($serviceDescription !== '')
-                                <p class="muted mt-2 line-clamp-3 text-xs">{{ $serviceDescription }}</p>
+                                <p class="muted mt-2 line-clamp-3 text-xs leading-relaxed">{{ $serviceDescription }}</p>
                             @endif
                             @if (($service->default_fee ?? null) !== null)
-                                <div class="mt-4 border-t border-obsidian/10 pt-4">
+                                <div class="mt-4 border-t border-border-card pt-4">
                                     <x-price :amount="$service->default_fee" :currency="$service->currency?->code" />
                                 </div>
                             @endif
@@ -495,31 +522,36 @@
             @endif
 
             @if (($flightRoutes ?? collect())->count() > 0)
-                <div class="mt-10 border-t border-obsidian/10 pt-8">
+                <div class="mt-12 border-t border-border-card pt-8">
                     <div class="flex flex-wrap items-end justify-between gap-4">
                         <div>
-                            <p class="type-meta !text-brass">{{ __('messages.way.flights.title') }}</p>
-                            <p class="muted mt-2 max-w-2xl text-xs">{{ __('messages.way.flights.text') }}</p>
+                            <p class="type-meta !text-accent">{{ __('messages.way.flights.title') }}</p>
+                            <p class="muted mt-1 max-w-2xl text-xs">{{ __('messages.way.flights.text') }}</p>
                         </div>
                         @if (\Illuminate\Support\Facades\Route::has('flights.search'))
-                            <a href="{{ route('flights.search') }}" class="link text-sm">{{ __('messages.search.tab.flights') }} <span aria-hidden="true">&rarr;</span></a>
+                            <a href="{{ route('flights.search') }}" class="link text-sm font-bold">{{ __('messages.search.tab.flights') }} <span aria-hidden="true">&rarr;</span></a>
                         @endif
                     </div>
-                    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         @foreach ($flightRoutes as $route)
                             @php
                                 $originLabel = app()->getLocale() === 'ar' ? ($route->origin_ar ?: $route->origin) : ($route->origin_en ?: $route->origin);
                                 $destinationLabel = app()->getLocale() === 'ar' ? ($route->destination_ar ?: $route->destination) : ($route->destination_en ?: $route->destination);
                             @endphp
-                            <div class="border border-obsidian/10 bg-surface p-4 reveal" style="border-radius: var(--radius-card); --stagger-index: {{ $loop->index }}">
-                                <p class="font-display text-base font-semibold text-primary">{{ $originLabel }}</p>
-                                <div class="my-2 flex items-center gap-2 text-forest" aria-hidden="true">
-                                    <span class="h-px flex-1 bg-brass/50"></span>
-                                    <svg class="size-4 flip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                                    <span class="h-px flex-1 bg-brass/50"></span>
+                            <div class="card p-5 reveal hover:border-accent hover:-translate-y-1 transition-all duration-300" style="--stagger-index: {{ $loop->index }}">
+                                <div class="flex items-center justify-between">
+                                    <span class="rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-accent">{{ $route->carrier }}</span>
+                                    <span class="text-[10px] font-mono text-muted">{{ $route->flight_no }}</span>
                                 </div>
-                                <p class="font-display text-base font-semibold text-primary">{{ $destinationLabel }}</p>
-                                <p class="mt-3 text-[10px] text-muted">{{ $route->carrier }} · {{ $route->flight_no }}</p>
+                                <div class="mt-4 flex items-center justify-between gap-3">
+                                    <p class="font-display text-base font-bold text-heading">{{ $originLabel }}</p>
+                                    <div class="flex flex-1 items-center gap-1.5 text-accent" aria-hidden="true">
+                                        <span class="h-px flex-1 bg-accent/40"></span>
+                                        <svg class="size-4 flip-icon" viewBox="0 0 24 24" fill="currentColor"><path d="m3 14 8-2 3-7 2 1-1.5 6.5 5 1.5v2l-5.5-.5L11 19l-2-.5 1-4.5-7 1Z"/></svg>
+                                        <span class="h-px flex-1 bg-accent/40"></span>
+                                    </div>
+                                    <p class="font-display text-base font-bold text-heading">{{ $destinationLabel }}</p>
+                                </div>
                             </div>
                         @endforeach
                     </div>
@@ -530,24 +562,24 @@
     </div>
 
     {{-- 07 — WHY MADAR --}}
-    <section id="why-madar" class="editorial-section bg-obsidian text-ivory" aria-labelledby="why-title">
-        <div class="container-madar grid gap-12 lg:grid-cols-12">
+    <section id="why-madar" class="editorial-section bg-carbon text-white border-y border-border-card" aria-labelledby="why-title">
+        <div class="container-madar grid gap-12 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-5">
-                <span class="section-index !text-brass">07</span>
-                <p class="eyebrow mt-6 !text-brass">{{ __('messages.why.eyebrow') }}</p>
-                <h2 id="why-title" class="type-editorial mt-3 !text-ivory">{{ __('messages.why.title') }}</h2>
-                <p class="mt-5 max-w-lg text-sm leading-relaxed text-ivory/60">{{ __('messages.why.subtitle') }}</p>
-                <x-orbit-mark class="mt-10 size-24 text-brass/70" />
+                <span class="section-index !text-accent">07</span>
+                <p class="eyebrow mt-6 !text-accent">{{ __('messages.why.eyebrow') }}</p>
+                <h2 id="why-title" class="type-editorial mt-3 !text-white">{{ __('messages.why.title') }}</h2>
+                <p class="mt-5 max-w-lg text-sm leading-relaxed text-white/70">{{ __('messages.why.subtitle') }}</p>
+                <x-orbit-mark class="mt-10 size-24 text-accent/80" />
             </div>
             <div class="lg:col-span-7">
-                <ul class="divide-y divide-ivory/10 border-y border-ivory/10">
+                <ul class="divide-y divide-white/10 border-y border-white/10">
                     @foreach ($whyIcons as $index => $icon)
                         @php $number = $loop->iteration; @endphp
                         <li class="grid gap-4 py-6 reveal sm:grid-cols-12 sm:items-start" style="--stagger-index: {{ $index }}">
-                            <span class="type-meta !text-brass sm:col-span-2">0{{ $number }}</span>
+                            <span class="type-meta !text-accent sm:col-span-2">0{{ $number }}</span>
                             <div class="sm:col-span-10">
-                                <h3 class="type-card !text-ivory">{{ __('messages.home.why.'.$number.'.title') }}</h3>
-                                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/55">{{ __('messages.home.why.'.$number.'.text') }}</p>
+                                <h3 class="type-card !text-white">{{ __('messages.home.why.'.$number.'.title') }}</h3>
+                                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-white/60">{{ __('messages.home.why.'.$number.'.text') }}</p>
                             </div>
                         </li>
                     @endforeach
@@ -568,9 +600,9 @@
             <div class="process-rail mt-14">
                 @for ($i = 1; $i <= 4; $i++)
                     <article class="process-step text-center reveal" style="--stagger-index: {{ $i }}">
-                        <div class="mx-auto flex size-10 items-center justify-center border border-brass/50 bg-ivory text-xs font-bold text-forest" style="border-radius: 50%">0{{ $i }}</div>
-                        <h3 class="type-card mt-6">{{ __('messages.process.'.$i.'.title') }}</h3>
-                        <p class="muted mx-auto mt-2 max-w-xs text-xs">{{ __('messages.process.'.$i.'.text') }}</p>
+                        <div class="mx-auto flex size-12 items-center justify-center border-2 border-accent bg-carbon text-sm font-black text-accent shadow-md" style="border-radius: 50%">0{{ $i }}</div>
+                        <h3 class="type-card mt-6 text-heading">{{ __('messages.process.'.$i.'.title') }}</h3>
+                        <p class="muted mx-auto mt-2 max-w-xs text-xs leading-relaxed">{{ __('messages.process.'.$i.'.text') }}</p>
                     </article>
                 @endfor
             </div>
@@ -586,7 +618,7 @@
                                    route="offers.index"
                                    :actionLabel="__('messages.common.view_all')"
                                    class="!mt-3" />
-                <div class="mt-8 grid gap-4 md:grid-cols-12">
+                <div class="mt-8 grid gap-5 md:grid-cols-12">
                     @foreach ($activeOffers as $coupon)
                         <div class="reveal {{ $loop->first ? 'md:col-span-6' : 'md:col-span-3' }}" style="--stagger-index: {{ $loop->index }}">
                             <x-offer-card :coupon="$coupon" />
@@ -598,9 +630,9 @@
     </div>
 
     {{-- 10 — TRAVEL STORIES --}}
-    <section id="travel-stories" class="editorial-section bg-obsidian text-ivory" aria-labelledby="stories-title">
+    <section id="travel-stories" class="editorial-section bg-carbon text-white border-y border-border-card" aria-labelledby="stories-title">
         <div class="container-madar">
-            <span class="section-index !text-brass">10</span>
+            <span class="section-index !text-accent">10</span>
             <x-section-heading :title="__('messages.stories.title')"
                                :subtitle="__('messages.stories.subtitle')"
                                :eyebrow="__('messages.stories.eyebrow')"
@@ -608,34 +640,34 @@
                                class="!mt-3" />
 
             @if ($stories->count() > 0)
-                <div class="mt-10 grid gap-6 lg:grid-cols-12">
+                <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
                     @if ($stories->get(0))
                         <article class="group lg:col-span-7">
                             <a href="{{ route('blog.show', madar_field($stories->get(0), 'slug', app()->getLocale(), (string) $stories->get(0)->slug)) }}" class="block">
-                                <div class="frame frame-shadow aspect-[16/10] reveal-image" data-image-skeleton>
+                                <div class="frame frame-shadow aspect-[16/10] reveal-image rounded-2xl overflow-hidden border border-border-card" data-image-skeleton>
                                     <x-responsive-image :image="$stories->get(0)->coverMedia ?? 'hero-secondary'"
                                                         :alt="madar_field($stories->get(0), 'title')"
                                                         sizes="(max-width: 1024px) 100vw, 58vw"
-                                                        class="size-full transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none" />
+                                                        class="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none" />
                                 </div>
-                                <p class="type-meta mt-5 !text-brass">{{ __('messages.stories.eyebrow') }}</p>
-                                <h3 class="type-editorial mt-2 !text-ivory">{{ madar_field($stories->get(0), 'title') }}</h3>
+                                <p class="type-meta mt-5 !text-accent">{{ __('messages.stories.eyebrow') }}</p>
+                                <h3 class="type-editorial mt-2 !text-white group-hover:text-accent transition-colors duration-200">{{ madar_field($stories->get(0), 'title') }}</h3>
                             </a>
                         </article>
                     @endif
-                    <div class="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-5">
+                    <div class="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
                         @foreach ($stories->slice(1, 3) as $post)
                             <a href="{{ route('blog.show', madar_field($post, 'slug', app()->getLocale(), (string) $post->slug)) }}"
                                class="group flex items-center gap-4 py-5 reveal" style="--stagger-index: {{ $loop->index }}">
-                                <div class="size-24 shrink-0 overflow-hidden bg-sand frame">
+                                <div class="size-24 shrink-0 overflow-hidden bg-sand rounded-xl border border-border-card">
                                     <x-responsive-image :image="$post->coverMedia ?? 'blog-travel-planning'"
                                                         :alt="madar_field($post, 'title')"
                                                         sizes="96px"
-                                                        class="size-full" />
+                                                        class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="type-card !text-ivory group-hover:!text-brass">{{ madar_field($post, 'title') }}</p>
-                                    <span class="mt-2 inline-flex items-center gap-1 text-[11px] text-ivory/45">
+                                    <p class="type-card !text-white group-hover:!text-accent transition-colors duration-200">{{ madar_field($post, 'title') }}</p>
+                                    <span class="mt-2 inline-flex items-center gap-1 text-[11px] text-white/50 group-hover:text-accent">
                                         {{ __('messages.common.read_more') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                     </span>
                                 </div>
@@ -656,21 +688,27 @@
                                    :subtitle="__('messages.experiences.subtitle')"
                                    :eyebrow="__('messages.experiences.eyebrow')"
                                    class="!mt-3" />
-                <div class="mt-10 grid gap-4 lg:grid-cols-3">
+                <div class="mt-10 grid gap-6 lg:grid-cols-3">
                     @foreach ($testimonials as $testimonial)
-                        <figure class="testimonial-card reveal" style="--stagger-index: {{ $loop->index }}">
-                            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-                            <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-body">
-                                {{ madar_field($testimonial, 'quote', app()->getLocale(), '') }}
-                            </blockquote>
-                            <figcaption class="mt-6 flex items-center gap-3 border-t border-obsidian/10 pt-4">
-                                <span class="inline-flex size-9 items-center justify-center bg-forest/10 text-sm font-bold text-forest" aria-hidden="true">
+                        <figure class="card p-6 sm:p-8 reveal flex flex-col justify-between hover:border-accent hover:-translate-y-1 transition-all duration-300" style="--stagger-index: {{ $loop->index }}">
+                            <div>
+                                <div class="flex items-center gap-1 text-accent mb-4">
+                                    @for ($st = 0; $st < 5; $st++)
+                                        <svg class="size-4 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    @endfor
+                                </div>
+                                <blockquote class="text-sm leading-relaxed text-body">
+                                    &ldquo;{{ madar_field($testimonial, 'quote', app()->getLocale(), '') }}&rdquo;
+                                </blockquote>
+                            </div>
+                            <figcaption class="mt-6 flex items-center gap-3 border-t border-border-card pt-4">
+                                <span class="inline-flex size-10 items-center justify-center rounded-full bg-accent/15 text-sm font-bold text-accent shadow-sm" aria-hidden="true">
                                     {{ mb_substr(madar_field($testimonial, 'name'), 0, 1) }}
                                 </span>
-                                <span>
-                                    <span class="block text-sm font-bold text-primary">{{ madar_field($testimonial, 'name') }}</span>
+                                <div>
+                                    <span class="block text-sm font-bold text-heading">{{ madar_field($testimonial, 'name') }}</span>
                                     <span class="block text-[11px] text-muted">{{ madar_field($testimonial, 'role', app()->getLocale(), '') }}</span>
-                                </span>
+                                </div>
                             </figcaption>
                         </figure>
                     @endforeach
@@ -679,40 +717,40 @@
             </section>
         @endif
 
-    {{-- 12 — PERSONALIZED TRIP REQUEST --}}
-    <section id="personalized-request" class="relative overflow-hidden bg-obsidian py-16 text-ivory sm:py-24" aria-labelledby="trip-title">
-        <div class="pointer-events-none absolute inset-y-0 end-0 hidden w-1/3 opacity-30 lg:block" aria-hidden="true">
-            <x-responsive-image image="hero-cta" :alt="''" sizes="33vw" class="size-full object-cover" />
-        </div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent [dir=rtl]:bg-gradient-to-l lg:bg-none" aria-hidden="true"></div>
-        <div class="container-madar relative grid gap-10 lg:grid-cols-12">
-            <div class="lg:col-span-7">
-                <span class="section-index !text-brass">12</span>
-                <p class="eyebrow mt-6 !text-brass">{{ __('messages.trip.eyebrow') }}</p>
-                <h2 id="trip-title" class="type-editorial mt-3 !text-ivory">{{ __('messages.trip.title') }}</h2>
-                <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ivory/65">{{ __('messages.trip.subtitle') }}</p>
-                <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-                    @foreach (['bullet1', 'bullet2', 'bullet3'] as $bullet)
-                        <li class="flex items-start gap-2 text-xs text-ivory/65">
-                            <svg class="mt-0.5 size-4 shrink-0 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                            {{ __('messages.trip.'.$bullet) }}
-                        </li>
-                    @endforeach
-                </ul>
-                <div class="mt-9 flex flex-wrap gap-3">
-                    @if (\Illuminate\Support\Facades\Route::has('contact.create'))
-                        <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.cta.quote') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
-                    @endif
-                    @if (\Illuminate\Support\Facades\Route::has('track.create'))
-                        <a href="{{ route('track.create') }}" class="btn border border-ivory/30 px-5 py-3 text-sm font-semibold text-ivory hover:border-brass hover:text-brass">{{ __('messages.cta.track') }}</a>
-                    @endif
+        {{-- 12 — PERSONALIZED TRIP REQUEST --}}
+        <section id="personalized-request" class="relative overflow-hidden bg-carbon py-16 text-white rounded-3xl border border-border-card sm:py-24 my-12" aria-labelledby="trip-title">
+            <div class="pointer-events-none absolute inset-y-0 end-0 hidden w-1/3 opacity-30 lg:block" aria-hidden="true">
+                <x-responsive-image image="hero-cta" :alt="''" sizes="33vw" class="size-full object-cover" />
+            </div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-carbon via-carbon/90 to-transparent [dir=rtl]:bg-gradient-to-l lg:bg-none" aria-hidden="true"></div>
+            <div class="container-madar relative grid gap-10 lg:grid-cols-12">
+                <div class="lg:col-span-7">
+                    <span class="section-index !text-accent">12</span>
+                    <p class="eyebrow mt-6 !text-accent">{{ __('messages.trip.eyebrow') }}</p>
+                    <h2 id="trip-title" class="type-editorial mt-3 !text-white">{{ __('messages.trip.title') }}</h2>
+                    <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/75">{{ __('messages.trip.subtitle') }}</p>
+                    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+                        @foreach (['bullet1', 'bullet2', 'bullet3'] as $bullet)
+                            <li class="flex items-start gap-2.5 text-xs text-white/75">
+                                <svg class="mt-0.5 size-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                                {{ __('messages.trip.'.$bullet) }}
+                            </li>
+                        @endforeach
+                    </ul>
+                    <div class="mt-9 flex flex-wrap gap-4">
+                        @if (\Illuminate\Support\Facades\Route::has('contact.create'))
+                            <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.cta.quote') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
+                        @endif
+                        @if (\Illuminate\Support\Facades\Route::has('track.create'))
+                            <a href="{{ route('track.create') }}" class="btn border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm hover:border-accent hover:text-accent">{{ __('messages.cta.track') }}</a>
+                        @endif
+                    </div>
+                </div>
+                <div class="hidden items-center justify-center lg:col-span-5 lg:flex">
+                    <x-orbit-mark animated class="size-72 text-accent/60" />
                 </div>
             </div>
-            <div class="hidden items-center justify-center lg:col-span-5 lg:flex">
-                <x-orbit-mark animated class="size-72 text-brass/50" />
-            </div>
-        </div>
-    </section>
+        </section>
 
         {{-- 13 — EDITORIAL JOURNAL --}}
         @if ($stories->count() > 0)
@@ -724,14 +762,14 @@
                                    route="blog.index"
                                    :actionLabel="__('messages.common.view_all')"
                                    class="!mt-3" />
-                <ol class="mt-8 divide-y divide-obsidian/10 border-y border-obsidian/10">
+                <ol class="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
                     @foreach ($stories as $post)
                         <li class="reveal" style="--stagger-index: {{ $loop->index }}">
                             <a href="{{ route('blog.show', madar_field($post, 'slug', app()->getLocale(), (string) $post->slug)) }}"
-                               class="group grid gap-2 py-5 sm:grid-cols-12 sm:items-center">
-                                <span class="type-meta !text-brass sm:col-span-2">{{ $post->published_at ? madar_date_label($post->published_at) : '—' }}</span>
-                                <span class="type-card text-primary group-hover:text-forest sm:col-span-8">{{ madar_field($post, 'title') }}</span>
-                                <span class="flip-icon text-forest sm:col-span-2 sm:text-end" aria-hidden="true">&rarr;</span>
+                               class="group grid gap-2 py-5 sm:grid-cols-12 sm:items-center hover:bg-surface/50 px-2 rounded-lg transition-colors duration-200">
+                                <span class="type-meta !text-accent sm:col-span-2">{{ $post->published_at ? madar_date_label($post->published_at) : '—' }}</span>
+                                <span class="type-card text-heading group-hover:text-accent sm:col-span-8 transition-colors duration-200">{{ madar_field($post, 'title') }}</span>
+                                <span class="flip-icon text-accent sm:col-span-2 sm:text-end transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
                             </a>
                         </li>
                     @endforeach
@@ -741,28 +779,28 @@
     </div>
 
     {{-- 14 — FINAL CONVERSION --}}
-    <section id="final-conversion" class="relative overflow-hidden bg-forest py-20 text-ivory sm:py-28" aria-labelledby="final-title">
+    <section id="final-conversion" class="relative overflow-hidden bg-carbon py-20 text-white sm:py-28 border-t border-border-card" aria-labelledby="final-title">
         <div class="container-madar relative grid gap-10 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-8">
-                <span class="section-index !text-brass">14</span>
-                <p class="eyebrow mt-6 !text-brass">{{ __('messages.final.eyebrow') }}</p>
-                <h2 id="final-title" class="type-display mt-4 !text-ivory">{{ __('messages.final.title') }}</h2>
-                <p class="mt-6 max-w-2xl text-sm leading-relaxed text-ivory/70 sm:text-base">{{ __('messages.final.subtitle') }}</p>
-                <div class="mt-9 flex flex-wrap gap-3">
+                <span class="section-index !text-accent">14</span>
+                <p class="eyebrow mt-6 !text-accent">{{ __('messages.final.eyebrow') }}</p>
+                <h2 id="final-title" class="type-display mt-4 !text-white">{{ __('messages.final.title') }}</h2>
+                <p class="mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">{{ __('messages.final.subtitle') }}</p>
+                <div class="mt-9 flex flex-wrap gap-4">
                     @if (\Illuminate\Support\Facades\Route::has('contact.create'))
-                        <a href="{{ route('contact.create') }}" class="btn-accent">{{ __('messages.final.cta') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
+                        <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.final.cta') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
                     @endif
                     @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
-                        <a href="{{ route('destinations.index') }}" class="btn border border-ivory/35 px-5 py-3 text-sm font-semibold text-ivory hover:border-brass hover:text-brass">{{ __('messages.hero.secondary') }}</a>
+                        <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:border-accent hover:text-accent">{{ __('messages.hero.secondary') }}</a>
                     @endif
                 </div>
-                <p class="mt-6 text-[11px] text-ivory/45">{{ __('messages.final.note') }}</p>
+                <p class="mt-6 text-[11px] text-white/50">{{ __('messages.final.note') }}</p>
             </div>
             <div class="lg:col-span-4">
-                <div class="border-t border-ivory/25 pt-6">
-                    <p class="type-meta !text-brass">MADAR — BEYOND THE ORDINARY</p>
+                <div class="border-t border-white/20 pt-6">
+                    <p class="type-meta !text-accent">MADAR ATELIER — BEYOND THE ORDINARY</p>
                     <div class="orbit-rule mt-5 opacity-60"></div>
-                    <p class="type-editorial mt-6 !text-2xl !text-ivory">{{ __('messages.tagline') }}</p>
+                    <p class="type-editorial mt-6 !text-2xl !text-white">{{ __('messages.tagline') }}</p>
                 </div>
             </div>
         </div>

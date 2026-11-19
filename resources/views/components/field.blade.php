@@ -26,7 +26,7 @@
     @if ($type !== 'checkbox')
         @if ($label)
             <label class="control-label" for="{{ $fieldId }}">
-                {{ $label }} @if ($required)<span class="text-clay-deep" aria-hidden="true">*</span>@endif
+                {{ $label }} @if ($required)<span class="text-accent font-bold" aria-hidden="true">*</span>@endif
             </label>
         @endif
     @endif
@@ -69,9 +69,9 @@
             <input type="hidden" name="{{ $name }}" value="0">
             <input id="{{ $fieldId }}" type="checkbox" name="{{ $name }}" value="1"
                    @checked((bool) $fieldValue)
-                   class="mt-1 size-4 border-sand text-forest focus:ring-clay/20">
+                   class="mt-1 size-4 rounded border-border-card text-accent focus:ring-accent/20">
             @if ($label)
-                <label for="{{ $fieldId }}" class="text-sm font-medium text-body">{{ $label }}</label>
+                <label for="{{ $fieldId }}" class="text-sm font-medium text-body cursor-pointer">{{ $label }}</label>
             @endif
             @break
 
@@ -79,7 +79,7 @@
             <input id="{{ $fieldId }}" type="file" name="{{ $name }}"
                    @if ($required) required @endif
                    @if ($accept) accept="{{ $accept }}" @endif
-                   class="block w-full text-sm text-muted file:me-4 file:border-0 file:bg-forest/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-forest hover:file:bg-forest/20">
+                   class="block w-full text-sm text-muted file:me-4 file:border-0 file:rounded-md file:bg-accent/15 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-accent hover:file:bg-accent/25">
             @break
 
         @case('date')

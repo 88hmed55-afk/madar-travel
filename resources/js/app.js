@@ -7,6 +7,24 @@ window.Alpine = Alpine;
  * Alpine components — existing public/customer/admin behaviour
  * ------------------------------------------------------------------ */
 
+Alpine.data('madarTheme', () => ({
+    dark: document.documentElement.classList.contains('dark'),
+    init() {
+        this.dark = document.documentElement.classList.contains('dark');
+    },
+    toggle() {
+        this.dark = !this.dark;
+        if (this.dark) {
+            document.documentElement.classList.add('dark');
+            try { localStorage.setItem('madar_theme', 'dark'); } catch (e) {}
+        } else {
+            document.documentElement.classList.remove('dark');
+            try { localStorage.setItem('madar_theme', 'light'); } catch (e) {}
+        }
+        window.dispatchEvent(new CustomEvent('madar:theme-changed', { detail: { dark: this.dark } }));
+    }
+}));
+
 Alpine.data('copyable', (value = '') => ({
     value,
     copied: false,

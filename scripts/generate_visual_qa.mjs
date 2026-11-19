@@ -67,6 +67,24 @@ async function run() {
         await new Promise(r => setTimeout(r, 600));
         await page.screenshot({ path: outFile, fullPage: false });
         console.log(`  ✓ Saved ${item.name}-${vpKey}.png`);
+
+        // If this is homepage desktop, also capture light theme
+        if ((item.name === 'home-ar' || item.name === 'home-en') && vpKey === '1440x900') {
+          await page.evaluate(() => {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('madar_theme', 'light');
+          });
+          await new Promise(r => setTimeout(r, 400));
+          const lightFile = path.join(OUTPUT_DIR, `${item.name}-light-${vpKey}.png`);
+          await page.screenshot({ path: lightFile, fullPage: false });
+          console.log(`  ✓ Saved light mode: ${item.name}-light-${vpKey}.png`);
+
+          // Restore dark mode
+          await page.evaluate(() => {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('madar_theme', 'dark');
+          });
+        }
       } catch (err) {
         console.error(`  ✗ Error on ${url} [${vpKey}]:`, err.message);
       }
