@@ -26,19 +26,21 @@ final class DashboardController extends Controller
         $stats = [
             'new_requests' => $scope(clone $requests)->count(),
             'open_bookings' => $scope(clone $bookings)->count(),
-            'payments_to_review' => $payments->count(),
-            'low_inventory' => DepartureInventory::query()
-                ->whereRaw('total_capacity - held_count - confirmed_count <= 3')
-                ->count(),
+            'payments_to_review' => madar_branch_scope(clone $payments, 'booking')->count(),
+            'low_inventory' => madar_branch_scope(
+                DepartureInventory::query()->whereRaw('total_capacity - held_count - confirmed_count <= 3'),
+                'departure'
+            )->count(),
         ];
 
         $recentRequests = $scope(BookingRequest::query())->with('customer')->latest()->limit(8)->get();
         $recentBookings = $scope(Booking::query())->with(['customer', 'currency'])->latest()->limit(8)->get();
-        $recentPayments = Payment::with(['booking.customer', 'currency'])->latest()->limit(8)->get();
-        $lowInventory = DepartureInventory::with('departure.package')
-            ->whereRaw('total_capacity - held_count - confirmed_count <= 3')
-            ->limit(8)
-            ->get();
+        $recentPayments = madar_branch_scope(Payment::with(['booking.customer', 'currency']), 'booking')
+            ->latest()->limit(8)->get();
+        $lowInventory = madar_branch_scope(
+            DepartureInventory::with('departure.package')->whereRaw('total_capacity - held_count - confirmed_count <= 3'),
+            'departure'
+        )->limit(8)->get();
 
         $notifications = Notification::query()
             ->where('recipient_type', auth()->user()->getMorphClass())

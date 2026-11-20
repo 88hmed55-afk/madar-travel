@@ -758,6 +758,27 @@ return [
     'notification.quote.accepted' => 'تم قبول عرض السعر',
     'notification.quote.sent' => 'تم إرسال عرض سعر جديد',
 
+    // Engineering review additions — static keys, honest demo/legal states
+    'common.price_from' => 'يبدأ من',
+    'common.stars' => 'نجوم',
+    'destinations.title' => 'الوجهات',
+    'footer.help' => 'المساعدة والسياسات',
+    'packages.included' => 'المشمول',
+    'packages.excluded' => 'غير مشمول',
+    'demo.flight_data_notice' => 'بيانات طيران تجريبية لمعاينة الواجهة فقط — ليست توفرًا مباشرًا ولا سعرًا مؤكدًا ولا عرضًا قابلًا للحجز.',
+    'demo.flight_not_bookable' => 'لا يمكن استخدام عروض الطيران التجريبية لتقديم طلب حجز.',
+    'legal.title' => 'السياسات والإشعارات القانونية',
+    'legal.terms.title' => 'الشروط والأحكام',
+    'legal.privacy.title' => 'سياسة الخصوصية',
+    'legal.cancellation.title' => 'الإلغاء والاسترداد',
+    'legal.version' => 'الإصدار',
+    'legal.effective_date' => 'تاريخ النفاذ',
+    'legal.pending_title' => 'لم تُنشر بعد',
+    'legal.pending_body' => 'لم تُنشر النسخة المعتمدة من المالك بعد. لا يُولَّد أي نص قانوني نهائي آليًا. يُرجى التواصل مع فريقنا قبل الاعتماد على هذه الصفحة.',
+    'legal.download' => 'تنزيل هذه الصفحة',
+    'legal.request_notice' => 'إرسال هذا النموذج يُنشئ طلبًا فقط. إنه ليس حجزًا أو تذكرة أو سعرًا أو قسيمة مؤكدة.',
+    'notification.status.skipped' => 'تم التخطي — مزوّد الإشعارات غير مُهيأ',
+
     // Premium redesign — identity, shell and home
     'brand.travel_tourism' => 'السفر والسياحة',
     'footer.about' => 'تصمّم مدار رحلات في المنطقة وتنظّمها — وجهات وبرامج وفنادق وطيرانًا وخدماتًا تربطها جميعًا.',

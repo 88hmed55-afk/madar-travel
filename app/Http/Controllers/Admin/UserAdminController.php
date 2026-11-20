@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Branch;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
 
 final class UserAdminController extends Controller
@@ -41,6 +42,8 @@ final class UserAdminController extends Controller
         abort_unless(auth()->user()->can('manage.users'), 403);
         $data = $this->validateUser($request);
 
+        $this->authorizeRoleAssignment($data['roles']);
+
         $user = User::create($data + [
             'status' => $data['status'] ?? 'active',
             'preferred_locale' => $data['preferred_locale'] ?? app()->getLocale(),
@@ -66,6 +69,7 @@ final class UserAdminController extends Controller
         $this->authorizeBranch($user);
         $data = $this->validateUser($request, $user->id);
 
+        $this->authorizeRoleAssignment($data['roles']);
         $before = $user->toArray();
         $user->update($data);
         $user->syncRoles($data['roles']);
@@ -91,7 +95,7 @@ final class UserAdminController extends Controller
         return view('admin.users.form', [
             'user' => $user,
             'roles' => Role::orderBy('name')->pluck('name', 'name'),
-            'branches' => Branch::where('is_active', true)->orderBy('name')->pluck('name', 'id'),
+            'branches' => Branch::whereIn('id', madar_allowed_branch_ids())->where('is_active', true)->orderBy('name')->pluck('name', 'id'),
         ]);
     }
 
@@ -102,7 +106,7 @@ final class UserAdminController extends Controller
             'email' => ['required', 'email', 'max:150', 'unique:users,email'.($id ? ','.$id : '')],
             'phone' => ['nullable', 'string', 'max:30'],
             'password' => [$id ? 'nullable' : 'required', 'string', 'min:10'],
-            'branch_id' => ['nullable', 'integer', 'exists:branches,id'],
+            'branch_id' => ['required', 'integer', Rule::in(madar_allowed_branch_ids())],
             'status' => ['required', 'in:active,inactive,suspended'],
             'preferred_locale' => ['required', 'in:ar,en'],
             'timezone' => ['nullable', 'string', 'max:64'],
@@ -115,6 +119,14 @@ final class UserAdminController extends Controller
     {
         $branchId = madar_current_branch_id();
         if ($branchId && $user->branch_id !== $branchId && ! auth()->user()->hasAnyRole(['Super Admin', 'Company Admin'])) {
+            abort(403);
+        }
+    }
+
+    /** @param array<int, string> $roles */
+    private function authorizeRoleAssignment(array $roles): void
+    {
+        if (! auth()->user()->hasRole('Super Admin') && in_array('Super Admin', $roles, true)) {
             abort(403);
         }
     }

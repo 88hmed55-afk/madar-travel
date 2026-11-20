@@ -12,7 +12,19 @@ return [
     'hotel_provider' => env('HOTEL_PROVIDER', 'manual'),
     'payment_provider' => env('PAYMENT_PROVIDER', 'manual'),
     'notification_provider' => env('NOTIFICATION_PROVIDER', 'log'),
+    // Only adapters with explicit, documented provider contracts belong here.
+    // "log" is an honesty adapter: it records skipped, never sent.
+    'notification_adapters' => [
+        'log' => \App\Integrations\Notifications\LogNotificationAdapter::class,
+    ],
     'webhook_signing_key' => env('WEBHOOK_SIGNING_KEY'),
+
+    // Comma-separated proxy IPs/CIDRs. Never defaults to "*": arbitrary
+    // X-Forwarded-* headers must not be trusted on a public deployment.
+    'trusted_proxies' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('TRUSTED_PROXIES', ''))
+    ))),
 
     'pagination' => 15,
     'hold_minutes' => (int) env('MADAR_HOLD_MINUTES', 30),

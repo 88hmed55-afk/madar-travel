@@ -11,7 +11,7 @@ final class ServiceDeskController extends Controller
 {
     public function index(Request $request)
     {
-        $query = ServiceOrder::with(['booking.customer', 'product', 'supplier']);
+        $query = madar_branch_scope(ServiceOrder::with(['booking.customer', 'product', 'supplier']), 'booking');
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
@@ -25,6 +25,7 @@ final class ServiceDeskController extends Controller
 
     public function show(ServiceOrder $order)
     {
+        madar_assert_branch($order);
         $order->load(['booking.customer', 'product.serviceType', 'supplier', 'documents.media']);
 
         return view('admin.services.show', [
@@ -36,6 +37,7 @@ final class ServiceDeskController extends Controller
     public function update(Request $request, ServiceOrder $order)
     {
         abort_unless(auth()->user()->can('manage.suppliers'), 403);
+        madar_assert_branch($order);
         $data = $request->validate([
             'status' => ['required', 'in:requested,in_progress,awaiting_documents,submitted,confirmed,rejected,cancelled'],
             'supplier_id' => ['nullable', 'integer', 'exists:suppliers,id'],

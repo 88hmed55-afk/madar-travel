@@ -91,7 +91,7 @@ final class BookingController extends Controller
 
         return match ($type) {
             'package' => TravelPackage::published()->with('translations')->find($id),
-            'flight' => FlightOffer::with('currency')->find($id),
+            'flight' => (fn () => ($offer = FlightOffer::with('currency')->find($id)) && ! madar_is_demo_offer($offer) ? $offer : null)(),
             'hotel' => HotelOffer::with('currency')->find($id),
             'service' => ServiceProduct::where('status', 'active')->find($id),
             default => null,

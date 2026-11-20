@@ -1,9 +1,9 @@
 # تقرير تقدم التنفيذ — MADAR
 ## Implementation Progress — MADAR
 
-> **المرجع الملزم:** `docs/MADAR_Master_Blueprint_AI.md`. تاريخ التقرير: 19 نوفمبر 2026.
+> **المرجع الملزم:** `docs/MADAR_Master_Blueprint_AI.md`. تاريخ التقرير: 20 نوفمبر 2026.
 >
-> **الحالة العامة:** المنتج قابل للتشغيل محلياً بالكامل، واجتاز التحقق النهائي المحلي: 61 اختباراً ناجحاً، بناء أصول ناجح، وفحص دخان AR/EN. **لا يُعلن جاهزية إنتاجية** قبل إغلاق البنود الخارجية الموضحة في القسم 4 (ترقية PHP لـ Apache، مزودون حيون، اعتماد المالك للسياسات، restore drill، تزامن MariaDB، E2E/هاتف).
+> **الحالة العامة:** الموقع والمنصّة مُعاد تصميمهما بالكامل وفق باليتة المالك ونظام الخطوط وترتيب الأقسام 01–15، واجتازا التحقق النهائي المحلي: **71 اختباراً ناجحاً (2330 تأكيداً)**، **203 مساراً**، **239 ملف PHP بلا أخطاء نحوية**، **918/918 مفتاح ترجمة**، **30/30** دخان عام، **48/48** دخان موثّق، و**8/8** فحص متصفح حقيقي. **لا يُعلن جاهزية إنتاجية** قبل إغلاق البنود في §4.
 
 ---
 
@@ -11,68 +11,71 @@
 
 | البند | الوضع الفعلي |
 | --- | --- |
-| إطار العمل | Laravel 13 (`composer.json`: `laravel/framework ^13.0`, `php ^8.3`). |
-| PHP | CLI PHP **8.3.36** من `C:\Users\ZBook\AppData\Local\UMS-Toolchain\php-8.3.36\php.exe` لتشغيل `artisan serve` وكل الأوامر. XAMPP PHP 8.2.12 لم يُعدَّل. |
-| Apache | لا يزال على PHP 8.2.12؛ خدمة MADAR عبر Apache تتطلب ترقية PHP **خارج نطاق المشروع**. التشغيل المحلي عبر `php artisan serve` على المنفذ 8000. |
-| قاعدة البيانات | MariaDB **10.4.32-MariaDB** ضمن XAMPP؛ `DB_CONNECTION=mysql` مع PDO MySQL؛ القاعدة `madar_travel` والمستخدم المحدود `madar_app`. قواعد `sala` و`test` و`phpmyadmin` لم تُلمس. `migrate --force` و`db:seed --force` نجحا. |
-| الأسرار | كلمات مرور DB وadmin محفوظة خارج المشروع؛ `.env.example` يحوي عنصراً بديلاً فقط؛ لا أسرار في المصدر أو السجلات. |
-| الفحص النحوي | `php -l` نجح على **214 ملفاً**. |
-| المسارات | `php artisan route:list` نجح بـ **198 مساراً**؛ `route:cache` و`route:clear` نجحا. |
-| الاختبارات | **61 اختباراً / 2110 تأكيداً / 11.16 ثانية — كلها ناجحة** على SQLite `:memory:`. راجع `docs/TEST_REPORT.md`. |
-| الأصول | `npm run build` نجح (Vite 7.3.8 + Tailwind 4 + Alpine)؛ `view:cache` و`view:clear` نجحا. |
-| README | محدّث بتعليمات XAMPP/MariaDB وCLI PHP 8.3 والتثبيت والتشغيل والاختبار. |
+| إطار العمل | Laravel 13 (`laravel/framework ^13.0`, `php ^8.3`). |
+| PHP | CLI PHP **8.3.36** لتشغيل `artisan serve` وكل الأوامر. XAMPP PHP 8.2.12 لم يُعدَّل. |
+| Apache | لا يزال على PHP 8.2.12؛ خدمة MADAR عبر Apache تحتاج ترقية PHP خارج نطاق المشروع. التشغيل عبر `php artisan serve --host=127.0.0.1 --port=8000`. |
+| قاعدة البيانات | MariaDB **10.4.32**؛ `madar_travel` عبر المستخدم المحدود `madar_app`؛ قواعد `sala` و`test` و`phpmyadmin` لم تُلمس. |
+| الأسرار | كلمات مرور DB/admin والكوكيز خارج المشروع؛ `.env.example` placeholders فقط؛ لا أسرار في المصدر أو السجلات. |
+| التصميم | باليتة Obsidian/Ivory/Clay/Forest/Sand/Brass/White، خطوط Alexandria / IBM Plex Sans Arabic / DM Serif Display / Manrope، motif MADAR ORBIT. الوثائق: `MADAR_DESIGN_BIBLE.md` و`MADAR_MOTION_SYSTEM.md`. |
+| الاختبارات | **71 / 2330** على SQLite `:memory:`؛ انظر `docs/TEST_REPORT.md`. |
+| الأصول | `npm run build` → `app-BM3xqwGz.css` + `app-BcuBykyy.js`؛ `view:clear`/`view:cache` ناجحان. |
+| الترجمات | **EN=918 AR=918**، صفر مفاتيح ناقصة. |
+| الصور | 80 مفتاح / 280 متغير / 32,298,850 بايت؛ 80/80 مُتحقّق حياً؛ 4 مستبعدات أُعيد فحصها 404. |
+| اللقطات | 8 `final-home-*` + 9 `final-*` في `docs/qa-screenshots/`؛ انظر `MADAR_VISUAL_QA_REPORT.md`. |
 
-## 2. الوحدات المنفذة فعلياً Implemented modules
+## 2. الوحدات المنفذة Implemented modules
 
-| الوحدة / المجال | ما هو موجود في الكود | الحالة |
+| الوحدة | ما هو موجود | الحالة |
 | --- | --- | --- |
-| البيئة والتهيئة | `.env.example`، `config/madar.php`، `config/permission.php` (`teams=true`, `team_foreign_key=branch_id`)، قرص `private`. | منفذ ومُعتمد محلياً |
-| قاعدة البيانات | migrations مجالية + جداول Spatie + `cache`/`jobs`؛ FK وقيود unique وفهارس؛ DECIMAL للمبالغ؛ soft deletes. | migrations/seeding ناجحة |
-| المصادقة والصلاحيات | تسجيل/دخول/استعادة، `RateLimiter`، تدوير الجلسة، `EnsureAdminAccess` + 2FA، `ResourcePolicy`، 2FA TOTP ورموز استرداد. | منفذ ومُختبر |
-| الموقع العام | الرئيسية، الوجهات، البرامج، الطيران، الفنادق، الخدمات، العروض، المدونة، FAQ، اتصل بنا، الصفحات، معالج الحجز، الاستلام، التتبع عبر OTP، صفحات الأخطاء. Blade كامل + أصول مبنية. | منفذ؛ فحص دخان 200 |
-| منطقة العميل | لوحة العميل، الحجوزات، قبول العرض، إرشادات الدفع ورفع الإثبات، الإشعارات، الملف الشخصي. | منفذ ومحمي |
-| مكاتب الإدارة | requests/bookings/quotes/payments/invoices/refunds، CRM والمسافرون، Flight/Hotel Desk، الخدمات، الموردون، الوسائط، الإشعارات، التقارير والتصدير، السجلات، الإعدادات، المستخدمون/الفروع/الأدوار، الرسائل والتقييمات، محررو الكتالوج/CMS. | منفذ؛ واجهات مكتملة |
-| المالية | `IssueQuote`، `AcceptQuote`، `SubmitPaymentEvidence`، `ReviewPayment`، `IssueInvoice`، `ProcessRefund`؛ `DECIMAL(19,4)` عبر `Money`؛ لقطات FX/سياسات؛ استرداد محدّد. | منفذ ومُختبر |
-| المخزون والحجوزات | `SeatAllocator` داخل transaction مع `lockForUpdate`؛ `inventory_movements`؛ انتهاء holds عند التخصيص؛ `Idempotency::run`. | منطق مختبر؛ تزامن حقيقي متبقٍ |
-| حالات منفصلة | `bookings.status` / `payment_status` / `supplier_status` منفصلة؛ سجل انتقالات؛ منع حذف السجلات المالية. | منفذ ومُختبر |
-| التكاملات | `ProviderAdapter` + `ManualProviderAdapter` + `ProviderFactory`؛ مسار يدوي/تسجيل صادق. | منفذ؛ لا مزود حي |
-| اللغة والعملات | AR/EN مع RTL/LTR، `SetLocale` (بما فيه إصلاح بادئة `{locale?}`)، 724 مفتاح ترجمة لكل لغة، عملات قابلة للتعديل. | منفذ ومُختبر |
+| الموقع العام | الرئيسية بـ 15 قسماً، وجهات، برامج، طيران/فنادق يدويان، خدمات، عروض، مدونة، FAQ، اتصال، صفحات قانونية، معالج حجز، تتبع OTP، أخطاء. | منفذ + 30/30 دخان |
+| التصميم والحركة | مواصفات محلية، orbit components، أربع درجات حركة، reduced-motion، لا شبكة 3-بطاقات متكررة. | منفذ + 8/8 متصفح |
+| منطقة العميل | لوحة، حجوزات، قبول عرض، إرشادات دفع ورفع إثبات، إشعارات، ملف شخصي. | منفذ + فحص موثّق |
+| الإدارة | طلبات/حجوزات/عروض/دفعات/فواتير/استرداد، CRM، مكاتب السفر، موردون، وسائط، إشعارات، تقارير، سجلات، إعدادات، مستخدمون/فروع/أدوار. | منفذ + 48/48 دخان |
+| المالية | `IssueQuote`، `AcceptQuote`، `SubmitPaymentEvidence`، `ReviewPayment`، `IssueInvoice`، `ProcessRefund`؛ `Money` بـ bcmath، لقطات FX/سياسات. | مُختبَرة ومُحصَّنة |
+| المخزون والحجوزات | `SeatAllocator` مع `lockForUpdate`، `inventory_movements`، `madar:expire-holds` مجدول كل دقيقة، `Idempotency::run`. | منطق مغطّى |
+| الأمان والامتثال | Spatie `branch_id`، `ScopePermissionsToBranch` (team قبل الأدوار)، `BranchScope`، OTP مقفل، تنزيل خاص مخول، FX خادمي، نصوص قانونية منشورة فقط. | انظر `SECURITY_REVIEW.md` |
+| اللغة والتكاملات | AR/EN RTL/LTR، مزودون `manual`/محولات، إشعارات تُوسم `skipped` بصدق. | منفذ؛ لا مزود حي |
 
 ## 3. ما أنجزه الفحص النهائي Final checks
 
-| الفحص | النتيجة | ملاحظة |
-| --- | --- | --- |
-| `php -l` | 214 ملفاً، بلا أخطاء | فحص تركيب. |
-| `route:list` | 198 مساراً | تحميل كامل. |
-| `migrate --force` | Nothing to migrate | على MariaDB. |
-| `db:seed --force` | CoreSeeder + RolePermissionSeeder | ناجح. |
-| `route:cache` / `view:cache` | ناجح | ثم تم المسح. |
-| `php artisan test` | 61 passed / 2110 assertions | في الذاكرة. |
-| `npm run build` | ناجح | أصول CSS/JS وmanifest. |
-| فحص دخان HTTP | 200 للصفحات العامة، 302 للمناطق المحمية | بلا 500. |
+| الفحص | النتيجة |
+| --- | --- |
+| `composer validate --no-check-publish` | `./composer.json is valid` |
+| `php -l` | 239 ملفاً، 0 أخطاء |
+| `route:list` | 203 مساراً |
+| `migrate --force` | ناجح + ترحيلا إصلاح المخطط الحي |
+| فحص المخطط الحي | لا فهرس slug عام قديم؛ slug الترجمات فريد؛ FK السياسة؛ 0 يتامى |
+| `view:cache` / `view:clear` | ناجحان |
+| `npm run build` | ناجح |
+| `php artisan test` | **71 passed / 2330 assertions** |
+| تماثل الترجمة | 918/918 |
+| دخان عام / موثّق | 30/30 · 48/48 |
+| متصفح حقيقي | 8/8، بلا تجاوز عرض أو صور مكسورة |
 
 ## 4. قيود وفتوحات معروفة Open items
 
 1. Apache في XAMPP ما زال على PHP 8.2.12؛ التشغيل عبر `artisan serve` فقط ما لم تتم ترقية PHP خارج المشروع.
-2. لا توجد محولات حية (طيران/فنادق/دفع/إشعارات)؛ المسار اليدوي صادق، ولا تُعرض أسعار أو تأكيدات وهمية.
-3. النصوص القانونية والضرائب ونسب الاسترداد تنتظر اعتماد المالك.
-4. انتهاء الـ holds داخل `SeatAllocator` عند التخصيص؛ لا cron scheduler ولا queue worker مُعدّ بعد.
+2. لا محولات حية (طيران/فنادق/دفع/رسائل)؛ المسار اليدوي صادق، ولا تُعرض أسعار أو تذاكر أو تأكيدات وهمية.
+3. النصوص القانونية والضرائب ونسب الاسترداد والكيان القانوني والعربون تنتظر اعتماد المالك (§19 من المخطط).
+4. مجدول `madar:expire-holds` مسجّل، لكن تشغيل cron وworker طابور في الإنتاج متبقٍ.
 5. التقارير جدولية مع تصدير؛ لا مكتبة رسوم بيانية موصولة.
-6. اختبار التزامن متعدد العمليات على MariaDB، واختبار IDOR/XSS الآلي الكامل، وE2E/هاتف/LCP لم تُنفّذ.
+6. تزامن MariaDB متعدد العمليات، ومسح IDOR/XSS الآلي الكامل، وLCP/axe/E2E لم تُنفّذ.
 7. Restore drill لنسخة احتياطية لم يُنفّذ؛ الإجراء موثّق في `docs/BACKUP_RESTORE.md`.
+8. CSP/HSTS وضبط عناوين `TRUSTED_PROXIES` في الإنتاج متبقيان.
+9. خدمة XAMPP/Apache ليست بيئة إنتاج آمنة.
 
 ## 5. ترتيب العمل المتبقي Remaining sequence
 
-1. ترقية PHP في Apache (خارج المشروع) أو اعتماد `artisan serve`/PHP-FPM 8.3 للإنتاج.
-2. توقيع المالك على القرارات التجارية/القانونية في القسم 19 من المخطط وتحديث `docs/DECISIONS.md`.
-3. ربط مزودين حيين بعقود ومفاتيح فعلية، واستبدال المسار اليدوي حيث يلزم.
-4. تنفيذ restore drill في بيئة معزولة وتوثيق RTO الفعلي.
-5. إضافة command مجدول + queue worker لتنتهي holds تلقائياً.
-6. اختبار تزامن على MariaDB، وتغطية IDOR/XSS آلياً، وتدقيق E2E/هاتف/LCP.
-7. تضييق `trustProxies('*')` وتأكيد سياسة الدفع الزائد قبل استقبال أموال حقيقية.
+1. ترقية PHP في Apache أو اعتماد PHP-FPM 8.3 للإنتاج.
+2. توقيع المالك على القرارات في §19 وتحديث `docs/DECISIONS.md` وصفحات `Page` القانونية.
+3. ربط مزودين حيين بعقود ومفاتيح فعلية واستبدال المسار اليدوي حيث يلزم.
+4. تنفيذ restore drill معزول وتوثيق RTO الفعلي.
+5. ضبط cron + queue worker ومراقبة الإنتاج.
+6. اختبار تزامن MariaDB، تغطية IDOR/XSS آلياً، وتدقيق LCP/axe/E2E.
+7. ضبط CSP/HSTS وقائمة `TRUSTED_PROXIES` قبل استقبال أموال حقيقية.
 
 ---
 
 ## English summary
 
-MADAR is a single Laravel 13 product built against the master blueprint and now runnable locally. CLI PHP 8.3.36 drives `php artisan serve`; XAMPP PHP 8.2.12 was left untouched, so Apache serving still requires an out-of-scope upgrade. MariaDB 10.4.32 in XAMPP hosts `madar_travel` through the limited `madar_app` user via `DB_CONNECTION=mysql`/PDO MySQL; other databases were untouched and no secrets are in the repository. Final local validation passed: PHP lint on 214 files, 198 routes, migrations and seeders on MariaDB, route/view caching, `npm run build`, and **61 tests / 2110 assertions** covering money/FX, auth/2FA, RBAC, localized admin routing, booking/idempotency, quotes, payments, refunds, cancellations, inventory, manual providers, supplier flows and security basics. Public AR/EN smoke checks returned 200 and protected routes redirect 302. Implemented areas include the public site, customer area, admin desks, finance, CRM, reports, media, notifications, settings/users/branches/roles, transactional actions, snapshots and separate booking/payment/supplier/seat states. Open items: live providers, owner-approved legal/business policies, restore drill, scheduler/queue worker, true MariaDB concurrency, full IDOR/XSS and E2E/mobile validation, charts, and Apache PHP 8.3+. See `docs/TEST_REPORT.md` for exact commands and results.
+MADAR is a single Laravel 13 product rebuilt against the owner's master blueprint. CLI PHP 8.3.36 drives `php artisan serve`; XAMPP PHP 8.2.12 remains untouched. MariaDB 10.4.32 hosts `madar_travel` via the limited `madar_app` user with no secrets in the repository. Final local validation on 20 Nov 2026: `composer.json` valid, 239 PHP files linted, 203 routes, migrations and seeders applied (including live schema fixes), view caching and Vite build OK, **71 tests / 2330 assertions**, 918/918 AR/EN keys, 30/30 public and 48/48 authenticated HTTP smoke, and 8/8 real-Chromium locale × viewport checks with zero overflow and zero broken images. Delivered: the exact approved palette and fonts, the 15-section homepage, the MADAR ORBIT motif, honest labelled Demo content, branch-scoped authorization, hardened refunds/FX/OTP/private media, owner-approved-only legal pages, and final screenshot evidence. Open: live providers, owner policy decisions, restore drill, production cron/queue worker, CSP/HSTS/proxy values, true MariaDB concurrency, full IDOR/XSS and LCP/axe/E2E validation, and Apache PHP 8.3+.

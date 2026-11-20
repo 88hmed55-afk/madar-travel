@@ -13,12 +13,13 @@ final class TravelDeskController extends Controller
 {
     public function flights(Request $request)
     {
-        $query = FlightSearchRequest::with('customer');
+        $query = madar_branch_scope(FlightSearchRequest::with('customer'), 'booking');
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
         $searches = $query->latest()->paginate(config('madar.pagination'))->withQueryString();
-        $offers = FlightOffer::with(['currency', 'supplier', 'searchRequest'])->latest()->limit(30)->get();
+        $offers = madar_branch_scope(FlightOffer::with(['currency', 'supplier', 'searchRequest']), 'searchRequest.booking')
+            ->latest()->limit(30)->get();
 
         return view('admin.flight-desk.index', [
             'searches' => $searches,
@@ -29,6 +30,7 @@ final class TravelDeskController extends Controller
 
     public function flight(FlightSearchRequest $search)
     {
+        madar_assert_branch($search);
         $search->load(['customer', 'booking', 'offers.segments', 'offers.currency', 'offers.supplier']);
 
         return view('admin.flight-desk.show', ['search' => $search]);
@@ -36,12 +38,13 @@ final class TravelDeskController extends Controller
 
     public function hotels(Request $request)
     {
-        $query = HotelSearchRequest::with(['booking.customer', 'destination']);
+        $query = madar_branch_scope(HotelSearchRequest::with(['booking.customer', 'destination']), 'booking');
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
         $searches = $query->latest()->paginate(config('madar.pagination'))->withQueryString();
-        $offers = HotelOffer::with(['currency', 'supplier', 'searchRequest'])->latest()->limit(30)->get();
+        $offers = madar_branch_scope(HotelOffer::with(['currency', 'supplier', 'searchRequest']), 'searchRequest.booking')
+            ->latest()->limit(30)->get();
 
         return view('admin.hotel-desk.index', [
             'searches' => $searches,
@@ -52,6 +55,7 @@ final class TravelDeskController extends Controller
 
     public function hotel(HotelSearchRequest $search)
     {
+        madar_assert_branch($search);
         $search->load(['customer', 'booking', 'destination', 'offers.currency', 'offers.supplier']);
 
         return view('admin.hotel-desk.show', ['search' => $search]);

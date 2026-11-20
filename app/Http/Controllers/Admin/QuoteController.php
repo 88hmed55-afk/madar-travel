@@ -22,7 +22,7 @@ final class QuoteController extends Controller
 
     public function index(Request $request)
     {
-        $query = Quote::with(['booking.customer', 'currency', 'creator']);
+        $query = madar_branch_scope(Quote::with(['booking.customer', 'currency', 'creator']), 'booking');
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
@@ -33,6 +33,9 @@ final class QuoteController extends Controller
 
     public function create(Booking $booking)
     {
+        abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($booking);
+
         return view('admin.quotes.form', [
             'booking' => $booking->load(['customer', 'currency']),
             'quote' => null,
@@ -44,6 +47,8 @@ final class QuoteController extends Controller
 
     public function store(IssueQuoteRequest $request, Booking $booking)
     {
+        abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($booking);
         $data = $request->validated();
         $data['booking_id'] = $booking->id;
 
@@ -58,6 +63,8 @@ final class QuoteController extends Controller
 
     public function show(Quote $quote)
     {
+        abort_unless(auth()->user()->can('view', $quote), 403);
+        madar_assert_branch($quote);
         $quote->load(['booking.customer', 'currency', 'items', 'creator']);
 
         return view('admin.quotes.show', compact('quote'));
@@ -66,6 +73,7 @@ final class QuoteController extends Controller
     public function send(Quote $quote)
     {
         abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($quote);
         abort_unless($quote->status === 'draft', 403, __('messages.invalid_state'));
 
         $booking = $quote->booking()->lockForUpdate()->firstOrFail();

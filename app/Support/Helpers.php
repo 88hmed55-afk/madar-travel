@@ -22,19 +22,31 @@ if (! function_exists('madar_correlation')) {
 if (! function_exists('madar_current_branch_id')) {
     function madar_current_branch_id(): ?int
     {
-        $user = auth()->user();
+        return \App\Support\BranchScope::currentId();
+    }
+}
 
-        if (! $user) {
-            return null;
+if (! function_exists('madar_allowed_branch_ids')) {
+    /** @return array<int, int> */
+    function madar_allowed_branch_ids(): array
+    {
+        return \App\Support\BranchScope::allowedBranchIds();
+    }
+}
+
+if (! function_exists('madar_branch_scope')) {
+    function madar_branch_scope($query, ?string $relation = null)
+    {
+        return \App\Support\BranchScope::apply($query, 'branch_id', $relation);
+    }
+}
+
+if (! function_exists('madar_assert_branch')) {
+    function madar_assert_branch($model): void
+    {
+        if ($model instanceof \Illuminate\Database\Eloquent\Model) {
+            \App\Support\BranchScope::authorize($model);
         }
-
-        $selected = session('branch_id');
-
-        if ($selected && $user->hasRole(['Super Admin', 'Company Admin'])) {
-            return (int) $selected;
-        }
-
-        return $user->branch_id ? (int) $user->branch_id : null;
     }
 }
 
@@ -167,6 +179,20 @@ if (! function_exists('madar_provider_enabled')) {
         return in_array(strtolower((string) config('madar.'.$provider.'_provider', 'manual')), ['manual', 'log', 'disabled'], true)
             ? false
             : true;
+    }
+}
+
+if (! function_exists('madar_is_demo_offer')) {
+    function madar_is_demo_offer($offer): bool
+    {
+        $snapshot = $offer->snapshot_redacted ?? null;
+
+        if (is_string($snapshot)) {
+            $decoded = json_decode($snapshot, true);
+            $snapshot = is_array($decoded) ? $decoded : null;
+        }
+
+        return data_get($snapshot, 'demo') === true;
     }
 }
 

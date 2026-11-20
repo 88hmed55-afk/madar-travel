@@ -76,7 +76,17 @@ final class TrackController extends Controller
             'code' => ['required', 'string', 'size:6', 'regex:/^[0-9]{6}$/'],
         ]);
 
-        $bookingRequest = BookingRequest::where('public_reference', strtoupper($data['reference']))->firstOrFail();
+        $reference = strtoupper($data['reference']);
+        $verifyKey = 'otp_verify|'.$request->ip().'|'.$reference;
+        if (RateLimiter::tooManyAttempts($verifyKey, 10)) {
+            return back()->with('error', __('messages.too_many_attempts'));
+        }
+        RateLimiter::hit($verifyKey, 600);
+
+        $bookingRequest = BookingRequest::where('public_reference', $reference)->first();
+        if (! $bookingRequest) {
+            return back()->with('error', __('messages.invalid_otp'));
+        }
         $snapshot = $bookingRequest->contact_snapshot ?? [];
         $channel = $request->session()->get(
             'madar.otp_channel.'.$bookingRequest->public_reference,
@@ -90,19 +100,27 @@ final class TrackController extends Controller
             ->whereNull('used_at')
             ->where('expires_at', '>', now())
             ->latest('id')
+            ->lockForUpdate()
             ->first();
 
-        if (! $otp || ! Hash::check($data['code'], $otp->code_hash)) {
-            $otp?->increment('attempts');
-
+        if (! $otp) {
             return back()->with('error', __('messages.invalid_otp'));
         }
 
+        // Lockout is checked before verification and every wrong code counts,
+        // otherwise unlimited guessing would remain possible.
         if ($otp->attempts >= 5) {
             return back()->with('error', __('messages.too_many_attempts'));
         }
 
+        if (! Hash::check($data['code'], $otp->code_hash)) {
+            $otp->increment('attempts');
+
+            return back()->with('error', __('messages.invalid_otp'));
+        }
+
         $otp->update(['used_at' => now()]);
+        RateLimiter::clear($verifyKey);
         $request->session()->put('madar.tracked.'.$bookingRequest->public_reference, now()->toIso8601String());
 
         return redirect()->route('track.show', $bookingRequest->public_reference);

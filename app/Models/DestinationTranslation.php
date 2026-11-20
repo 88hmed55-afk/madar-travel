@@ -10,6 +10,7 @@ class DestinationTranslation extends Model
     protected $fillable = [
         'destination_id',
         'locale',
+        'slug',
         'title',
         'summary',
         'body',

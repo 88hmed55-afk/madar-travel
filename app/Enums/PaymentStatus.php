@@ -9,6 +9,7 @@ enum PaymentStatus: string
     case UnderReview = 'under_review';
     case Verified = 'verified';
     case PartiallyPaid = 'partially_paid';
+    case Overpaid = 'overpaid';
     case Failed = 'failed';
     case Rejected = 'rejected';
     case PartiallyRefunded = 'partially_refunded';
@@ -26,6 +27,7 @@ enum PaymentStatus: string
             self::UnderReview => 'Under Review',
             self::Verified => 'Verified',
             self::PartiallyPaid => 'Partially Paid',
+            self::Overpaid => 'Overpaid — manual review',
             self::Failed => 'Failed',
             self::Rejected => 'Rejected',
             self::PartiallyRefunded => 'Partially Refunded',

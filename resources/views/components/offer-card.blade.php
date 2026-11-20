@@ -5,8 +5,8 @@
 @if ($coupon)
     <div class="card p-5 sm:p-6 reveal flex flex-col justify-between h-full transition-all duration-300 hover:border-accent hover:-translate-y-1" style="--stagger-index: {{ $loop->index ?? 0 }}">
         <div>
-            <div class="flex items-start justify-between gap-3">
-                <span class="rounded-lg border border-dashed border-accent bg-accent/15 px-3 py-1.5 font-mono text-sm font-bold tracking-wider text-accent">{{ $coupon->code }}</span>
+            <div class="flex min-w-0 items-start justify-between gap-3">
+                <span class="min-w-0 truncate rounded-lg border border-dashed border-accent bg-accent/15 px-3 py-1.5 font-mono text-sm font-bold tracking-wider text-accent" title="{{ $coupon->code }}">{{ $coupon->code }}</span>
                 <x-status-pill :status="$coupon->is_active ? 'active' : 'inactive'" />
             </div>
 

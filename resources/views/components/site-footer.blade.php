@@ -82,9 +82,18 @@
         {{-- Copyright & Legal --}}
         <div class="mt-16 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ $year }} {{ __('messages.app.name') }}. {{ __('messages.footer.rights') }}</p>
-            <div class="flex items-center gap-4">
-                <span>{{ __('messages.footer.built_for') }}</span>
-                <span class="text-[var(--accent-gold)]">★ MADAR ATELIER 2.0</span>
+            <div class="flex flex-col gap-2 sm:items-end">
+                <div class="flex flex-wrap items-center gap-4">
+                    @if (\Illuminate\Support\Facades\Route::has('legal.show'))
+                        <a class="hover:!text-[var(--accent-gold)]" href="{{ route('legal.show', ['key' => 'terms']) }}">{{ __('messages.legal.terms.title') }}</a>
+                        <a class="hover:!text-[var(--accent-gold)]" href="{{ route('legal.show', ['key' => 'privacy']) }}">{{ __('messages.legal.privacy.title') }}</a>
+                        <a class="hover:!text-[var(--accent-gold)]" href="{{ route('legal.show', ['key' => 'cancellation-refund']) }}">{{ __('messages.legal.cancellation.title') }}</a>
+                    @endif
+                </div>
+                <div class="flex items-center gap-4">
+                    <span>{{ __('messages.footer.built_for') }}</span>
+                    <span class="text-[var(--accent-gold)]">★ MADAR ATELIER 2.0</span>
+                </div>
             </div>
         </div>
     </div>

@@ -13,6 +13,9 @@
 
     <div class="container-madar py-10 sm:py-14">
         <x-section-heading :title="__('messages.flights.offer.title')" />
+        @if ($isDemo ?? false)
+            <div class="mb-6"><x-alert tone="warning">{{ __('messages.demo.flight_data_notice') }}</x-alert></div>
+        @endif
         @if ($expired)
             <div class="mb-6"><x-alert tone="danger">{{ __('messages.flights.offer.expired') }}</x-alert></div>
         @endif
@@ -64,10 +67,12 @@
                         <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.flights.results.updated') }}</dt><dd class="text-primary">{{ madar_date_label($offer->queried_at, true) }}</dd></div>
                         <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.common.expires_at') }}</dt><dd class="text-primary">{{ madar_date_label($offer->expires_at, true) }}</dd></div>
                     </dl>
-                    @if (! $expired && \Illuminate\Support\Facades\Route::has('booking.create'))
+                    @if (! $expired && ! ($isDemo ?? false) && \Illuminate\Support\Facades\Route::has('booking.create'))
                         <a class="btn-primary mt-5 w-full" href="{{ route('booking.create', ['service_type' => 'flight', 'service_ref_id' => $offer->id]) }}">
                             {{ __('messages.flights.offer.book') }}
                         </a>
+                    @elseif ($isDemo ?? false)
+                        <p class="muted mt-5 text-xs">{{ __('messages.demo.flight_not_bookable') }}</p>
                     @endif
                     @if (\Illuminate\Support\Facades\Route::has('flights.results'))
                         <a class="btn-ghost mt-2 w-full" href="{{ url()->previous() }}">{{ __('messages.flights.offer.back') }}</a>

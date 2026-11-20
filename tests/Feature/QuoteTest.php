@@ -29,7 +29,7 @@ final class QuoteTest extends TestCase
             ]],
             'fees' => '2.02',
             'discount' => '0.03',
-            // Browser-supplied totals must be ignored.
+            // Browser-supplied totals/rates must be ignored.
             'total' => '1.00',
             'fx_rate' => '1.2345',
             'fx_source' => 'company_setting',
@@ -47,8 +47,8 @@ final class QuoteTest extends TestCase
         $this->assertSame([
             'from' => 'USD',
             'to' => 'YER',
-            'rate' => '1.2345',
-            'source' => 'company_setting',
+            'rate' => '250.00000000',
+            'source' => 'local_demo_reference',
         ], array_intersect_key($quote->fx_snapshot, array_flip(['from', 'to', 'rate', 'source'])));
         $this->assertArrayHasKey('recorded_at', $quote->fx_snapshot);
         $this->assertSame('draft', $quote->status);

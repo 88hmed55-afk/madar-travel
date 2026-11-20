@@ -4,6 +4,7 @@ namespace App\Actions\Payments;
 
 use App\Models\Payment;
 use App\Models\Refund;
+use App\Support\Fx;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -18,6 +19,10 @@ final class ProcessRefund
     {
         return DB::transaction(function () use ($data) {
             $payment = Payment::whereKey($data['payment_id'])->lockForUpdate()->firstOrFail();
+
+            if (! empty($data['booking_id']) && (int) $data['booking_id'] !== (int) $payment->booking_id) {
+                throw new RuntimeException('The payment does not belong to this booking.');
+            }
 
             // A partially refunded payment still has a verified balance that
             // can absorb another approved refund; a fully refunded one cannot.
@@ -46,17 +51,28 @@ final class ProcessRefund
 
             $policySnapshot = $data['policy_snapshot'] ?? $booking->policy_snapshot;
 
+            $baseCode = (string) config('madar.base_currency');
+            $fxSnapshot = $payment->fx_snapshot;
+            if (! Fx::rateFromSnapshot($fxSnapshot, $currency->code, $baseCode)) {
+                // Legacy records stored base_amount without a usable snapshot;
+                // derive the historical rate from the immutable recorded values.
+                $fxSnapshot = Fx::derivedSnapshot($currency->code, $baseCode, (string) $payment->amount, (string) $payment->base_amount)
+                    ?? Fx::snapshotFor($currency->code, $baseCode);
+            }
+            $baseAmount = Fx::convert($requested, $fxSnapshot, $baseCode, false);
+
             $refund = Refund::create([
                 'payment_id' => $payment->id,
                 'booking_id' => $booking->id,
                 'refund_no' => madar_unique_reference('refunds', 'refund_no', 'REF', 10),
                 'currency_id' => $currency->id,
                 'amount' => $requested->value(),
-                'base_amount' => $requested->value(),
+                'base_amount' => $baseAmount->value(),
                 'reason' => $data['reason'],
                 'policy_snapshot' => $policySnapshot,
                 'status' => 'approved',
-                'requested_by' => auth()->id(),
+                // Derived from the booking, never accepted from the request.
+                'requested_by' => $booking->customer?->user_id,
                 'approved_by' => auth()->id(),
                 'processed_at' => now(),
             ]);

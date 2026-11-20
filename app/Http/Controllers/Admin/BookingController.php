@@ -15,10 +15,7 @@ final class BookingController extends Controller
 
     public function index(Request $request)
     {
-        $query = Booking::with(['customer', 'currency', 'assignee']);
-        if ($branchId = madar_current_branch_id()) {
-            $query->where('branch_id', $branchId);
-        }
+        $query = madar_branch_scope(Booking::with(['customer', 'currency', 'assignee']));
         foreach (['status', 'payment_status', 'supplier_status'] as $field) {
             if ($request->filled($field)) {
                 $query->where($field, $request->string($field)->toString());
@@ -40,6 +37,8 @@ final class BookingController extends Controller
 
     public function show(Booking $booking)
     {
+        abort_unless(auth()->user()->can('view', $booking), 403);
+        madar_assert_branch($booking);
         $booking->load([
             'customer', 'currency', 'branch', 'assignee', 'items', 'statusHistory',
             'quotes.items', 'payments.method', 'payments.reviews', 'payments.evidence.media',
@@ -53,6 +52,7 @@ final class BookingController extends Controller
     public function updateStatus(Request $request, Booking $booking)
     {
         abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($booking);
         $data = $request->validate([
             'status' => ['required', 'in:quote_pending,quote_sent,awaiting_payment,payment_review,confirmed,in_progress,completed,cancelled,rejected'],
             'reason' => ['nullable', 'string', 'max:500'],
@@ -73,6 +73,7 @@ final class BookingController extends Controller
     public function assign(Request $request, Booking $booking)
     {
         abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($booking);
         $data = $request->validate(['assigned_to' => ['required', 'integer', 'exists:users,id']]);
 
         $before = $booking->assigned_to;
@@ -85,6 +86,7 @@ final class BookingController extends Controller
     public function cancel(Request $request, Booking $booking)
     {
         abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($booking);
         $data = $request->validate(['reason' => ['required', 'string', 'max:500']]);
 
         try {

@@ -68,7 +68,7 @@ final class ReportController extends Controller
 
     private function bookings($from, $to): array
     {
-        $query = Booking::with(['customer', 'currency'])->latest();
+        $query = madar_branch_scope(Booking::with(['customer', 'currency']))->latest();
         $from && $query->where('created_at', '>=', $from);
         $to && $query->where('created_at', '<=', $to);
 
@@ -83,7 +83,7 @@ final class ReportController extends Controller
 
     private function revenue($from, $to): array
     {
-        $query = Payment::where('status', 'verified');
+        $query = madar_branch_scope(Payment::with('currency')->where('status', 'verified'), 'booking');
         $from && $query->where('created_at', '>=', $from);
         $to && $query->where('created_at', '<=', $to);
 
@@ -98,15 +98,27 @@ final class ReportController extends Controller
 
     private function payments($from, $to): array
     {
+        $branchId = madar_current_branch_id();
         $query = DB::table('payments')
-            ->select('status', DB::raw('COUNT(*) AS count'), DB::raw('SUM(amount) AS amount'))
-            ->groupBy('status');
-        $from && $query->where('created_at', '>=', $from);
-        $to && $query->where('created_at', '<=', $to);
+            ->join('bookings', 'bookings.id', '=', 'payments.booking_id')
+            ->join('currencies', 'currencies.id', '=', 'payments.currency_id')
+            ->select(
+                'payments.status',
+                'currencies.code AS currency',
+                DB::raw('COUNT(*) AS count'),
+                DB::raw('SUM(payments.amount) AS amount')
+            )
+            ->groupBy('payments.status', 'currencies.code');
+
+        if ($branchId) {
+            $query->where('bookings.branch_id', $branchId);
+        }
+        $from && $query->where('payments.created_at', '>=', $from);
+        $to && $query->where('payments.created_at', '<=', $to);
 
         return [
-            ['Status', 'Count', 'Amount'],
-            $query->get()->map(fn ($row) => [$row->status, $row->count, $row->amount])->all(),
+            ['Status', 'Currency', 'Count', 'Amount (currency)'],
+            $query->get()->map(fn ($row) => [$row->status, $row->currency, $row->count, $row->amount])->all(),
         ];
     }
 
@@ -114,7 +126,7 @@ final class ReportController extends Controller
     {
         return [
             ['Departure', 'Capacity', 'Held', 'Confirmed', 'Available'],
-            DepartureInventory::with('departure.package')
+            madar_branch_scope(DepartureInventory::with('departure.package'), 'departure')
                 ->limit(500)->get()->map(fn ($i) => [
                     $i->departure?->code,
                     $i->total_capacity,
@@ -127,7 +139,7 @@ final class ReportController extends Controller
 
     private function suppliers($from, $to): array
     {
-        $query = SupplierRequest::with('supplier');
+        $query = madar_branch_scope(SupplierRequest::with('supplier'), 'booking');
         $from && $query->where('created_at', '>=', $from);
         $to && $query->where('created_at', '<=', $to);
 

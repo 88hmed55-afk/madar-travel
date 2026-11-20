@@ -72,7 +72,9 @@
                                     <td>{{ madar_date_label($medium->created_at) }}</td>
                                     <td class="text-end">
                                         <div class="flex flex-wrap justify-end gap-2">
-                                            @if ($url)
+                                            @if ($medium->visibility === 'private')
+                                                <a class="btn-ghost btn-sm" href="{{ route('admin.media.download', $medium) }}">{{ __('messages.common.open') }}</a>
+                                            @elseif ($url)
                                                 <a class="btn-ghost btn-sm" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ __('messages.common.open') }}</a>
                                             @endif
                                             <x-confirm-modal :id="'delete-media-'.$medium->id"

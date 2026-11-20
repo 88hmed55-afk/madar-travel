@@ -43,7 +43,7 @@ final class ConvertRequestToBooking
                 'discount' => 0,
                 'total' => 0,
                 'base_total' => 0,
-                'fx_snapshot' => ['base_currency' => $currency->code, 'rate' => '1', 'source' => 'company_setting'],
+                'fx_snapshot' => \App\Support\Fx::snapshotFor($currency->code, $currency->code),
                 'assigned_to' => $request->assigned_to ?: auth()->id(),
             ]);
 

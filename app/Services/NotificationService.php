@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Jobs\ProcessNotificationDelivery;
 use App\Models\Notification;
 use App\Models\NotificationDelivery;
 use App\Models\NotificationTemplate;
@@ -55,7 +56,8 @@ final class NotificationService
             'link' => $link,
         ]);
 
-        $provider = (string) config('madar.notification_provider', 'log');
+        // In-app delivery is truthfully complete as soon as the notification
+        // row exists and is visible in the authenticated notification inbox.
         $delivery = NotificationDelivery::create([
             'notification_id' => $notification->id,
             'channel' => 'database',
@@ -65,6 +67,7 @@ final class NotificationService
             'sent_at' => now(),
         ]);
 
+        $provider = (string) config('madar.notification_provider', 'log');
         if ($provider === 'log') {
             Log::info('MADAR notification', [
                 'event' => $eventKey,
@@ -75,5 +78,27 @@ final class NotificationService
         }
 
         return $notification->setAttribute('delivery_id', $delivery->id);
+    }
+
+    /**
+     * Queue an external channel delivery. Status starts as `queued` and is
+     * finalized by the worker; the log adapter marks it `skipped`, never sent.
+     */
+    public function queueNotification(
+        Notification $notification,
+        string $channel,
+        ?string $provider = null
+    ): NotificationDelivery {
+        $delivery = NotificationDelivery::create([
+            'notification_id' => $notification->id,
+            'channel' => $channel,
+            'provider' => $provider ?: (string) config('madar.notification_provider', 'log'),
+            'status' => 'queued',
+            'attempts' => 0,
+        ]);
+
+        ProcessNotificationDelivery::dispatch($delivery->id);
+
+        return $delivery;
     }
 }

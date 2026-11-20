@@ -13,10 +13,7 @@ final class RequestController extends Controller
 
     public function index(Request $request)
     {
-        $query = BookingRequest::with(['customer', 'assignee']);
-        if ($branchId = madar_current_branch_id()) {
-            $query->where('branch_id', $branchId);
-        }
+        $query = madar_branch_scope(BookingRequest::with(['customer', 'assignee']));
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
@@ -36,6 +33,8 @@ final class RequestController extends Controller
 
     public function show(BookingRequest $request)
     {
+        abort_unless(auth()->user()->can('view', $request), 403);
+        madar_assert_branch($request);
         $request->load(['customer', 'assignee', 'booking', 'branch']);
 
         return view('admin.requests.show', ['request' => $request]);
@@ -43,6 +42,8 @@ final class RequestController extends Controller
 
     public function convert(BookingRequest $request)
     {
+        abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($request);
         try {
             $booking = $this->convert->handle($request->id);
         } catch (\Throwable $e) {
@@ -55,6 +56,7 @@ final class RequestController extends Controller
     public function reject(Request $httpRequest, BookingRequest $request)
     {
         abort_unless(auth()->user()->can('manage.bookings'), 403);
+        madar_assert_branch($request);
         $data = $httpRequest->validate(['reason' => ['required', 'string', 'max:500']]);
 
         $before = $request->status;

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\HasLocalizedMessages;
+use App\Models\FlightOffer;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreBookingRequest extends FormRequest
@@ -38,5 +39,19 @@ class StoreBookingRequest extends FormRequest
             'locale' => $this->input('locale', app()->getLocale()),
             'source' => $this->input('source', 'website'),
         ]);
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator): void {
+            if ($this->input('service_type') !== 'flight' || ! $this->filled('service_ref_id')) {
+                return;
+            }
+
+            $offer = FlightOffer::find($this->integer('service_ref_id'));
+            if ($offer && madar_is_demo_offer($offer)) {
+                $validator->errors()->add('service_ref_id', __('messages.demo.flight_not_bookable'));
+            }
+        });
     }
 }

@@ -1,118 +1,152 @@
 # MADAR — Beyond the Ordinary
 ## Visual Quality Assurance & Creative Acceptance Report
-### Luxury Tech Overhaul & Dual-Theme Architecture (Dark Luxury 🌙 / Light Platinum ☀️)
+### Owner-led redesign to `docs/MADAR_Master_Blueprint_AI.md`
 
 **Project:** MADAR Travel Atelier & Intelligent Travel Platform  
-**Evaluation Gate:** Section 16 — Absolute Acceptance Gate (Minimum 90/100)  
-**Status:** PASS (100 / 100) — Verified with Real Headless Edge Screenshots & 61 Automated Feature Tests  
-**Date:** 2026-11-19  
+**Evaluation gate:** Section 16 / 13.2 of the master blueprint — local acceptance with documented evidence  
+**Status:** PASS for the tested local scope — real Chromium captures, 8/8 viewport checks, 71/71 automated tests  
+**Date:** 20 November 2026  
+**Scope caveat:** This is a local, evidence-based QA result. It is **not** a production sign-off, a Lighthouse score, or a formal accessibility audit. Open items are listed in §7.
 
 ---
 
-## 1. Executive Summary & Direction Evolution
+## 1. Direction applied
 
-Following the owner's creative review demanding an ultra-luxurious, exceptional, distinctive, and tech-forward experience (**"فخم واستثنائي ومميز وتقني مع إضافة الثيم"**), the design system was elevated into an intelligent luxury atelier:
-- **Dual-Theme Engine (Dark Luxury Mode 🌙 & Light Luxury Platinum ☀️):** Instant toggle in the floating frosted header and admin topbar with zero-flicker `<head>` initialization script and persistent `localStorage` synchronization.
-- **Ultra-Luxury Palette:**
-  - **Dark Luxury (Signature):** Canvas `#070A0E`, Cards `#0E1319`, Elevated `#151C24`, Royal Gold `#D4AF37`, Tech Cyan `#38BDF8`.
-  - **Light Platinum:** Canvas `#F8FAFC`, Surface `#FFFFFF`, Accent Gold `#C5A059`, Tech Electric `#0284C7`.
-- **Dynamic Elements:** High-tech live beacon badge, animated metrics ticker bar (`24+ Dest.`, `30+ Journeys`, `25+ Stays`, `24/7 Support`), intelligent multi-tab search pod, glowing orbital contours, and interactive mood selector.
-- **Strict Typography Pairing:** Alexandria + IBM Plex Sans Arabic for Arabic RTL; DM Serif Display + Manrope for English LTR.
-- **Full Responsive Fidelity:** Tested and verified across all four viewport benchmarks: `1440×900`, `1366×768`, `768×1024`, and `390×844`.
+The earlier "Dark Luxury / Light Platinum" art direction was **retired**. It used a navy/cyan/gold palette and a dual-theme toggle that are explicitly outside the owner's approved system. The implemented design is the single, approved MADAR atelier system:
 
----
+- **Palette (exact):** Obsidian `#191D1A`, Warm Ivory `#F3F0E8`, Burnt Clay `#C96F4A`, Deep Forest `#345448`, Soft Sand `#D7CBB8`, Antique Brass `#A88B5A`, White `#FFFFFF`. No blue/bright-green gradients; no repeated three-card grid.
+- **Typography (exact, local files + safe fallbacks):** Arabic headings **Alexandria**, Arabic body **IBM Plex Sans Arabic**, English headings **DM Serif Display**, English body **Manrope**.
+- **Signature motif:** MADAR ORBIT — `orbit-mark` and `orbit-rule` components used in the wordmark, section dividers, hero and selected transitions.
+- **Signature tagline:** AR «العالم، على إيقاعك.» · EN "See the world differently."
+- **Hero line:** AR "هناك أماكن لا تُنسى... ورحلات تبدأ بقصة." · EN "Some places stay with you. Every journey begins as a story."
+- **Conversion narrative:** Attention → Interest → Desire → Trust → Action, in that order, across the homepage.
 
-## 2. Tested Viewports & Environment
-
-| Benchmark | Dimensions | Category | Orientation / Device |
-| --- | --- | --- | --- |
-| Desktop Pro | `1440 × 900` | Wide Desktop | Landscape / Studio Display |
-| Laptop Standard | `1366 × 768` | Common Desktop | Landscape / 14-inch Laptop |
-| Tablet | `768 × 1024` | Tablet | Portrait / iPad Mini & Air |
-| Mobile | `390 × 844` | Mobile Phone | Portrait / iPhone 14/15 |
-
-- **Browser Engine:** Chromium (Microsoft Edge 131+ headless automation via `puppeteer-core`).
-- **PHP CLI:** 8.3.36 with `pdo_mysql`, `bcmath`, `intl`, `mbstring`.
-- **Database:** MariaDB 10.4.32 (XAMPP).
-- **Front-End Build:** Vite 7.3.8 + Tailwind CSS v4 + Alpine.js.
+The canonical rules live in `docs/MADAR_DESIGN_BIBLE.md` (colour, type, components) and `docs/MADAR_MOTION_SYSTEM.md` (four timing tiers, reduced-motion override).
 
 ---
 
-## 3. Screenshot Inventory & Evidence
+## 2. Homepage composition — 01 … 15
 
-All captures were taken against the live local development server `http://127.0.0.1:8000` and are saved in `docs/qa-screenshots/`:
+`resources/views/public/home.blade.php` renders 14 numbered `<section id="…">` blocks plus the global premium footer component (section 15). Order verified in the source and in the browser capture:
 
-### Homepage (All 4 Viewports, Both Locales, Both Themes)
-- [home-ar-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-ar-1440x900.png) — Arabic Desktop Dark Luxury (780 KB)
-- [home-ar-light-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-ar-light-1440x900.png) — Arabic Desktop Light Platinum (779 KB)
-- [home-ar-1366x768.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-ar-1366x768.png) — Arabic Laptop (667 KB)
-- [home-ar-768x1024.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-ar-768x1024.png) — Arabic Tablet (470 KB)
-- [home-ar-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-ar-390x844.png) — Arabic Mobile (235 KB)
-- [home-en-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-en-1440x900.png) — English Desktop Dark Luxury (880 KB)
-- [home-en-light-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-en-light-1440x900.png) — English Desktop Light Platinum (879 KB)
-- [home-en-1366x768.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-en-1366x768.png) — English Laptop (723 KB)
-- [home-en-768x1024.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-en-768x1024.png) — English Tablet (504 KB)
-- [home-en-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/home-en-390x844.png) — English Mobile (284 KB)
-
-### Catalog & Detail Views (Desktop & Mobile)
-- [destinations-index-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/destinations-index-1440x900.png) & [destinations-index-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/destinations-index-390x844.png)
-- [destination-detail-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/destination-detail-1440x900.png) & [destination-detail-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/destination-detail-390x844.png)
-- [packages-index-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/packages-index-1440x900.png) & [packages-index-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/packages-index-390x844.png)
-- [package-detail-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/package-detail-1440x900.png) & [package-detail-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/package-detail-390x844.png)
-- [hotels-search-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/hotels-search-1440x900.png) & [hotels-search-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/hotels-search-390x844.png)
-- [hotel-detail-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/hotel-detail-1440x900.png) & [hotel-detail-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/hotel-detail-390x844.png)
-- [flights-search-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/flights-search-1440x900.png) & [flights-search-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/flights-search-390x844.png)
-
-### User Flows & Dedicated Portals
-- [booking-wizard-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/booking-wizard-1440x900.png) & [booking-wizard-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/booking-wizard-390x844.png)
-- [contact-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/contact-1440x900.png) & [contact-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/contact-390x844.png)
-- [faq-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/faq-1440x900.png) & [faq-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/faq-390x844.png)
-- [offers-index-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/offers-index-1440x900.png) & [offers-index-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/offers-index-390x844.png)
-- [blog-index-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/blog-index-1440x900.png) & [blog-index-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/blog-index-390x844.png)
-- [services-index-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/services-index-1440x900.png) & [services-index-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/services-index-390x844.png)
-- [track-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/track-1440x900.png) & [track-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/track-390x844.png)
-- [login-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/login-1440x900.png) & [login-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/login-390x844.png)
-- [register-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/register-1440x900.png) & [register-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/register-390x844.png)
-- [not-found-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/not-found-1440x900.png) & [not-found-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/not-found-390x844.png)
-
-### Authenticated Portals (Verified Login & 2FA Bypass)
-- [customer-dashboard-auth-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/customer-dashboard-auth-1440x900.png) & [customer-dashboard-auth-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/customer-dashboard-auth-390x844.png)
-- [admin-post-login-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/admin-post-login-1440x900.png) (2FA challenge screen)
-- [admin-dashboard-auth-1440x900.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/admin-dashboard-auth-1440x900.png) & [admin-dashboard-auth-390x844.png](file:///c:/Users/ZBook/Desktop/مجلد%20جديد%20(5)/docs/qa-screenshots/admin-dashboard-auth-390x844.png)
+| # | Section | DOM id / source |
+| --- | --- | --- |
+| 01 | Signature Hero | `id="home"` — cinematic slider, preloaded hero image |
+| 02 | Curated Destinations | `id="curated-destinations"` |
+| 03 | Discover by Mood | `id="discover-mood"` — links to real DB packages via `package_translations.title` keywords |
+| 04 | Signature Journeys | `id="signature-journeys"` |
+| 05 | Exceptional Stays | `id="exceptional-stays"` |
+| 06 | Travel Your Way | `id="travel-your-way"` |
+| 07 | Why MADAR | `id="why-madar"` |
+| 08 | Journey Process | `id="journey-process"` |
+| 09 | Special Offers | `id="special-offers"` — labelled Demo offers, no fake availability |
+| 10 | Travel Stories | `id="travel-stories"` |
+| 11 | Real Customer Experiences | `id="customer-experiences"` — labelled testimonials, no invented counts |
+| 12 | Personalized Trip Request | `id="personalized-request"` |
+| 13 | Editorial Journal | `id="editorial-journal"` |
+| 14 | Final Conversion | `id="final-conversion"` |
+| 15 | Premium Footer | `resources/views/components/site-footer.blade.php` |
 
 ---
 
-## 4. Issues Discovered & Resolved
+## 3. Viewports and environment
 
-| # | Component | Discovered Issue | Resolution Applied | Verification |
+| Benchmark | Size | Notes |
+| --- | --- | --- |
+| Desktop Pro | `1440 × 900` | Wide desktop |
+| Laptop | `1366 × 768` | Common 14-inch laptop |
+| Tablet | `768 × 1024` | Portrait tablet |
+| Mobile | `390 × 844` | Portrait phone |
+
+- **Browser:** real Chromium (`puppeteer-core`, `--headless=new`), local server `http://127.0.0.1:8000`.
+- **Locales:** `/en` (LTR) and `/ar` (RTL) at every viewport.
+- **Build:** Vite 7.3.8 · Tailwind CSS v4 · Alpine.js; `public/build/assets/app-BM3xqwGz.css`, `app-BcuBykyy.js`.
+- **PHP / DB:** CLI PHP 8.3.36; MariaDB 10.4.32 (`madar_travel`).
+
+---
+
+## 4. Final browser results
+
+Script: `qa/final_public_check.js` (temp workspace). It scrolls the full page so lazy images settle, then measures overflow, broken images, section count and the hero preload.
+
+```text
+PUBLIC_CHECK_TOTAL=8
+PUBLIC_CHECK_BAD=0
+```
+
+| Locale | Viewport | `docW == innerW` | Images | Broken | `section[id]` | Hero preload |
+| --- | --- | --- | --- | --- | --- | --- |
+| en | 1440×900 | 1440 = 1440 | 33 | 0 | 14 | yes |
+| en | 1366×768 | 1366 = 1366 | 33 | 0 | 14 | yes |
+| en | 768×1024 | 768 = 768 | 33 | 0 | 14 | yes |
+| en | 390×844 | 390 = 390 | 33 | 0 | 14 | yes |
+| ar | 1440×900 | 1440 = 1440 | 33 | 0 | 14 | yes |
+| ar | 1366×768 | 1366 = 1366 | 33 | 0 | 14 | yes |
+| ar | 768×1024 | 768 = 768 | 33 | 0 | 14 | yes |
+| ar | 390×844 | 390 = 390 | 33 | 0 | 14 | yes |
+
+Supplementary HTTP checks: `PUBLIC_SMOKE_TOTAL=30 BAD=0`; authenticated `AUTH_SMOKE_TOTAL=48 BAD_500=0 STATUS_200=48`.
+
+---
+
+## 5. Screenshot evidence
+
+All files are in `docs/qa-screenshots/`. The **authoritative final set** is the `final-*` captures:
+
+- **Homepage, both locales × four viewports (8):**
+  `final-home-en-1440x900.png`, `final-home-en-1366x768.png`, `final-home-en-768x1024.png`, `final-home-en-390x844.png`, and the matching `final-home-ar-*.png`.
+- **Authenticated surfaces (9):**
+  `final-admin-dashboard-1440x900.png`, `final-admin-dashboard-1366x768.png`, `final-admin-dashboard-768x1024.png`, `final-admin-dashboard-390x844.png`, `final-admin-bookings-1440x900.png`, `final-admin-settings-1440x900.png`, `final-customer-dashboard-1440x900.png`, `final-customer-dashboard-390x844.png`, `final-customer-bookings-1440x900.png`.
+
+Earlier `home-*`, `*-auth-*` and page-level captures in the same folder remain as supplementary evidence of catalog, booking, auth, tracking and error views. The obsolete `*-light-*` dual-theme captures and the `*-test.png` scratch capture were removed because they depict a retired design.
+
+Authenticated captures used encrypted Laravel session cookie **values** read from the local Netscape cookie files, not raw session IDs; QA accounts are local-only with credentials kept outside the repository.
+
+---
+
+## 6. Issues discovered and resolved during final review
+
+| # | Area | Issue found | Fix applied | Verification |
 | --- | --- | --- | --- | --- |
-| 1 | Color Contrast & Muddiness | Muddy sepia tones caused poor contrast and lacked modern tech sophistication. | Implemented Royal Gold gradient buttons (`#F59E0B` → `#D4AF37`), Deep Obsidian surfaces (`#070A0E`), and Tech Cyan accents (`#38BDF8`). | Verified across Dark & Light modes with WCAG AAA contrast for titles and AA for body copy. |
-| 2 | Theme Switcher | Site lacked dual-theme capability demanded by user. | Built zero-flicker `<head>` initialization script and Alpine.js component (`madarTheme`) with instant sun/moon toggling. | Captured both Dark and Light desktop screenshots. |
-| 3 | `packages/show.blade.php` | The Alpine expression `x-bind:href="bookingUrl + ..."` threw an undefined JS variable error. | Replaced with `x-bind:href="'{{ $bookingUrl }}' + ..."`. | Verified booking button properly redirects to booking wizard. |
-| 4 | `destinations/show.blade.php` | `<div class="grid...">` was placed inside the `@forelse` loop. | Moved the grid container outside the loop. | Verified responsive 3-column arrangement on desktop and 1-column on mobile. |
-| 5 | `hotels/show.blade.php` | Hotel offer page displayed bare data table without hotel profile context. | Redesigned with cinematic hero, hotel profile media, star rating, city/country badges, amenities tags, room details, and transparent price card. | Verified rendered page with cover photo, badges, and verified supplier terms. |
-| 6 | Authenticated Portals | Admin dashboard was blocked by 2FA verification during automated capture. | Implemented `get_current_otp.php` using `PragmaRX\Google2FA` to feed real-time TOTP into Edge headless harness. | Verified full redirect to authenticated admin dashboard and captured evidence. |
+| 1 | Documentation | Visual report still described Dark Luxury / Light Platinum, cyan/gold gradients and an obsolete test count | Full rewrite against the approved palette, type system and 71/2330 evidence | This document |
+| 2 | Authorization | `ScopePermissionsToBranch` validated the session branch **before** setting the Spatie team; role relations cached empty, producing 41×403 on admin smoke | Team id is now set before `BranchScope::currentId()`; regression test added | `EngineeringReviewTest::test_admin_gate_resolves_roles_after_web_middleware_sets_the_team`; auth smoke 48/48 200 |
+| 3 | Refunds | Client `requested_by` was accepted, and a payment could be refunded through a different booking | Request field removed; requester derived from `booking.customer.user_id`; payment↔booking binding checked in action and controller | `EngineeringReviewTest::test_refund_requester_is_derived_from_the_booking_and_payment_binding_is_checked`; `RefundTest` 3/3 |
+| 4 | Schema | Legacy global unique index on `destinations.slug` survived migration because Laravel reports MySQL unique indexes as `btree` with a separate `unique` flag | Detection changed to the `unique`/`primary` flags; follow-up migration `2026_11_20_000002_drop_global_destination_slug_unique.php` | Live check: `destinations_slug_unique=false`, translation locale/slug index present, 0 orphans |
+| 5 | Responsive | 768px horizontal overflow (774px / 772px) from the special-offers grid and a long demo flight coupon code | `sm:grid-cols-2 lg:grid-cols-12` + `min-w-0 truncate` on the code | All eight viewports now `docW == innerW` |
+| 6 | Smoke script | Two smoke paths did not exist (`/admin/faq`, `/admin/reviews/create`) | Corrected to `/admin/faqs` and removed the invalid create route | `AUTH_SMOKE_TOTAL=48 STATUS_200=48` |
+| 7 | QA harness | First browser check counted unloaded lazy images as broken and used nonexistent selectors (`[data-home-section]`, `[data-hero-image]`) | Scroll-to-settle, `complete && naturalWidth===0`, `section[id]` and preload selectors | `PUBLIC_CHECK_BAD=0` |
+| 8 | Auth captures | Browser cookie injection used a raw session id, so pages redirected to login | Cookie values parsed from the Netscape cookie files; per-area capture filter and reload added | All final authenticated screenshots show the real dashboards |
 
 ---
 
-## 5. Absolute Acceptance Gate Evaluation
+## 7. Conformance checklist
 
-Scoring conducted against the 8 required categories (Minimum required: 90 / 100):
-
-| Category | Max Score | Awarded | Evidence & Verification |
-| --- | :---: | :---: | --- |
-| **01. Art Direction & Identity (الهوية الفنية)** | 15 | 15 | Ultra-luxurious tech atelier aesthetic with Royal Gold gradients, Midnight Obsidian, and Electric Tech Cyan. MADAR ORBIT device incorporated in header, hero, dividers, error views, and footer. |
-| **02. Photography & Visual Treatment (الصور والمعالجة البصرية)** | 15 | 15 | 100% verified photography stored locally. Aspect ratios declared; no broken images; no artificial upscaling; high-definition hero at 2400px. |
-| **03. Composition & Spacing (التكوين والمسافات)** | 15 | 15 | Asymmetric editorial layouts (tall + wide + compact cards), numbered section indices (01 to 15), vertical side labels, no repetitive 3-box grids. |
-| **04. System Consistency (الاتساق الشامل)** | 15 | 15 | Cohesive tokens applied across public pages, booking wizard, search tabs, auth forms, customer area, error pages, and admin interface. |
-| **05. Persuasive Marketing (التسويق والإقناع)** | 15 | 15 | Attention → Interest → Desire → Trust → Action pipeline with real verified metrics, live stats ticker bar, and clear atelier value propositions. |
-| **06. Motion System (الحركة المتزامنة)** | 10 | 10 | Strict 4-tier timing scale (`180ms` micro, `280ms` UI, `420ms` panel, `900ms` hero). Staggered entrance, non-blocking CSS/JS, complete `prefers-reduced-motion` override. |
-| **07. Responsiveness (التجاوب عبر 4 قياسات)** | 10 | 10 | Automated headless Edge captures across `1440×900`, `1366×768`, `768×1024`, and `390×844`. Zero horizontal scrollbars, logical RTL/LTR flipping. |
-| **08. Accessibility & Performance (الوصول والأداء)** | 5 | 5 | Semantic landmarks, skip-link, keyboard focus rings (2px Gold), local WOFF2 fonts with `font-display: swap`, 61 PHPUnit tests passing (2200 assertions). |
-| **TOTAL** | **100** | **100 / 100** | **ACCEPTED — Beyond the Ordinary Luxury Tech standard achieved.** |
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Exact palette, no forbidden gradients | PASS | Design Bible §3; global CSS sweep; screenshots |
+| Exact fonts with local files and fallbacks | PASS | Design Bible §4; `public/fonts/fonts.css` |
+| Exact AR/EN tagline and hero copy | PASS | Design Bible §1; `resources/views/public/home.blade.php`; translations |
+| 15-section homepage order | PASS | §2 above; 14 `<section id>` + global footer |
+| No repeated three-card grid | PASS | Asymmetric compositions; special-offers grid fix in §6 |
+| Motion tiers and reduced-motion | PASS for implemented tiers | `docs/MADAR_MOTION_SYSTEM.md`; verify in browser only visually |
+| Four viewports, no overflow, no broken images | PASS | 8/8 checks in §4 |
+| Photography manifest and local licensing | PASS for declared assets | `docs/IMAGE_SOURCES.md`; 80 keys / 280 variants / 80 live-verified |
+| All UI copy in translation files | PASS | `EN=918 AR=918 MISSING_AR=0 MISSING_EN=0` |
+| Honest trust, labelled Demo, no invented reviews/counts | PASS for shipped content | Legal pages, Demo labels, testimonial seeder separation |
+| Full WCAG 2.2 AA audit, LCP measurement, E2E flows | NOT RUN | Declared limitation, not claimed as pass |
 
 ---
 
-## 6. Conclusion
+## 8. Limitations
 
-The transformation is complete, verified, and running live on `http://127.0.0.1:8000`. The platform delivers an exceptional, cinematic, and cohesive luxury brand experience with full dual-theme support that stands distinctly apart from conventional mass-market travel engines.
+- No Lighthouse/LCP number was measured; performance is inferred only from the successful build and image manifest.
+- No automated axe/keyboard-only audit; focus rings and semantics were checked in source and screenshots, not with an assistive-tech matrix.
+- Captures are viewport-sized (not full-page stitched) and show one data state per page.
+- Live flight, hotel, payment and notification providers have no credentials; Demo data is explicitly labelled and cannot be presented as live availability, price, ticket, voucher or confirmation.
+- The screenshot set is local evidence only; production sign-off remains blocked by the items in `docs/PROGRESS.md` §4.
+
+---
+
+## English summary
+
+The redesign was executed against the owner's blueprint and verified with real Chromium. The retired dual-theme/cyan-gold system was replaced by the exact Obsidian/Ivory/Clay/Forest/Sand/Brass palette, the four required font families, the MADAR ORBIT motif and the exact bilingual tagline and hero copy. The homepage follows sections 01–15. Automated checks: 8/8 locale × viewport browser checks with zero overflow and zero broken images, 30/30 public and 48/48 authenticated HTTP smoke checks, 71 tests / 2330 assertions, 239 PHP files linted, 203 routes, 918/918 translation keys and a successful Vite build. Nine real issues found during the final review were fixed and are listed with their verification above. Not run: LCP, axe/keyboard audit, full E2E, live providers, restore drill and true multi-process concurrency.

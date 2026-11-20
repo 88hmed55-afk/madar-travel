@@ -11,10 +11,7 @@ final class CrmController extends Controller
 {
     public function customers(Request $request)
     {
-        $query = Customer::with('branch');
-        if ($branchId = madar_current_branch_id()) {
-            $query->where('branch_id', $branchId);
-        }
+        $query = madar_branch_scope(Customer::with('branch'));
         if ($request->filled('q')) {
             $search = '%'.$request->string('q')->toString().'%';
             $query->where(function ($q) use ($search) {
@@ -31,6 +28,8 @@ final class CrmController extends Controller
 
     public function customer(Customer $customer)
     {
+        abort_unless(auth()->user()->can('view', $customer), 403);
+        madar_assert_branch($customer);
         $customer->load(['user', 'branch', 'bookings.currency', 'bookingRequests', 'travelers']);
 
         return view('admin.customers.show', ['customer' => $customer]);
@@ -38,7 +37,7 @@ final class CrmController extends Controller
 
     public function travelers(Request $request)
     {
-        $query = Traveler::with('customer');
+        $query = madar_branch_scope(Traveler::with('customer'), 'customer');
         if ($request->filled('q')) {
             $search = '%'.$request->string('q')->toString().'%';
             $query->where(function ($q) use ($search) {

@@ -1,8 +1,11 @@
 @include('components.helpers')
 
 @php
-    $branches = $branches ?? collect();
-    $activeBranch = session('branch_id', auth()->user()?->branch_id);
+    $allowedBranchIds = madar_allowed_branch_ids();
+    $branches = $branches ?? (count($allowedBranchIds) > 1
+        ? \App\Models\Branch::query()->whereIn('id', $allowedBranchIds)->where('is_active', true)->orderBy('name')->pluck('name', 'id')
+        : collect());
+    $activeBranch = session()->exists('branch_id') ? session('branch_id') : auth()->user()?->branch_id;
     $pageHeading = $title ?? __('messages.admin.dashboard.title');
 @endphp
 
@@ -25,10 +28,13 @@
         @endif
 
         @if ($branches instanceof \Illuminate\Support\Collection && $branches->isNotEmpty())
-            <form method="GET" action="{{ url()->current() }}" class="hidden md:block">
+            <form method="POST" action="{{ route('admin.branch.switch') }}" class="hidden md:block">
+                @csrf
                 <label class="sr-only" for="admin-branch">{{ __('messages.admin.branch.switch') }}</label>
                 <select id="admin-branch" name="branch_id" class="input w-auto py-2 text-xs" x-on:change="$el.form.submit()">
-                    <option value="" @selected(! $activeBranch)>{{ __('messages.admin.branch.all') }}</option>
+                    @if (count($allowedBranchIds) > 1)
+                        <option value="" @selected($activeBranch === '' || $activeBranch === null)>{{ __('messages.admin.branch.all') }}</option>
+                    @endif
                     @foreach ($branches as $key => $branch)
                         @php
                             $branchId = is_object($branch) ? $branch->id : $key;

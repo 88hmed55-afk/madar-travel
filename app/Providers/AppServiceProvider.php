@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
             ->by($request->ip().'|'.mb_strtolower((string) $request->input('email'))));
 
         RateLimiter::for('otp', fn (Request $request) => Limit::perMinutes(10, 3)
-            ->by($request->ip().'|'.(string) $request->input('destination')));
+            ->by($request->ip().'|'.(string) ($request->input('reference') ?: $request->input('destination'))));
 
         RateLimiter::for('requests', fn (Request $request) => Limit::perMinute(8)->by($request->ip()));
     }

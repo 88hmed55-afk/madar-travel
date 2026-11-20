@@ -68,6 +68,55 @@ final class MediaController extends Controller
         return back()->with('success', __('messages.saved'));
     }
 
+    public function download(Media $medium)
+    {
+        $medium->loadMissing([
+            'paymentEvidence.payment.booking',
+            'serviceOrderDocuments.order.booking',
+            'hotelConfirmations.bookingItem.booking',
+        ]);
+
+        $recordBranchId = null;
+        foreach ($medium->paymentEvidence as $evidence) {
+            $recordBranchId ??= $evidence->payment?->booking?->branch_id;
+        }
+        foreach ($medium->serviceOrderDocuments as $document) {
+            $recordBranchId ??= $document->order?->booking?->branch_id;
+        }
+        foreach ($medium->hotelConfirmations as $confirmation) {
+            $recordBranchId ??= $confirmation->bookingItem?->booking?->branch_id;
+        }
+
+        $currentBranchId = madar_current_branch_id();
+        if ($recordBranchId && $currentBranchId && (int) $recordBranchId !== $currentBranchId) {
+            abort(404);
+        }
+
+        $permission = 'manage.content';
+        if ($medium->paymentEvidence()->exists()) {
+            $permission = 'manage.finance';
+        } elseif ($medium->serviceOrderDocuments()->exists() || $medium->hotelConfirmations()->exists()) {
+            $permission = 'manage.suppliers';
+        }
+        abort_unless(auth()->user()->can($permission), 403);
+
+        $disk = in_array($medium->disk, ['public', 'private'], true) ? $medium->disk : 'private';
+        abort_unless(Storage::disk($disk)->exists($medium->path), 404);
+
+        $contents = Storage::disk($disk)->get($medium->path);
+        $mime = $medium->mime ?: Storage::disk($disk)->mimeType($medium->path) ?: 'application/octet-stream';
+        $filename = preg_replace('/[^A-Za-z0-9._-]/', '_', basename($medium->path)) ?: 'download';
+
+        madar_audit('media.downloaded', $medium, null, null, 'Authenticated private/protected media download.');
+
+        return response($contents, 200, [
+            'Content-Type' => $mime,
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'no-store, private',
+        ]);
+    }
+
     public function destroy(Media $medium)
     {
         abort_unless(auth()->user()->can('manage.content'), 403);

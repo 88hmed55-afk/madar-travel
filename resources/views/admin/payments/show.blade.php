@@ -52,11 +52,10 @@
             @else
                 <ul class="mt-4 space-y-3">
                     @foreach ($payment->evidence as $evidence)
-                        @php $url = madar_media_url($evidence->media ?? null); @endphp
                         <li class="rounded-sm border border-sand p-3 text-sm">
                             <p class="text-xs text-muted">{{ madar_date_label($evidence->uploaded_at, true) }}</p>
-                            @if ($url)
-                                <a class="link text-xs" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ __('messages.common.open') }}</a>
+                            @if ($evidence->media)
+                                <a class="link text-xs" href="{{ route('admin.media.download', $evidence->media) }}">{{ __('messages.common.open') }}</a>
                             @else
                                 <p class="muted text-xs">{{ __('messages.common.not_available') }}</p>
                             @endif

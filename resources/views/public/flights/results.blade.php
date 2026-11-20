@@ -29,6 +29,9 @@
                     <p class="text-xs text-muted">{{ __('messages.flights.offer.carrier') }}</p>
                     <p class="font-semibold text-primary">{{ $offer->supplier?->name ?? __('messages.common.not_available') }}</p>
                     <p class="muted mt-1 text-xs">{{ __('messages.flights.offer.source') }}: {{ madar_date_label($offer->queried_at, true) }}</p>
+                    @if (madar_is_demo_offer($offer))
+                        <span class="badge-demo mt-2">{{ __('messages.common.demo') }}</span>
+                    @endif
                 </div>
                 <div class="flex flex-wrap items-center gap-4">
                     <div>

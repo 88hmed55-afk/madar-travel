@@ -6,72 +6,87 @@
     @include('components.helpers')
 
     <div class="container-madar py-10 sm:py-14">
-        <x-page-banner class="mb-8"
+        {{-- High-End Cinematic Page Banner --}}
+        <x-page-banner class="mb-10"
                        :title="__('messages.destinations.index.title')"
                        :subtitle="__('messages.destinations.index.intro')"
                        :eyebrow="__('messages.nav.destinations')"
                        image="destination-sanaa" />
 
-        <form method="GET" action="{{ route('destinations.index') }}" class="card-pad mb-8" role="search">
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                <div class="lg:col-span-2">
-                    <label class="label" for="dest-q">{{ __('messages.common.search') }}</label>
-                    <input id="dest-q" type="search" name="q" value="{{ data_get($filters ?? [], 'q') }}"
-                           placeholder="{{ __('messages.search.placeholder.destination') }}" class="input">
+        {{-- Intelligent Filter Pod --}}
+        <div class="card p-6 sm:p-8 mb-10 border border-border-card bg-surface shadow-md">
+            <div class="flex items-center justify-between border-b border-border-subtle pb-4 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex size-8 items-center justify-center rounded-lg bg-accent/15 text-accent font-bold">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </span>
+                    <h2 class="font-display text-lg font-bold text-heading">فلترة وتخصيص الوجهات</h2>
                 </div>
-                <div>
-                    <label class="label" for="dest-country">{{ __('messages.destinations.filter.country') }}</label>
-                    <select id="dest-country" name="country" class="input">
-                        <option value="">{{ __('messages.common.all') }}</option>
-                        @foreach (($countries ?? collect()) as $country)
-                            <option value="{{ $country->id }}" @selected((string) data_get($filters ?? [], 'country') === (string) $country->id)>{{ madar_field($country, 'name') }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="label" for="dest-continent">{{ __('messages.destinations.filter.continent') }}</label>
-                    <select id="dest-continent" name="continent" class="input">
-                        <option value="">{{ __('messages.common.all') }}</option>
-                        @foreach (($continents ?? []) as $optionValue => $optionLabel)
-                            @php $optionValue = is_int($optionValue) ? $optionLabel : $optionValue; @endphp
-                            <option value="{{ $optionValue }}" @selected((string) data_get($filters ?? [], 'continent') === (string) $optionValue)>{{ $optionLabel }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="label" for="dest-type">{{ __('messages.destinations.filter.type') }}</label>
-                    <select id="dest-type" name="type" class="input">
-                        <option value="">{{ __('messages.common.all') }}</option>
-                        @foreach (($types ?? []) as $optionValue => $optionLabel)
-                            @php $optionValue = is_int($optionValue) ? $optionLabel : $optionValue; @endphp
-                            <option value="{{ $optionValue }}" @selected((string) data_get($filters ?? [], 'type') === (string) $optionValue)>{{ $optionLabel }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="label" for="dest-season">{{ __('messages.destinations.filter.season') }}</label>
-                    <select id="dest-season" name="season" class="input">
-                        <option value="">{{ __('messages.common.all') }}</option>
-                        @foreach (($seasons ?? []) as $optionValue => $optionLabel)
-                            @php $optionValue = is_int($optionValue) ? $optionLabel : $optionValue; @endphp
-                            <option value="{{ $optionValue }}" @selected((string) data_get($filters ?? [], 'season') === (string) $optionValue)>{{ $optionLabel }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-5">
-                    <button type="submit" class="btn-primary">{{ __('messages.common.apply') }}</button>
-                    <a href="{{ route('destinations.index') }}" class="btn-ghost">{{ __('messages.common.clear_filters') }}</a>
-                </div>
+                <span class="text-xs font-semibold text-accent">
+                    عرض {{ $destinations->total() }} وجهة معتمدة
+                </span>
             </div>
-        </form>
 
-        @forelse ($destinations as $destination)
-            @if ($loop->first)<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">@endif
-            <x-destination-card :destination="$destination" :count="$destination->packages_count ?? null" />
-            @if ($loop->last)</div>@endif
-            <x-pagination :paginator="$destinations" />
-        @empty
+            <form method="GET" action="{{ route('destinations.index') }}" role="search">
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                    <div class="lg:col-span-2">
+                        <label class="control-label" for="dest-q">{{ __('messages.common.search') }}</label>
+                        <input id="dest-q" type="search" name="q" value="{{ data_get($filters ?? [], 'q') }}"
+                               placeholder="{{ __('messages.search.placeholder.destination') }}" class="input">
+                    </div>
+                    <div>
+                        <label class="control-label" for="dest-country">{{ __('messages.destinations.filter.country') }}</label>
+                        <select id="dest-country" name="country" class="input">
+                            <option value="">{{ __('messages.common.all') }}</option>
+                            @foreach (($countries ?? collect()) as $country)
+                                <option value="{{ $country->id }}" @selected((string) data_get($filters ?? [], 'country') === (string) $country->id)>{{ madar_field($country, 'name') }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="control-label" for="dest-continent">{{ __('messages.destinations.filter.continent') }}</label>
+                        <select id="dest-continent" name="continent" class="input">
+                            <option value="">{{ __('messages.common.all') }}</option>
+                            @foreach (($continents ?? []) as $optionValue => $optionLabel)
+                                @php $optionValue = is_int($optionValue) ? $optionLabel : $optionValue; @endphp
+                                <option value="{{ $optionValue }}" @selected((string) data_get($filters ?? [], 'continent') === (string) $optionValue)>{{ $optionLabel }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="control-label" for="dest-season">{{ __('messages.destinations.filter.season') }}</label>
+                        <select id="dest-season" name="season" class="input">
+                            <option value="">{{ __('messages.common.all') }}</option>
+                            @foreach (($seasons ?? []) as $optionValue => $optionLabel)
+                                @php $optionValue = is_int($optionValue) ? $optionLabel : $optionValue; @endphp
+                                <option value="{{ $optionValue }}" @selected((string) data_get($filters ?? [], 'season') === (string) $optionValue)>{{ $optionLabel }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-5 pt-2">
+                        <button type="submit" class="btn-primary">
+                            <span>{{ __('messages.common.apply') }}</span>
+                            <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                        </button>
+                        <a href="{{ route('destinations.index') }}" class="btn-ghost">{{ __('messages.common.clear_filters') }}</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {{-- Destination Cards Grid --}}
+        @if ($destinations->count() > 0)
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($destinations as $destination)
+                    <x-destination-card :destination="$destination" :count="$destination->packages_count ?? null" variant="feature" />
+                @endforeach
+            </div>
+
+            <div class="mt-12">
+                <x-pagination :paginator="$destinations" />
+            </div>
+        @else
             <x-empty-state :message="__('messages.destinations.empty')" />
-        @endforelse
+        @endif
     </div>
 @endsection

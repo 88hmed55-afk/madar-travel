@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\BranchAdminController;
+use App\Http\Controllers\Admin\BranchSwitchController;
 use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\CrmController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -48,6 +49,7 @@ use App\Http\Controllers\Public\FlightController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\HotelController;
 use App\Http\Controllers\Public\LanguageController;
+use App\Http\Controllers\Public\LegalController;
 use App\Http\Controllers\Public\PackageController;
 use App\Http\Controllers\Public\ServiceController;
 use App\Http\Controllers\Public\TrackController;
@@ -87,6 +89,10 @@ Route::prefix('{locale?}')->where(['locale' => 'ar|en'])->group(function () {
     Route::get('/contact', [ContentController::class, 'contact'])->name('contact.create');
     Route::post('/contact', [ContentController::class, 'contactStore'])->name('contact.store')->middleware('throttle:requests');
     Route::get('/pages/{slug}', [ContentController::class, 'page'])->name('pages.show');
+    Route::get('/legal/{key}', [LegalController::class, 'show'])->name('legal.show')
+        ->whereIn('key', ['terms', 'privacy', 'cancellation-refund']);
+    Route::get('/legal/{key}/download', [LegalController::class, 'download'])->name('legal.download')
+        ->whereIn('key', ['terms', 'privacy', 'cancellation-refund']);
 
     Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store')->middleware('throttle:requests');
@@ -94,7 +100,7 @@ Route::prefix('{locale?}')->where(['locale' => 'ar|en'])->group(function () {
 
     Route::get('/track', [TrackController::class, 'create'])->name('track.create');
     Route::post('/track/send', [TrackController::class, 'send'])->name('track.send')->middleware('throttle:otp');
-    Route::post('/track/verify', [TrackController::class, 'verify'])->name('track.verify');
+    Route::post('/track/verify', [TrackController::class, 'verify'])->name('track.verify')->middleware('throttle:otp');
     Route::get('/track/{reference}', [TrackController::class, 'show'])->name('track.show');
 
     // -------------------- Authentication --------------------
@@ -137,6 +143,7 @@ Route::prefix('{locale?}')->where(['locale' => 'ar|en'])->group(function () {
     // -------------------- Admin area --------------------
     Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::post('/branch/switch', [BranchSwitchController::class, 'store'])->name('branch.switch');
 
         Route::get('/requests', [AdminRequestController::class, 'index'])->name('requests.index');
         Route::get('/requests/{request}', [AdminRequestController::class, 'show'])->name('requests.show');
@@ -183,6 +190,7 @@ Route::prefix('{locale?}')->where(['locale' => 'ar|en'])->group(function () {
 
         Route::get('/media', [MediaController::class, 'index'])->name('media.index');
         Route::post('/media', [MediaController::class, 'store'])->name('media.store');
+        Route::get('/media/{medium}/download', [MediaController::class, 'download'])->name('media.download');
         Route::delete('/media/{medium}', [MediaController::class, 'destroy'])->name('media.destroy');
 
         Route::get('/notifications', [AdminNotificationController::class, 'index'])->name('notifications.index');

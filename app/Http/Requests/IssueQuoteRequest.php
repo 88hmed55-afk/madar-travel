@@ -30,8 +30,6 @@ class IssueQuoteRequest extends FormRequest
             'fees' => ['nullable', 'numeric', 'min:0'],
             'discount' => ['nullable', 'numeric', 'min:0'],
             'deposit' => ['nullable', 'numeric', 'min:0'],
-            'fx_rate' => ['nullable', 'numeric', 'min:0'],
-            'fx_source' => ['nullable', 'string', 'max:80'],
             'valid_hours' => ['nullable', 'integer', 'min:1', 'max:720'],
             'terms' => ['nullable', 'string', 'max:5000'],
         ];

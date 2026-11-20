@@ -73,6 +73,7 @@ final class FlightController extends Controller
 
         return view('public.flights.offer', [
             'offer' => $offer,
+            'isDemo' => madar_is_demo_offer($offer),
             'currencies' => Currency::where('is_active', true)->orderBy('code')->get(),
         ]);
     }

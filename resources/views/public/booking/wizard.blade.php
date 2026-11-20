@@ -46,11 +46,11 @@
     <div class="container-madar py-10 sm:py-14">
         <x-section-heading :title="__('messages.booking.title')" />
 
-        <ol class="mb-8 grid grid-cols-4 gap-2" aria-label="{{ __('messages.booking.step_label') }}">
+        <ol class="mb-8 grid grid-cols-4 gap-3" aria-label="{{ __('messages.booking.step_label') }}">
             @foreach ($steps as $number => $label)
                 <li>
-                    <div class="h-1.5 rounded-full {{ $number <= $step ? 'bg-forest' : 'bg-canvas' }}"></div>
-                    <p class="mt-2 text-[11px] font-semibold {{ $number === $step ? 'text-forest' : 'text-muted' }}">
+                    <div class="h-2 rounded-full {{ $number <= $step ? 'bg-gradient-to-r from-accent to-amber-500 shadow-sm' : 'bg-border-card' }}"></div>
+                    <p class="mt-2 text-xs font-bold {{ $number === $step ? 'text-accent' : ($number < $step ? 'text-heading' : 'text-muted') }}">
                         <span class="sr-only">{{ __('messages.booking.step_label') }} {{ $number }} {{ __('messages.booking.step_of') }} 4: </span>
                         {{ $label }}
                     </p>
@@ -165,6 +165,13 @@
                     </section>
 
                     <div class="space-y-3">
+                        <p class="muted text-xs">{{ __('messages.legal.request_notice') }}</p>
+                        @if (\Illuminate\Support\Facades\Route::has('legal.show'))
+                            <p class="text-xs">
+                                <a class="link" href="{{ route('legal.show', ['key' => 'terms']) }}">{{ __('messages.legal.terms.title') }}</a>
+                                · <a class="link" href="{{ route('legal.show', ['key' => 'privacy']) }}">{{ __('messages.legal.privacy.title') }}</a>
+                            </p>
+                        @endif
                         <x-field name="consent" type="checkbox" :label="__('messages.booking.consent_privacy')" :value="old('consent')" required />
                     </div>
 

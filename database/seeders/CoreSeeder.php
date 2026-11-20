@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Branch;
 use App\Models\CompanySetting;
 use App\Models\Currency;
+use App\Models\ExchangeRate;
 use App\Models\Faq;
 use App\Models\FaqTranslation;
 use App\Models\IntegrationAccount;
@@ -27,6 +28,30 @@ final class CoreSeeder extends Seeder
         ];
         foreach ($currencies as $currency) {
             Currency::firstOrCreate(['code' => $currency['code']], $currency);
+        }
+
+        // Local demo/reference rates only. They are dated and sourced so future
+        // historical records remain reproducible; production rates must be
+        // entered by the owner from an approved source.
+        $referenceRates = [
+            ['USD', 'YER', '250.00000000'],
+            ['YER', 'USD', '0.00400000'],
+            ['SAR', 'YER', '66.66666667'],
+            ['YER', 'SAR', '0.01500000'],
+            ['USD', 'SAR', '3.75000000'],
+            ['SAR', 'USD', '0.26666667'],
+        ];
+        foreach ($referenceRates as [$from, $to, $rate]) {
+            ExchangeRate::firstOrCreate([
+                'from_currency_id' => Currency::where('code', $from)->value('id'),
+                'to_currency_id' => Currency::where('code', $to)->value('id'),
+                'source' => 'local_demo_reference',
+            ], [
+                'rate' => $rate,
+                'valid_from' => now()->subYear(),
+                'valid_to' => null,
+                'entered_by' => null,
+            ]);
         }
 
         $branch = Branch::firstOrCreate(['code' => 'MAIN'], [

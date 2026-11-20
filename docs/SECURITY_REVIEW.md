@@ -1,111 +1,114 @@
 # مراجعة الأمن والخصوصية — MADAR
 ## Security & Privacy Review — MADAR
 
-> **المرجع الملزم:** `docs/MADAR_Master_Blueprint_AI.md` (الأقسام 2.2، 9.7، 11، 13.1). تاريخ المراجعة: 19 نوفمبر 2026.
+> **المرجع الملزم:** `docs/MADAR_Master_Blueprint_AI.md` (الأقسام 2.2، 9.7، 11، 13.1، 16). تاريخ المراجعة: 20 نوفمبر 2026.
 >
-> **نوع المراجعة:** مراجعة تصميم/كود ثابتة (static review) قائمة على الملفات الموجودة. **لم تُجرَ بعد اختبارات الاختراق/IDOR/CSRF الآلية**؛ النتائج الواردة هنا ليست شهادة امتثال نهائية. راجع `docs/TEST_REPORT.md`.
+> **نوع المراجعة:** مراجعة كود + اختبارات انحدار + فحص دخان محلي. ** ليست شهادة اختراق نهائية**؛ مسح IDOR/XSS الآلي الكامل وتقييم الإنتاج لم يُنفّذا. الدليل الكامل في `docs/TEST_REPORT.md`.
 
 ---
 
-## 1. نموذج التهديد Threat model (مختصر)
+## 1. نموذج التهديد Threat model
 
-| التهديد | الأصل المعني | الضابط الحالي |
-| --- | --- | --- |
-| تسجيل دخول بالتخمين/تعداد الحسابات | `AuthController@login` | `RateLimiter` (5/دقيقة/IP+بريد)، رسالة موحّدة `invalid_credentials`، لا كشف لوجود الحساب، إعادة توليد الجلسة. |
-| وصول موظف لبيانات فرع آخر | كل موارد الإدارة | `ScopePermissionsToBranch` + Spatie `branch_id` + `madar_current_branch_id()` + `Booking::forBranch()`. |
-| IDOR بتغيير المعرّف/المرجع | حجوزات العملاء، التتبع | `ResourcePolicy::isOwner`، scopes `ownedBy`، جلسة `madar.tracked.{reference}` إلزامية قبل عرض التتبع. |
-| تصعيد امتياز/وصول إدارة غير مصرّح | `admin.*` | `Gate::access.admin` + `EnsureAdminAccess` + Policy لكل نموذج + منح الصلاحيات من seeder فقط. |
-| XSS عبر محتوى CMS | pages/blog/FAQ | Blade escaping افتراضي + `madar_sanitize_html()` (قائمة وسوم مسموحة، كل الخصائص تُزال). |
-| CSRF على النماذج | كل POST/PATCH/DELETE | حماية CSRF المدمجة في مجموعة middleware الويب Laravel. |
-| رفع ملف خبيث/تنفيذي | `MediaController`, إثباتات الدفع | `mimes` + `max` + تحقق MIME/امتداد + أسماء عشوائية + قرص `private`. |
-| تسريب أسرار في السجلات | `activity_logs`, `notification_deliveries`, `integration_logs` | `madar_audit()` يحجب الحقول الحساسة؛ `redacted_payload/redacted_error/redacted_request/response`؛ لا PAN/CVV. |
-| احتيال دفع/استرداد | `payments`, `refunds` | الإثبات ≠ `verified`؛ مراجعة مالية؛ idempotency؛ استرداد محدود بالمبلغ المتحقق؛ لا تعديل صامت. |
-| تجاوز السعة | `departure_inventory` | `SeatAllocator` transaction + `lockForUpdate` + تحديث شرطي ذري. |
-| كشف OTP/تخمينه | `otp_codes`, `TrackController` | `code_hash` (Hash::make) + انتهاء 10 دقائق + 3 محاولات إرسال/10 دقائق + رسالة «أُرسل إن وُجد» + عدم تسجيل الرمز. |
+| التهديد | الأصل | الضابط الحالي | الحالة |
+| --- | --- | --- | --- |
+| تسجيل بالتخمين/تعداد حسابات | `AuthController@login` | `RateLimiter`، رسالة موحّدة، بلا كشف وجود الحساب، تدوير الجلسة | مُختبَر (`SecurityBasicsTest`) |
+| وصول موظف لبيانات فرع آخر | كل شاشات الإدارة | `ScopePermissionsToBranch` + Spatie `branch_id` + `BranchScope` + `madar_assert_branch()` | مُختبَر (`EngineeringReviewTest`) |
+| IDOR بتغيير المعرّف/المرجع | حجوزات العملاء، التتبع، التنزيل | `ResourcePolicy`، scopes، جلسة التتبع، `admin.media.download` | جزئي — Policy مغطّاة؛ مسح آلي كامل متبقٍ |
+| تصعيد امتياز | `admin.*` | `Gate::access.admin` + `EnsureAdminAccess` + 2FA + Policy | مُختبَر (`RbacTest`) |
+| XSS عبر CMS | pages/blog/FAQ | Blade escaping + `madar_sanitize_html()` | مصدر فقط؛ مسح XSS آلي متبقٍ |
+| CSRF | POST/PATCH/DELETE | حماية Laravel المدمجة | مُختبَر |
+| رفع ملف خبيث | Media، إثباتات الدفع | `mimes` + `max` + فحص MIME + أسماء عشوائية + قرص `private` | مُختبَر جزئياً؛ لا malware scanner |
+| تسريب أسرار في السجلات | `activity_logs`، `notification_deliveries` | `madar_audit()` يحجب الحقول الحساسة؛ `redacted_*` | مُختبَر |
+| احتيال دفع/استرداد | `payments`، `refunds` | الإثبات ≠ `verified`؛ مراجعة مالية؛ ربط الدفعة بالحجز؛ `requested_by` مشتق من الخادم | مُختبَر (`RefundTest` + `EngineeringReviewTest`) |
+| تزوير FX من العميل | quotes/payments/refunds/reviews | `fx_rate`/`fx_source` المُرسَلة من العميل **تُتجاهل**؛ الحل من `exchange_rates` المؤرخة والمُصدرّة | مُختبَر |
+| تجاوز السعة | `departure_inventory` | `SeatAllocator` transaction + `lockForUpdate` + تحديث شرطي | منطق مغطّى؛ تزامن حقيقي متبقٍ |
+| كشف OTP/تخمينه | `otp_codes` | `code_hash`، انتهاء 10 دقائق، قفل بعد كل رمز خاطئ قبل `Hash::check()`، مفتاح limiter بالمرجع | مُختبَر (`EngineeringReviewTest`) |
 
 ## 2. المصادقة Authentication
 
-- كلمات المرور عبر `Hash::make` و`BCRYPT_ROUNDS=12` (و4 في بيئة الاختبار).
-- مسارات المصادقة: `login` (GET) و**`login.store`** (POST)، `register` (GET) و**`register.store`** (POST)، `password.request/email/reset/store`، `logout`، و`2fa.setup/enable/verify/verify.post/disable`.
-- **2FA إلزامية** لـ `Super Admin` و`Company Admin` و`Finance Officer` (حزمة `pragmarx/google2fa`)؛ `AuthController` يوجّه إلى setup أو verify بعد الدخول، و`EnsureAdminAccess` يمنع دخول الإدارة قبل تحقق الجلسة `madar.2fa_verified_at`.
-- استعادة كلمة المرور تُعيد دائماً الرسالة نفسها؛ الرابط أحادي الاستخدام؛ تدوير `remember_token` وتدوير الجلسة عند الدخول.
-- الحساب غير النشط (`status !== active`) يُخرَج وتُبطل جلساته فيmiddleware الإدارة و`Policy::before`.
+- كلمات المرور عبر `Hash::make`؛ `BCRYPT_ROUNDS=12` (4 في الاختبار).
+- مسارات POST الفعلية: `login.store` و`register.store`؛ استعادة كلمة المرور تُعيد الرسالة نفسها دائماً، الرابط لمرة واحدة، تدوير الجلسة.
+- **2FA إلزامية** لـ Super Admin وCompany Admin وFinance Officer؛ `EnsureAdminAccess` يمنع الإدارة قبل `madar.2fa_verified_at`.
+- الحساب غير النشط يُخرَج وتُبطل جلساته.
+- مستخدمو QA المحليون (`qa.review.admin@madar.local`، `qa.review.customer@madar.local`) كائنات محلية بكلمات مرور عشوائية **خارج المستودع**؛ لا توجد بيانات دخول صالحة في Git.
 
 ## 3. التفويض ونطاق الفرع Authorization & branch scope
 
-| الضابط | التنفيذ |
-| --- | --- |
-| تعيين نطاق الصلاحيات لكل طلب | **`app/Http/Middleware/ScopePermissionsToBranch.php`** مُضاف إلى web stack في `bootstrap/app.php` (`$middleware->web(append: ['locale','branch'])`). يستدعي `PermissionRegistrar::setPermissionsTeamId($branchId)` قبل أي فحص Spatie؛ يستخدم `user()->branch_id` أو الفرع `MAIN`. يمنع سقوط الأدوار إلى pivot بـ `branch_id=NULL`. |
-| إعداد Spatie | `config/permission.php`: `teams=true`, `team_foreign_key=branch_id`؛ جداول `roles`/pivots تحوي العمود. |
-| نطاق بيانات التطبيق | `madar_current_branch_id()` يقرأ الفرع المختار للجلسة للمسؤولين، وإلا فرع المستخدم؛ `Booking::forBranch()` و`Customer.branch_id` و`booking_requests.branch_id` و`departures.branch_id`. |
-| بوابة الإدارة | `admin` alias → `EnsureAdminAccess` يتحقق من `access.admin` و`status` و2FA. |
-| Policy موحّدة | `ResourcePolicy` تُسجَّل لكل `App\Models\*` في `AppServiceProvider`؛ `viewAny/create/update` حسب الصلاحية؛ `delete` يرفض Booking/BookingRequest/Payment/Invoice/Refund؛ `approve` يتطلب `approve.finance` أو Super Admin؛ `Content Editor` ممنوع صراحةً من المالية. |
-| أدوار الامتياز | Super Admin يتجاوز الفحص في `before()` **بعد** فحص `status`؛ `manage.secrets` و`approve.refunds` بوابات منفصلة. |
-
-> ملاحظة تصميم: أدوار `Branch Manager` و`Reservations Agent` وغيرها تدخل لوحة الإدارة دون 2FA لأن 2FA مُقيّدة بالأدوار الثلاثة الامتيازية؛ تُعاد مراجعتها مع سياسة الأمان المعتمدة من المالك.
+| الضابط | التنفيذ | الحالة |
+| --- | --- | --- |
+| تعيين فريق Spatie لكل طلب | `ScopePermissionsToBranch` مُلحق بـ web stack. **يُعيّن `team id` أولاً ثم يستدعي `BranchScope::currentId()`**؛ ترتيب عكسي كان يُخزّن أدواراً فارغة ويسبب 403 لكل مسارات الإدارة. | مُصلَح + اختبار انحدار |
+| `teams=true`، `team_foreign_key=branch_id` | `config/permission.php`؛ pivots تحوي العمود. | مُعتمد |
+| نطاق بيانات التطبيق | `BranchScope::allowedBranchIds/currentId/apply/authorize` + `madar_branch_scope()` + `madar_assert_branch()`. | مُختبَر |
+| تبديل الفرع | `admin.branch.switch` يتحقق من الفرع المُسند والنشط ويغيّر **نطاق البيانات فقط**، لا مصدر الأدوار. | مُختبَر |
+| بوابة الإدارة | alias `admin` → `EnsureAdminAccess` (`access.admin` + `status` + 2FA). | مُختبَر |
+| Policy موحّدة | `ResourcePolicy` تُسجَّل لكل `App\Models\*`؛ حذف Booking/Payment/Invoice/Refund ممنوع؛ `approve` يتطلب `approve.finance` أو Super Admin. | مُختبَر |
+| تنزيل وسائط خاصة | `admin.media.download` يتحقق من `admin.media.download` + تطابق الفرع، ويبثّ الملف بدل كشف رابط `private`. | مُختبَر |
 
 ## 4. سلامة الإدخال والملفات Input & files
 
-- `FormRequest` لكل عملية حساسة مع رسائل AR/EN (`lang/ar/validation.php`, `lang/en/validation.php`).
-- Eloquent/Query Builder مع معاملات مُربطة (parameterized)؛ لا بناء SQL من إدخال المستخدم.
-- `madar_sanitize_html()` يسمح بقائمة وسوم تحريرية محدودة ويُزيل كل الخصائص (بما فيها event handlers) — يُطبَّق على `pages.show`.
-- `MediaController@store`: `file|mimes:jpg,jpeg,png,webp,gif,pdf|max:12288`، مجلد يُطابق `^[a-zA-Z0-9_-]+$`، تخزين باسم عشوائي، منع حذف وسائط مرجعية من حجوزات/إثباتات/قسائم.
-- `SubmitPaymentEvidence`: jpg/jpeg/png/webp/pdf فقط مع فحص MIME فعلي وحد 8MB؛ `storeAs` على القرص `private` بـ `visibility=private` واسم عشوائي (48 حرفاً).
-- **لا فحص malware/فيروسات بعد**؛ يُوصى بإضافته قبل رفع إثباتات عامة.
+- `FormRequest` لكل عملية حساسة مع رسائل AR/EN؛ استعلامات مُربطة؛ لا SQL من إدخال المستخدم.
+- `madar_sanitize_html()` يسمح بقائمة وسوم تحريرية ويُزيل كل الخصائص.
+- رفع الوسائط: `file|mimes:jpg,jpeg,png,webp,gif,pdf|max:12288`، مجلد مُقيَّد بـ regex، اسم عشوائي، منع حذف وسائط مرجعية.
+- إثباتات الدفع: jpg/jpeg/png/webp/pdf + فحص MIME فعلي + 8MB + قرص `private` + اسم عشوائي.
+- **لا فحص malware**؛ يُوصى بإضافته قبل استقبال إثباتات عامة.
 
 ## 5. البيانات الحساسة والخصوصية Sensitive data
 
-- `travelers.document_number_encrypted` و`flight_tickets.ticket_number_encrypted` أعمدة مشفّرة؛ تقليل الجمع إلى ما يلزم بعد الحاجة.
-- `otp_codes` يخزّن `code_hash` فقط؛ **لا رمز OTP في الكود أو logs أو screenshots**.
-- `madar_audit()` يحجب: `password`, `password_confirmation`, `token`, `secret`, `api_key`, `cvv`, `card_number`, `document_number`, `ticket_number`، ويضيف `correlation_id` (من header `X-Correlation-ID` أو UUID). فشل الكتابة يُبلَّغ ولا يُفشل المعاملة.
-- `integration_logs` و`supplier_requests` و`notification_deliveries` تحوي حقول `redacted_*` فقط؛ `credentials_reference` مرجع لا قيمة سرية.
-- أسرار التهيئة: `.env` غير مرفوع؛ `.env.example` يحوي placeholders؛ كلمة مرور DB في ملف خارج المشروع؛ بيانات admin عبر متغيرات بيئة خارجية.
-- موافقة الخصوصية مطلوبة في معالج الحجز (`StoreBookingRequest.consent = accepted`) وتُحفظ في `customers.consents`.
-- **سياسة الاحتفاظ/الحذف وسياسة الخصوصية النهائية تنتظر اعتماد المالك**؛ لا يُنشئ النظام نصوصاً قانونية.
+- `travelers.document_number_encrypted` و`flight_tickets.ticket_number_encrypted` مشفّرة.
+- `otp_codes` يخزّن `code_hash` فقط؛ **لا رمز OTP في المصدر أو السجلات أو اللقطات**؛ في `local` يعرض `TrackController` الرمز للمطوّر على الشاشة فقط.
+- `madar_audit()` يحجب `password/password_confirmation/token/secret/api_key/cvv/card_number/document_number/ticket_number` ويضيف `correlation_id`.
+- الأسرار: `.env` غير مرفوع؛ `.env.example` placeholders؛ كلمات مرور DB/admin في ملفات خارج المشروع.
+- الصفحات القانونية تعرض **فقط** نص `Page` المنشور المعتمد من المالك؛ الصفحة غير المنشورة تظهر رسالة «غير منشورة». AI لا يصيغ نصوصاً قانونية نهائية.
+- سياسة الاحتفاظ/الحذف تنتظر اعتماد المالك.
 
 ## 6. المدفوعات والمالية Payments
 
-- وسائل الدفع الافتراضية تحويل بنكي/نقداً في الفرع؛ لا تخزين PAN/CVV ولا بوابة حيّة.
-- رفع الإثبات يضع الدفعة `submitted` والحجز `payment_review` — **لا يحوّله إلى `verified`**؛ `ReviewPayment` وحده يفعل ذلك بعد فحص المالية.
-- الدفعة `verified`/`refunded`/`partially_refunded` لا تُعدَّل بصمت؛ `financial_adjustments` و`refunds` تسجّل التصحيح.
-- `ProcessRefund` يقفل الصفوف ويحسب المتبقي بـ `Money` (bcmath) ويرفض أي تجاوز؛ البلاغات محفوظة `policy_snapshot`.
-- idempotency: `unique(scope, key)` + `lockForUpdate` في `Idempotency::run`؛ مفاتيح holds بادئة `quote:` في `SeatAllocator`.
-- سجلات `activity_logs` و`booking_status_history` و`inventory_movements` تُقرأ ولا تُعدَّل صامتةً.
+- وسائل افتراضية تحويل بنكي/نقداً؛ لا PAN/CVV ولا بوابة حيّة.
+- الإثبات يضع الدفعة `submitted` والحجز `payment_review`؛ `ReviewPayment` وحده يُحوّل إلى `verified`، ويعالج الدفع الزائد عبر `PaymentStatus::Overpaid`.
+- `ProcessRefund`: `requested_by` **مشتق من `booking.customer.user_id`** ولا يُقبل من الطلب؛ يتحقق أن الدفعة تخص الحجز؛ يقفل الصفوف، يحسب بـ `Money`، يرفض التجاوز، ويحفظ `policy_snapshot`.
+- `ReviewPayment` و`Fx` يتجاهلان أي `fx_rate`/`fx_source` من العميل ويستخدمان `exchange_rates` المؤرخة والمُصدرّة (`local_demo_reference` للبيانات المحلية).
+- idempotency: `unique(scope, key)` + `lockForUpdate`؛ سجلات `activity_logs` و`booking_status_history` و`inventory_movements` append-only.
 
 ## 7. النقل والإنتاج Transport & production
 
-- HTTPS إلزامي في الإنتاج مع cookies `Secure/HttpOnly/SameSite` وHSTS بعد ضبط HTTPS.
-- `APP_DEBUG=true` محلياً فقط؛ `APP_ENV=production` و`APP_DEBUG=false` و`composer install --no-dev` في الإنتاج.
-- XAMPP بيئة تطوير محلية فقط؛ لا تعريض لوحة XAMPP أو phpMyAdmin للعامة.
-- **إعداد حالي يحتاج تضييق:** `bootstrap/app.php` يضبط `trustProxies(at: '*')` — مقبول محلياً لكنه يسمح بثقة رؤوس `X-Forwarded-*` من أي مصدر في الإنتاج؛ يُستبدل بقائمة IPs للـ proxy الموثوق.
-- لا CSP مُفعّل بعد؛ يُوصى بإضافة Policy تدرّجية قبل النشر العام.
+- HTTPS إلزامي في الإنتاج مع `Secure/HttpOnly/SameSite` وHSTS بعد ضبط HTTPS.
+- `APP_ENV=production`، `APP_DEBUG=false`، `composer install --no-dev`.
+- **تم تضييق `trustProxies`:** يقرأ قائمة `TRUSTED_PROXIES` من البيئة بدلاً من `'*'`؛ يجب ضبط عناوين الـ proxy الموثوقة فعلياً قبل النشر.
+- XAMPP بيئة تطوير محلية فقط؛ لا تعريض لوحة XAMPP أو phpMyAdmin.
+- لا CSP بعد؛ يُوصى بسياسة تدريجية قبل النشر العام.
+- مجدول `madar:expire-holds` مسجّل في `bootstrap/app.php` كل دقيقة؛ **تشغيل cron/queue worker في الإنتاج متبقٍ**.
 
-## 8. Findings وفتوحات مفتوحة Open findings
+## 8. Findings — الحالة النهائية
 
-| # |Finding | الخطورة | الحالة |
+| # | Finding | الخطورة | الحالة |
 | --- | --- | --- | --- |
-| F-1 | `trustProxies('*')` في `bootstrap/app.php` | متوسطة (إنتاج) | يُضيَّق قبل النشر |
-| F-2 | لا CSP ولا HSTS مُعدّان | متوسطة | يُضافان في طبقة الويب/الخادم |
-| F-3 | لا فحص malware للملفات المرفوعة | متوسطة | موصى به |
-| F-4 | لا مجدول لتحرير holds؛ التحرير عند التخصيص فقط | منخفضة/تشغيلية | مسجّل D-013 |
-| F-5 | 2FA غير مفروض على أدوار تشغيلية غير مالية | منخفضة/سياسات | قرار المالك |
-| F-6 | `ReviewPayment` يعيّن `partially_paid` عند `verified > total` (حالة دفع زائد) | منخفضة/قاعدة عمل | يُراجع في الاختبار النهائي |
-| F-7 | اختبارات IDOR/CSRF/XSS/concurrency/restore لم تُشغّل بعد | عالية (للتحقق) | مجموعة الاختبارات قيد الكتابة |
+| F-1 | `trustProxies('*')` | متوسطة (إنتاج) | **مُصلَح جزئياً** — الآن قائمة بيئية؛ ضبط القيم متبقٍ |
+| F-2 | لا CSP/HSTS | متوسطة | مفتوح — طبقة الويب/الخادم |
+| F-3 | لا فحص malware للمرفوعات | متوسطة | مفتوح |
+| F-4 | انتهاء holds دون مجدول | منخفضة/تشغيلية | **مُصلَح** — command مجدول؛ نشر cron متبقٍ |
+| F-5 | 2FA غير مفروضة على أدوار تشغيلية | منخفضة/سياسة | قرار المالك |
+| F-6 | الدفع الزائد | منخفضة/قاعدة عمل | **مُصلَح** — `PaymentStatus::Overpaid` + معالجة في `ReviewPayment` |
+| F-7 | اختبارات IDOR/CSRF/XSS/concurrency/restore | عالية للتحقق | **CSRF/concurrency logic/انحدار الأمان مُختبَرة**؛ IDOR/XSS الآلي + restore drill مفتوحة |
+| F-8 | ربط الاسترداد بالحجز وانتقال `requested_by` | عالية | **مُصلَح** + اختبار انحدار |
+| F-9 | FX من مدخلات العميل | عالية | **مُصلَح** + اختبار انحدار |
+| F-10 | كشف رابط `private` مباشر | متوسطة | **مُصلَح** — مسار تنزيل مخول + اختبار |
+| F-11 | OTP يُحصي المحاولات الصحيحة فقط | متوسطة | **مُصلَح** — كل رمز خاطئ يُحصى قبل `Hash::check()` |
+| F-12 | محتوى قانوني مُولَّد آلياً | عالية | **مُصلَح** — نصوص المالك المنشورة فقط |
 
 ## 9. خلاصة المطابقة Compliance snapshot
 
 | الضابط (OWASP ASVS) | الحالة |
 | --- | --- |
-| V2 Authentication | مفروض (hash، rate limit، session rotation، 2FA للأدوار العليا) — اختبار آلي قيد الكتابة |
-| V4 Authorization | مفروض server-side (Spatie + Policy + Gate + branch scope) — اختبار IDOR قيد الكتابة |
-| V3 Input validation | FormRequests + escaping + sanitizer |
-| V12 Files | MIME/حجم/أسماء عشوائية/private disk — فحص malware مفقود |
-| V6 Sensitive data | تشفير/hashing/redaction؛ مفاتيح خارج Git |
-| V7 Error handling & logging | صفحات أخطاء بلا stack trace + correlation ID + redaction |
-| V14 Config & transport | placeholders في `.env.example`؛ HTTPS وCSP وHSTS وtrustProxies تحتاج ضبط إنتاج |
+| V2 Authentication | مُفروض ومُختبَر (hash، rate limit، session rotation، 2FA). |
+| V4 Authorization | مُفروض server-side (Spatie + Policy + Gate + branch scope + تنزيل مخول)؛ IDOR آلي كامل متبقٍ. |
+| V3 Input validation | FormRequests + escaping + sanitizer. |
+| V12 Files | MIME/حجم/أسماء عشوائية/قرص خاص؛ malware scanner متبقٍ. |
+| V6 Sensitive data | تشفير/hashing/redaction؛ أسرار خارج Git. |
+| V7 Error/logging | صفحات أخطاء بلا stack trace + correlation ID + redaction. |
+| V14 Config/transport | `TRUSTED_PROXIES` بيئي؛ HTTPS/CSP/HSTS وضبط القيم متبقية للإنتاج. |
 
 ---
 
 ## English summary
 
-This is a static security review of the implemented MADAR code, not a final penetration-test certificate. Authentication uses hashed passwords, rate limits, session rotation and mandatory 2FA for Super Admin, Company Admin and Finance Officer. Authorization is enforced server-side by `ResourcePolicy`, the `access.admin` gate, and — newly — **`ScopePermissionsToBranch`**, a globally registered web middleware that calls `PermissionRegistrar::setPermissionsTeamId()` on every request (using `user()->branch_id`, falling back to `MAIN`) so Spatie's `teams=true`/`branch_id` RBAC never resolves against a NULL branch. Auth routes include `login.store` and `register.store` for POST. Sensitive data is protected with encrypted document columns, hashed OTPs, redacted audit logs (`password/token/cvv/card_number/document_number/ticket_number`) and a private storage disk for payment evidence; evidence submission never verifies a payment, and refunds are capped by verified amounts with `Money`. Open findings: broad `trustProxies('*')`, no CSP/HSTS, no malware scanning, an overpayment status edge case, no scheduled hold expiry, and the automated IDOR/CSRF/concurrency/security suite still to be run.
+Local security review updated 20 Nov 2026. Authentication uses hashed passwords, rate limits, session rotation and mandatory 2FA for privileged roles. Authorization is enforced server-side by `ResourcePolicy`, the `access.admin` gate, and `ScopePermissionsToBranch` — now with the critical fix that the Spatie team id is set **before** `BranchScope` reads roles (the previous order cached empty roles and caused 41×403). Branch switching changes data scope only. Newly hardened in this pass: refund `requested_by` is derived from the booking and the payment must belong to the route booking; client-supplied FX values are ignored in favour of dated, sourced `exchange_rates`; private media is streamed through an authorized `admin.media.download` route; every failed OTP counts toward lockout before hashing; legal pages render only owner-approved published text; `trustProxies` reads an env allow-list; overpayment uses `PaymentStatus::Overpaid`; and scheduled hold expiry is registered. Final evidence: 71 tests / 2330 assertions, 48/48 authenticated smoke, 8/8 browser checks. Open: full automated IDOR/XSS, malware scanning, CSP/HSTS, production proxy values and cron/queue worker, restore drill, live providers, and owner policy decisions.

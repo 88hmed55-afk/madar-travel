@@ -22,40 +22,130 @@
         $serviceIcons = ['visa', 'car', 'shield', 'compass', 'plane', 'ticket'];
     @endphp
 
-    {{-- 01 — SIGNATURE HERO --}}
-    <section id="home" class="hero-shell relative isolate overflow-hidden text-white" aria-labelledby="home-hero-title">
-        <div class="hero-media hero-scene" data-hero-parallax aria-hidden="true">
-            <x-responsive-image image="hero-main" :alt="''" :priority="true"
-                                sizes="100vw" class="hero-drift" />
-        </div>
-        <div class="hero-overlay" aria-hidden="true"></div>
+    {{-- 01 — SIGNATURE CINEMATIC HERO SLIDER --}}
+    <section id="home"
+             class="hero-shell relative isolate overflow-hidden text-white"
+             aria-labelledby="home-hero-title"
+             x-data="{
+                active: 0,
+                total: 4,
+                timer: null,
+                slides: [
+                    {
+                        image: 'hero-main',
+                        location: 'المالديف · المحيط الهندي',
+                        eyebrow: 'MADAR ATELIER · سيمفونية السفر الذكي والملاذات البكر',
+                        title: 'هناك أماكن لا تُنسى... ورحلات تبدأ بقصة.',
+                        subtitle: 'من الوجهة التي تحلم بها إلى أدق تفاصيل إقامتك، نرتب لك الطريق لتتفرغ لما يستحق أن تعيشه بحرية وفخامة استثنائية.'
+                    },
+                    {
+                        image: 'hero-cta',
+                        location: 'جبال الألب السويسرية · أوروبا',
+                        eyebrow: 'MADAR ATELIER · ما بعد المألوف وفوق السحاب',
+                        title: 'قمم تعانق السماء... وتجارب صُممت لتبقى في الذاكرة.',
+                        subtitle: 'اكتشف ملاذات جبلية بكر وعوالم خفية لم تطأها خطى العابرين، بتنسيق مخصص من دار مدار للسفر الذكي.'
+                    },
+                    {
+                        image: 'hero-secondary',
+                        location: 'دبي مارينا · الشرق الأوسط',
+                        eyebrow: 'MADAR ATELIER · عواصم الأناقة والرفاهية المطلقة',
+                        title: 'نبض المدن الاستثنائية... بإيقاع صُمم خصيصاً لذوقك.',
+                        subtitle: 'أفخم الفنادق العالمية، حجوزات طيران خاصة، وخدمات كونسيرج متكاملة على مدار الساعة تلبي أدق متطلباتك.'
+                    },
+                    {
+                        image: 'destination-santorini',
+                        location: 'سانتوريني · بحر إيجه اليوناني',
+                        eyebrow: 'MADAR ATELIER · أفق لا متناهٍ من السحر والخلود',
+                        title: 'زر أجمل بقاع الأرض... وصُغ ذكرياتك الخالدة.',
+                        subtitle: 'باقات سياحية متكاملة بأسعار شفافة، وخدمة عملاء فائقة ترافقك خطوة بخطوة في كل محطة من محطات رحلتك.'
+                    }
+                ],
+                start() {
+                    this.timer = setInterval(() => { this.next(); }, 6000);
+                },
+                stop() {
+                    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+                },
+                next() {
+                    this.active = (this.active + 1) % this.total;
+                },
+                prev() {
+                    this.active = (this.active - 1 + this.total) % this.total;
+                },
+                goTo(idx) {
+                    this.active = idx;
+                }
+             }"
+             x-init="start()"
+             x-on:mouseenter="stop()"
+             x-on:mouseleave="start()">
 
-        <div class="container-madar relative z-10 flex min-h-[min(920px,calc(100svh-72px))] flex-col justify-between py-12 sm:py-16 lg:py-20">
+        {{-- Cinematic Background Slides with Crossfade and Subtle Zoom --}}
+        <div class="absolute inset-0 -z-20 overflow-hidden">
+            @php
+                $heroSlideImages = [
+                    ['image' => 'hero-main', 'loc' => 'المالديف · المحيط الهندي'],
+                    ['image' => 'hero-cta', 'loc' => 'جبال الألب السويسرية · أوروبا'],
+                    ['image' => 'hero-secondary', 'loc' => 'دبي مارينا · الشرق الأوسط'],
+                    ['image' => 'destination-santorini', 'loc' => 'سانتوريني · بحر إيجه'],
+                ];
+            @endphp
+            @foreach ($heroSlideImages as $idx => $s)
+                <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+                     :class="active === {{ $idx }} ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'">
+                    <div class="size-full transform transition-transform duration-[7000ms] ease-out"
+                         :class="active === {{ $idx }} ? 'scale-105' : 'scale-100'">
+                        <x-responsive-image :image="$s['image']"
+                                            :alt="''"
+                                            :priority="$idx === 0"
+                                            sizes="100vw"
+                                            class="size-full object-cover" />
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Layered Dark Cinema Overlays --}}
+        <div class="absolute inset-0 -z-10 bg-gradient-to-t from-carbon via-carbon/75 to-carbon/40"></div>
+        <div class="absolute inset-0 -z-10 bg-radial at-center from-transparent via-carbon/40 to-carbon/90"></div>
+
+        <div class="container-madar relative z-10 flex min-h-[min(940px,calc(100svh-72px))] flex-col justify-between py-12 sm:py-16 lg:py-20">
             <div class="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <div class="max-w-3xl lg:col-span-7">
-                    {{-- High-tech luxury beacon badge --}}
-                    <div class="hero-step inline-flex items-center gap-3 rounded-full border border-accent/40 bg-carbon/80 px-4 py-2 backdrop-blur-md shadow-lg" style="--hero-step: 0">
-                        <span class="relative flex size-2.5">
-                            <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75"></span>
-                            <span class="relative inline-flex size-2.5 rounded-full bg-accent"></span>
-                        </span>
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-accent">
-                            {{ __('messages.hero.eyebrow') }} · {{ __('messages.tagline') }}
-                        </p>
-                        @if ($demoMode)
-                            <span class="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-black uppercase text-accent">{{ __('messages.common.demo') }}</span>
-                        @endif
+                    {{-- High-tech luxury beacon badge & Location Tag --}}
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-carbon/85 px-4 py-2 backdrop-blur-md shadow-xl">
+                            <span class="relative flex size-2.5">
+                                <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75"></span>
+                                <span class="relative inline-flex size-2.5 rounded-full bg-accent"></span>
+                            </span>
+                            <p class="text-[11px] font-bold uppercase tracking-widest text-accent"
+                               x-text="slides[active].eyebrow">
+                                {{ __('messages.hero.eyebrow') }} · {{ __('messages.tagline') }}
+                            </p>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
+                            <svg class="size-3 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            <span x-text="slides[active].location">المالديف · المحيط الهندي</span>
+                        </div>
                     </div>
 
-                    <h1 id="home-hero-title" class="hero-step type-display mt-6 !text-white leading-[1.08] tracking-tight" style="--hero-step: 1">
+                    {{-- Dynamic Slide Title --}}
+                    <h1 id="home-hero-title"
+                        class="type-display mt-6 !text-white leading-[1.08] tracking-tight transition-all duration-500"
+                        x-text="slides[active].title">
                         {{ __('messages.hero.title') }}
                     </h1>
 
-                    <p class="hero-step mt-6 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base" style="--hero-step: 2">
+                    {{-- Dynamic Slide Subtitle --}}
+                    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base transition-all duration-500"
+                       x-text="slides[active].subtitle">
                         {{ __('messages.hero.subtitle') }}
                     </p>
 
-                    <div class="hero-step mt-8 flex flex-wrap gap-4" style="--hero-step: 3">
+                    {{-- Action CTA Buttons --}}
+                    <div class="mt-8 flex flex-wrap gap-4">
                         @if (\Illuminate\Support\Facades\Route::has('packages.index'))
                             <a href="{{ route('packages.index') }}" class="btn-primary">
                                 {{ __('messages.hero.cta') }}
@@ -63,35 +153,35 @@
                             </a>
                         @endif
                         @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
-                            <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:border-accent hover:text-accent hover:bg-white/10">
+                            <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:bg-white/20">
                                 {{ __('messages.hero.secondary') }}
                             </a>
                         @endif
                     </div>
 
                     {{-- Live Atelier Metrics Bar --}}
-                    <div class="hero-step mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4" style="--hero-step: 4">
-                        <div>
+                    <div class="mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+                        <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
                             <p class="font-display text-2xl font-black text-white sm:text-3xl">24+</p>
-                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.destinations.title') }}</p>
+                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.destinations.title') }}</p>
                         </div>
-                        <div>
+                        <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
                             <p class="font-display text-2xl font-black text-white sm:text-3xl">30+</p>
-                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.journeys.title') }}</p>
+                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.journeys.title') }}</p>
                         </div>
-                        <div>
+                        <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
                             <p class="font-display text-2xl font-black text-white sm:text-3xl">25+</p>
-                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.stays.title') }}</p>
+                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.stays.title') }}</p>
                         </div>
-                        <div>
+                        <div class="card-glass p-3 rounded-xl border border-accent/20 bg-accent/10 backdrop-blur-sm">
                             <p class="font-display text-2xl font-black text-accent sm:text-3xl">24/7</p>
-                            <p class="text-[11px] font-medium text-white/60">{{ __('messages.footer.help') }}</p>
+                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.footer.help') }}</p>
                         </div>
                     </div>
                 </div>
 
                 {{-- Intelligent Search Pod: opens into an organised panel --}}
-                <div class="hero-step lg:col-span-5" style="--hero-step: 4">
+                <div class="lg:col-span-5">
                     <div class="hero-panel" x-data="madarSearch('packages')">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-2">
                             <div class="flex flex-1 gap-1" role="tablist" aria-label="{{ __('messages.search.title') }}">
@@ -201,60 +291,195 @@
                 </div>
             </div>
 
-            <div class="hero-step mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6" style="--hero-step: 5">
-                <p class="type-meta !text-white/50">{{ __('messages.hero.scroll') }}</p>
-                <x-orbit-rule class="max-w-xs flex-1 opacity-50" />
+            {{-- Slider Navigation Controls and Progress Indicators --}}
+            <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+                {{-- Arrow buttons & Slide Index --}}
+                <div class="flex items-center gap-3">
+                    <button type="button"
+                            x-on:click="prev()"
+                            class="inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:bg-white/20 cursor-pointer"
+                            aria-label="Previous Slide">
+                        <span class="flip-icon text-sm" aria-hidden="true">&larr;</span>
+                    </button>
+                    <button type="button"
+                            x-on:click="next()"
+                            class="inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:bg-white/20 cursor-pointer"
+                            aria-label="Next Slide">
+                        <span class="flip-icon text-sm" aria-hidden="true">&rarr;</span>
+                    </button>
+                    <span class="font-mono text-xs font-bold text-accent ms-2">
+                        0<span x-text="active + 1"></span> / 04
+                    </span>
+                </div>
+
+                {{-- Interactive Slide Progress Bars --}}
+                <div class="flex items-center gap-2 flex-1 max-w-xs mx-4">
+                    <template x-for="(s, i) in slides" :key="i">
+                        <button type="button"
+                                x-on:click="goTo(i)"
+                                class="h-1.5 flex-1 rounded-full transition-all duration-300 cursor-pointer"
+                                :class="active === i ? 'bg-accent shadow-glow' : 'bg-white/20 hover:bg-white/40'">
+                        </button>
+                    </template>
+                </div>
+
                 <p class="type-meta !text-accent">MADAR ATELIER — 01</p>
             </div>
         </div>
     </section>
 
-    <div class="container-madar">
-        {{-- 02 — CURATED DESTINATIONS --}}
-        <section id="curated-destinations" class="editorial-section relative" aria-labelledby="curated-title">
-            <span class="vertical-label absolute -start-12 top-24 hidden text-muted xl:block" aria-hidden="true">MADAR / 02</span>
-            <x-section-heading id="curated-title"
-                               :index="'02'"
-                               :title="__('messages.curated.title')"
-                               :subtitle="__('messages.curated.subtitle')"
-                               :eyebrow="__('messages.curated.eyebrow')"
-                               route="destinations.index"
-                               :actionLabel="__('messages.common.view_all')" />
+    {{-- 02 — CURATED DESTINATIONS ATELIER (Reimagined, Gapless & Ultra-Luxurious) --}}
+    <section id="curated-destinations" class="editorial-section relative overflow-hidden" aria-labelledby="curated-title">
+        <div class="container-madar">
+            <span class="section-index">02</span>
+            <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-3xl">
+                    <p class="eyebrow">{{ __('messages.curated.eyebrow') }}</p>
+                    <h2 id="curated-title" class="section-title mt-2">{{ __('messages.curated.title') }}</h2>
+                    <p class="section-lede">{{ __('messages.curated.subtitle') }}</p>
+                </div>
+                @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
+                    <a href="{{ route('destinations.index') }}" class="link shrink-0 text-sm font-bold">
+                        {{ __('messages.common.view_all') }} ({{ $destinations->count() }}) <span aria-hidden="true">&rarr;</span>
+                    </a>
+                @endif
+            </div>
 
             @if ($destinations->count() > 0)
-                <div class="grid gap-4 lg:grid-cols-12">
+                {{-- Luxury Premier Duo Showcase (Top Tier, No Gaps) --}}
+                <div class="mt-10 grid gap-6 lg:grid-cols-12">
+                    {{-- Grand Showcase 1 --}}
                     @if ($destinations->get(0))
-                        <div class="reveal lg:col-span-7">
-                            <x-destination-card :destination="$destinations->get(0)"
-                                                :count="$destinations->get(0)->packages_count ?? null"
-                                                variant="tall" />
+                        @php
+                            $d1 = $destinations->get(0);
+                            $d1Slug = madar_field($d1, 'slug', app()->getLocale(), (string) $d1->slug);
+                            $d1Country = $d1->city?->country ? madar_field($d1->city->country, 'name') : '';
+                        @endphp
+                        <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-lg transition-all duration-500 hover:border-accent hover:-translate-y-1 lg:col-span-7">
+                            <a href="{{ route('destinations.show', $d1Slug) }}" class="block">
+                                <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-sand">
+                                    <x-responsive-image :image="$d1->coverMedia ?? 'destination-sanaa'"
+                                                        :alt="madar_field($d1, 'title')"
+                                                        sizes="(max-width: 1024px) 100vw, 58vw"
+                                                        class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/40 to-transparent"></div>
+
+                                    <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
+                                        <span class="rounded-full bg-accent/20 border border-accent/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent backdrop-blur-md">
+                                            وجهة الموسم المختارة
+                                        </span>
+                                        <span class="rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
+                                            15°21′N 44°12′E
+                                        </span>
+                                    </div>
+
+                                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
+                                        @if ($d1Country)
+                                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">{{ $d1Country }}</p>
+                                        @endif
+                                        <h3 class="mt-1.5 font-display text-2xl font-black text-white sm:text-3xl">{{ madar_field($d1, 'title') }}</h3>
+                                        <p class="mt-2 line-clamp-2 text-xs sm:text-sm text-white/80 leading-relaxed">{{ madar_field($d1, 'summary', app()->getLocale(), '') }}</p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-xs font-semibold text-accent flex items-center gap-1.5">
+                                                <span>{{ $d1->packages_count ?? 3 }} {{ __('messages.destinations.count') }}</span>
+                                                <span>·</span>
+                                                <span>أفضل موعد: أكتوبر - أبريل</span>
+                                            </span>
+                                            <span class="btn-primary btn-sm">
+                                                {{ __('messages.common.view_details') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
                         </div>
                     @endif
-                    <div class="grid gap-4 sm:grid-cols-2 lg:col-span-5">
-                        @foreach ($destinations->slice(1, 2) as $destination)
-                            <div class="reveal" style="--stagger-index: {{ $loop->index }}">
-                                <x-destination-card :destination="$destination"
-                                                    :count="$destination->packages_count ?? null"
-                                                    variant="wide" />
-                            </div>
-                        @endforeach
-                    </div>
+
+                    {{-- Grand Showcase 2 --}}
+                    @if ($destinations->get(1))
+                        @php
+                            $d2 = $destinations->get(1);
+                            $d2Slug = madar_field($d2, 'slug', app()->getLocale(), (string) $d2->slug);
+                            $d2Country = $d2->city?->country ? madar_field($d2->city->country, 'name') : '';
+                        @endphp
+                        <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-lg transition-all duration-500 hover:border-accent hover:-translate-y-1 lg:col-span-5">
+                            <a href="{{ route('destinations.show', $d2Slug) }}" class="block">
+                                <div class="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden bg-sand min-h-[320px]">
+                                    <x-responsive-image :image="$d2->coverMedia ?? 'destination-maldives'"
+                                                        :alt="madar_field($d2, 'title')"
+                                                        sizes="(max-width: 1024px) 100vw, 42vw"
+                                                        class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/40 to-transparent"></div>
+
+                                    <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
+                                        <span class="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                                            ملاذ هادئ
+                                        </span>
+                                        <span class="rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
+                                            3°12′N 73°13′E
+                                        </span>
+                                    </div>
+
+                                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
+                                        @if ($d2Country)
+                                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">{{ $d2Country }}</p>
+                                        @endif
+                                        <h3 class="mt-1.5 font-display text-2xl font-black text-white">{{ madar_field($d2, 'title') }}</h3>
+                                        <p class="mt-2 line-clamp-2 text-xs text-white/80 leading-relaxed">{{ madar_field($d2, 'summary', app()->getLocale(), '') }}</p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-xs font-semibold text-white/90">
+                                                {{ $d2->packages_count ?? 2 }} {{ __('messages.destinations.count') }}
+                                            </span>
+                                            <span class="inline-flex size-8 items-center justify-center rounded-full bg-accent text-carbon transition-transform group-hover:scale-110">
+                                                <span class="flip-icon text-xs font-bold" aria-hidden="true">&rarr;</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    @endif
                 </div>
-                <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    @foreach ($destinations->slice(3, 6) as $destination)
-                        <div class="reveal" style="--stagger-index: {{ $loop->index }}">
-                            <x-destination-card :destination="$destination" variant="compact" />
+
+                {{-- Secondary Seamless Mosaic Tier (4 Balanced Columns, No Empty Gaps) --}}
+                <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($destinations->slice(2, 4) as $dest)
+                        @php
+                            $dSlug = madar_field($dest, 'slug', app()->getLocale(), (string) $dest->slug);
+                            $dCountry = $dest->city?->country ? madar_field($dest->city->country, 'name') : '';
+                        @endphp
+                        <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-sm transition-all duration-300 hover:border-accent hover:-translate-y-1">
+                            <a href="{{ route('destinations.show', $dSlug) }}" class="block">
+                                <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                                    <x-responsive-image :image="$dest->coverMedia ?? 'destination-santorini'"
+                                                        :alt="madar_field($dest, 'title')"
+                                                        sizes="(max-width: 640px) 100vw, 25vw"
+                                                        class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/30 to-transparent"></div>
+
+                                    <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                                        @if ($dCountry)
+                                            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">{{ $dCountry }}</p>
+                                        @endif
+                                        <h4 class="mt-1 font-display text-lg font-bold text-white group-hover:text-accent transition-colors">{{ madar_field($dest, 'title') }}</h4>
+                                        <div class="mt-2.5 flex items-center justify-between text-xs text-white/80">
+                                            <span>{{ $dest->packages_count ?? 1 }} {{ __('messages.destinations.count') }}</span>
+                                            <span class="text-accent flex items-center gap-1 font-semibold">
+                                                <span>استكشف</span>
+                                                <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
                         </div>
                     @endforeach
                 </div>
-                @if ($demoMode)
-                    <p class="muted mt-5 text-[11px]">{{ __('messages.curated.note') }}</p>
-                @endif
             @else
                 <x-empty-state :message="__('messages.home.empty')" />
             @endif
-        </section>
-    </div>
+        </div>
+    </section>
 
     {{-- 03 — DISCOVER BY MOOD (MADAR ORBIT, DB-linked) --}}
     <section id="discover-mood" class="editorial-section relative overflow-hidden bg-carbon text-white border-y border-border-card" aria-labelledby="mood-title">
@@ -618,9 +843,9 @@
                                    route="offers.index"
                                    :actionLabel="__('messages.common.view_all')"
                                    class="!mt-3" />
-                <div class="mt-8 grid gap-5 md:grid-cols-12">
+                <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
                     @foreach ($activeOffers as $coupon)
-                        <div class="reveal {{ $loop->first ? 'md:col-span-6' : 'md:col-span-3' }}" style="--stagger-index: {{ $loop->index }}">
+                        <div class="reveal {{ $loop->first ? 'sm:col-span-2 lg:col-span-6' : 'lg:col-span-3' }}" style="--stagger-index: {{ $loop->index }}">
                             <x-offer-card :coupon="$coupon" />
                         </div>
                     @endforeach

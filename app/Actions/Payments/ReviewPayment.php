@@ -5,6 +5,7 @@ namespace App\Actions\Payments;
 use App\Domain\Inventory\SeatAllocator;
 use App\Models\Payment;
 use App\Services\NotificationService;
+use App\Support\Fx;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -46,16 +47,34 @@ final class ReviewPayment
 
             if ($decision === 'approve') {
                 $verified = Money::zero($booking->currency->code);
-                foreach ($booking->payments()->where('status', 'verified')->get() as $item) {
-                    $verified = $verified->add(Money::make($item->amount, $item->currency->code));
+                foreach ($booking->payments()->where('status', 'verified')->with('currency')->get() as $item) {
+                    $snapshot = $item->fx_snapshot;
+                    if (! Fx::rateFromSnapshot($snapshot, $item->currency->code, $booking->currency->code)) {
+                        $snapshot = Fx::derivedSnapshot(
+                            $item->currency->code,
+                            $booking->currency->code,
+                            (string) $item->amount,
+                            (string) $item->base_amount
+                        );
+                    }
+                    $verified = $verified->add(Fx::convert(
+                        Money::make($item->amount, $item->currency->code),
+                        $snapshot,
+                        $booking->currency->code,
+                        true
+                    ));
                 }
 
                 $total = Money::make($booking->total, $booking->currency->code);
-                $booking->update([
-                    'payment_status' => $verified->greaterThan($total) ? 'partially_paid' : ($verified->value() === $total->value() ? 'verified' : 'partially_paid'),
-                ]);
+                $comparison = bccomp($verified->value(), $total->value(), 4);
+                $paymentStatus = match (true) {
+                    $comparison > 0 => 'overpaid',
+                    $comparison === 0 => 'verified',
+                    default => 'partially_paid',
+                };
+                $booking->update(['payment_status' => $paymentStatus]);
 
-                if ($verified->value() === $total->value() && ! in_array($booking->status, ['confirmed', 'in_progress', 'completed'], true)) {
+                if ($paymentStatus === 'verified' && ! in_array($booking->status, ['confirmed', 'in_progress', 'completed'], true)) {
                     $booking->update(['status' => 'confirmed']);
                     $booking->addStatus('confirmed', 'Full payment verified; seats confirmed');
 

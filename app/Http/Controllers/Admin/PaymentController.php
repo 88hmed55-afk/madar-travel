@@ -16,7 +16,7 @@ final class PaymentController extends Controller
     {
         abort_unless(auth()->user()->can('manage.finance'), 403);
 
-        $query = Payment::with(['booking.customer', 'currency', 'method']);
+        $query = madar_branch_scope(Payment::with(['booking.customer', 'currency', 'method']), 'booking');
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
@@ -30,7 +30,8 @@ final class PaymentController extends Controller
 
     public function show(Payment $payment)
     {
-        abort_unless(auth()->user()->can('manage.finance'), 403);
+        abort_unless(auth()->user()->can('view', $payment), 403);
+        madar_assert_branch($payment);
         $payment->load(['booking.customer', 'currency', 'method', 'reviews.reviewer', 'evidence.media', 'refunds']);
 
         return view('admin.payments.show', compact('payment'));
@@ -39,6 +40,7 @@ final class PaymentController extends Controller
     public function review(ReviewPaymentRequest $request, Payment $payment)
     {
         abort_unless(auth()->user()->can('manage.finance'), 403);
+        madar_assert_branch($payment);
         $data = $request->validated();
 
         if (in_array($data['decision'], ['approve', 'reject'], true)) {

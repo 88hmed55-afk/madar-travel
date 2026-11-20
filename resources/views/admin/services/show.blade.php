@@ -53,11 +53,10 @@
         @else
             <ul class="mt-4 divide-y divide-sand">
                 @foreach ($order->documents as $document)
-                    @php $url = madar_media_url($document->media ?? null); @endphp
                     <li class="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 text-sm">
                         <span class="font-semibold text-primary">{{ $document->document_type ?? __('messages.common.details') }}</span>
-                        @if ($url)
-                            <a class="link text-xs" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ __('messages.common.open') }}</a>
+                        @if ($document->media)
+                            <a class="link text-xs" href="{{ route('admin.media.download', $document->media) }}">{{ __('messages.common.open') }}</a>
                         @else
                             <span class="muted text-xs">{{ __('messages.common.not_available') }}</span>
                         @endif

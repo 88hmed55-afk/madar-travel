@@ -16,7 +16,7 @@ final class InvoiceController extends Controller
     {
         abort_unless(auth()->user()->can('manage.finance'), 403);
 
-        $query = Invoice::with(['booking.customer', 'currency']);
+        $query = madar_branch_scope(Invoice::with(['booking.customer', 'currency']), 'booking');
         if ($request->filled('status')) {
             $query->where('status', $request->string('status')->toString());
         }
@@ -30,7 +30,8 @@ final class InvoiceController extends Controller
 
     public function show(Invoice $invoice)
     {
-        abort_unless(auth()->user()->can('manage.finance'), 403);
+        abort_unless(auth()->user()->can('view', $invoice), 403);
+        madar_assert_branch($invoice);
         $invoice->load(['booking.customer', 'currency', 'items', 'issuer']);
 
         return view('admin.invoices.show', compact('invoice'));
@@ -39,6 +40,7 @@ final class InvoiceController extends Controller
     public function store(Booking $booking)
     {
         abort_unless(auth()->user()->can('manage.finance'), 403);
+        madar_assert_branch($booking);
 
         try {
             $invoice = $this->issueInvoice->handle($booking->id);

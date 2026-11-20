@@ -13,6 +13,7 @@ class NotificationDelivery extends Model
         'provider',
         'status',
         'attempts',
+        'provider_reference',
         'redacted_error',
         'sent_at',
     ];

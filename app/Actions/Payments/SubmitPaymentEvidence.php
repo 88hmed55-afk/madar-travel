@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Media;
 use App\Models\Payment;
 use App\Services\NotificationService;
+use App\Support\Fx;
 use App\Support\Idempotency;
 use App\Support\Money;
 use Illuminate\Http\UploadedFile;
@@ -44,11 +45,18 @@ final class SubmitPaymentEvidence
                 }
 
                 $currency = $booking->currency;
+                $baseCode = (string) config('madar.base_currency');
                 $amount = Money::make((string) $data['amount'], $currency->code);
 
                 if ($amount->isNegative() || $amount->isZero()) {
                     throw new RuntimeException('Payment amount must be greater than zero.');
                 }
+
+                $fxSnapshot = $booking->fx_snapshot;
+                if (! Fx::rateFromSnapshot($fxSnapshot, $currency->code, $baseCode)) {
+                    $fxSnapshot = Fx::snapshotFor($currency->code, $baseCode);
+                }
+                $baseAmount = Fx::convert($amount, $fxSnapshot, $baseCode, true);
 
                 $path = $evidence->storeAs(
                     'payment-evidence/'.now()->format('Y/m'),
@@ -72,8 +80,8 @@ final class SubmitPaymentEvidence
                     'method_id' => $data['payment_method_id'],
                     'currency_id' => $currency->id,
                     'amount' => $amount->value(),
-                    'base_amount' => $amount->value(),
-                    'fx_snapshot' => Money::fxSnapshot($currency->code, config('madar.base_currency'), '1', 'booking_snapshot'),
+                    'base_amount' => $baseAmount->value(),
+                    'fx_snapshot' => $fxSnapshot,
                     'status' => 'submitted',
                     'idempotency_key' => $key,
                     'received_at' => now(),

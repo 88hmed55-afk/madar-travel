@@ -758,6 +758,27 @@ return [
     'notification.quote.accepted' => 'Quote accepted',
     'notification.quote.sent' => 'New quote sent',
 
+    // Engineering review additions — static keys, honest demo/legal states
+    'common.price_from' => 'From',
+    'common.stars' => 'stars',
+    'destinations.title' => 'Destinations',
+    'footer.help' => 'Help & policies',
+    'packages.included' => 'Included',
+    'packages.excluded' => 'Not included',
+    'demo.flight_data_notice' => 'Demo flight data for interface preview only — not live availability, a confirmed fare, or a bookable offer.',
+    'demo.flight_not_bookable' => 'Demo flight offers cannot be used to submit a booking request.',
+    'legal.title' => 'Policies & legal notices',
+    'legal.terms.title' => 'Terms & conditions',
+    'legal.privacy.title' => 'Privacy policy',
+    'legal.cancellation.title' => 'Cancellation & refund',
+    'legal.version' => 'Version',
+    'legal.effective_date' => 'Effective date',
+    'legal.pending_title' => 'Not yet published',
+    'legal.pending_body' => 'The owner-approved version has not been published yet. No final legal wording is generated automatically. Please contact our team before relying on this page.',
+    'legal.download' => 'Download this page',
+    'legal.request_notice' => 'Submitting this form creates a request only. It is not a confirmed booking, ticket, price, or voucher.',
+    'notification.status.skipped' => 'Skipped — provider not configured',
+
     // Premium redesign — identity, shell and home
     'brand.travel_tourism' => 'Travel & Tourism',
     'footer.about' => 'MADAR designs and arranges journeys across the region — destinations, packages, hotels, flights and the services that connect them.',

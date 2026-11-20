@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Currency;
 use App\Models\DeparturePrice;
 use App\Models\Quote;
+use App\Support\Fx;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -81,8 +82,9 @@ final class IssueQuote
                 throw new InvalidArgumentException('Quote total cannot be negative.');
             }
 
-            $rate = (string) ($data['fx_rate'] ?? '1');
-            $fxSnapshot = Money::fxSnapshot($currency->code, $base->code, $rate, $data['fx_source'] ?? 'company_setting');
+            // FX is resolved only from dated, sourced exchange rates. Browser
+            // supplied `fx_rate`/`fx_source` values are deliberately ignored.
+            $fxSnapshot = Fx::snapshotFor($currency->code, $base->code);
 
             $version = (int) Quote::where('booking_id', $booking->id)->max('version') + 1;
             Quote::where('booking_id', $booking->id)->where('status', 'sent')->update(['status' => 'superseded']);
