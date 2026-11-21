@@ -587,31 +587,38 @@ html[data-theme='dark'] {
 
     .skeleton { @apply animate-pulse rounded-md; background: var(--border-subtle); }
 
-    /* ---------- Floating Glass Header ---------- */
+    /* ---------- Luxury High-Tech Atelier Header ---------- */
     .site-header {
-        @apply sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300;
-        border-color: var(--border-subtle);
+        @apply sticky top-0 z-50 transition-all duration-300;
         background: var(--header-bg);
+        border-bottom: 1px solid var(--border-subtle);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
     }
     .site-header.is-scrolled {
-        box-shadow: 0 15px 35px -15px rgba(25, 29, 26, 0.5);
-        border-color: var(--border-accent);
+        border-bottom-color: var(--border-accent);
+        box-shadow: 0 20px 45px -15px rgba(25, 29, 26, 0.4), 0 0 25px rgba(168, 139, 90, 0.12);
+        background: color-mix(in srgb, var(--header-bg) 95%, transparent);
     }
 
     .nav-link {
-        @apply relative inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-bold transition-all duration-200;
+        @apply relative inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-bold transition-all duration-200;
         color: var(--text-muted);
-        border-radius: var(--radius-xs);
+        border-radius: var(--radius-sm);
     }
-    .nav-link:hover { color: var(--text-heading); }
+    .nav-link:hover {
+        color: var(--text-heading);
+        background: rgba(168, 139, 90, 0.08);
+    }
     .nav-link.is-active {
         color: var(--accent-gold);
+        background: rgba(168, 139, 90, 0.12);
     }
     .nav-link.is-active::after {
         content: '';
-        @apply absolute inset-x-2 -bottom-1 h-0.5 rounded-full;
-        background: linear-gradient(90deg, var(--accent-gold), var(--accent-tech));
-        box-shadow: 0 0 8px rgba(168, 139, 90, 0.6);
+        @apply absolute inset-x-2 -bottom-2.5 h-0.5 rounded-full;
+        background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        box-shadow: 0 0 10px rgba(168, 139, 90, 0.8);
     }
 
     /* ---------- MADAR ORBIT (Signature Device) ---------- */
