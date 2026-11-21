@@ -29,7 +29,7 @@
         @endif
     </div>
     @if ($targetRoute && $actionLabel && \Illuminate\Support\Facades\Route::has($targetRoute))
-        <a class="group inline-flex shrink-0 items-center gap-2 self-start border-b border-brass pb-1.5 text-xs font-bold text-primary transition-all duration-200 hover:text-clay-deep sm:self-auto {{ $tone === 'dark' ? '!border-ivory/40 !text-ivory hover:!text-brass' : '' }}"
+        <a class="group inline-flex shrink-0 items-center gap-2 self-start border-b border-[var(--accent-gold)]/60 pb-1.5 text-xs font-bold text-[var(--accent-gold)] transition-all duration-200 hover:text-[var(--accent-gold-hover)] hover:border-[var(--accent-gold)] sm:self-auto {{ $tone === 'dark' ? '!border-ivory/40 !text-ivory hover:!text-brass' : '' }}"
            href="{{ route($targetRoute, $actionParams) }}">
             {{ $actionLabel }}
             <span class="flip-icon transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>

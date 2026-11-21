@@ -152,23 +152,61 @@
                         @endif
                     </div>
 
-                    {{-- Live Atelier Metrics Bar --}}
-                    <div class="mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
-                        <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <span class="font-display text-lg font-bold text-white sm:text-xl">{{ __('messages.hero.metric1') }}</span>
-                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.destinations.title') }}</p>
+                    {{-- Live Atelier Metrics Cards (4 Rich, Balanced Luxury Cards) --}}
+                    <div class="mt-8 grid grid-cols-2 gap-3.5 border-t border-white/15 pt-6 sm:grid-cols-4">
+                        {{-- Card 1: Curated Destinations --}}
+                        <div class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md transition-all duration-300 hover:border-accent/60 hover:bg-white/[0.12] hover:-translate-y-1 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="flex size-8 items-center justify-center rounded-xl bg-accent/20 text-accent transition-transform group-hover:scale-110">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                </span>
+                                <span class="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-white/10">01</span>
+                            </div>
+                            <span class="mt-3 block font-display text-2xl font-black text-white tracking-tight sm:text-3xl">{{ __('messages.hero.metric1') }}</span>
+                            <p class="mt-1 text-xs font-bold text-white/90">{{ __('messages.destinations.title') }}</p>
+                            <p class="mt-1 text-[10px] text-white/60 leading-tight">ملاذات مختارة بعناية فائقة</p>
                         </div>
-                        <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <span class="font-display text-lg font-bold text-white sm:text-xl">{{ __('messages.hero.metric2') }}</span>
-                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.journeys.title') }}</p>
+
+                        {{-- Card 2: Signature Journeys --}}
+                        <div class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md transition-all duration-300 hover:border-accent/60 hover:bg-white/[0.12] hover:-translate-y-1 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="flex size-8 items-center justify-center rounded-xl bg-accent/20 text-accent transition-transform group-hover:scale-110">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M3 13h18"/></svg>
+                                </span>
+                                <span class="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-white/10">02</span>
+                            </div>
+                            <span class="mt-3 block font-display text-2xl font-black text-white tracking-tight sm:text-3xl">{{ __('messages.hero.metric2') }}</span>
+                            <p class="mt-1 text-xs font-bold text-white/90">{{ __('messages.journeys.title') }}</p>
+                            <p class="mt-1 text-[10px] text-white/60 leading-tight">مسارات حصرية وتجارب فريدة</p>
                         </div>
-                        <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <span class="font-display text-lg font-bold text-white sm:text-xl">{{ __('messages.hero.metric3') }}</span>
-                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.stays.title') }}</p>
+
+                        {{-- Card 3: Exceptional Stays --}}
+                        <div class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md transition-all duration-300 hover:border-accent/60 hover:bg-white/[0.12] hover:-translate-y-1 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="flex size-8 items-center justify-center rounded-xl bg-accent/20 text-accent transition-transform group-hover:scale-110">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></svg>
+                                </span>
+                                <span class="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-white/10">03</span>
+                            </div>
+                            <span class="mt-3 block font-display text-2xl font-black text-white tracking-tight sm:text-3xl">{{ __('messages.hero.metric3') }}</span>
+                            <p class="mt-1 text-xs font-bold text-white/90">{{ __('messages.stays.title') }}</p>
+                            <p class="mt-1 text-[10px] text-white/60 leading-tight">منتجعات وأجنحة 5 نجوم</p>
                         </div>
-                        <div class="card-glass p-3 rounded-xl border border-accent/20 bg-accent/10 backdrop-blur-sm">
-                            <span class="font-display text-lg font-bold text-accent sm:text-xl">{{ __('messages.hero.metric4') }}</span>
-                            <p class="text-[11px] font-medium text-white/70">{{ __('messages.footer.help') }}</p>
+
+                        {{-- Card 4: Dedicated Concierge --}}
+                        <div class="group relative overflow-hidden rounded-2xl border border-accent/30 bg-accent/15 p-4 backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-accent/25 hover:-translate-y-1 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="flex size-8 items-center justify-center rounded-xl bg-accent text-carbon transition-transform group-hover:scale-110">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8a6 6 0 0 0-12 0c0 7 3 9 3 9h6s3-2 3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                                </span>
+                                <span class="flex items-center gap-1 rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold text-accent border border-accent/20">
+                                    <span class="size-1.5 rounded-full bg-accent animate-ping"></span>
+                                    <span>LIVE</span>
+                                </span>
+                            </div>
+                            <span class="mt-3 block font-display text-2xl font-black text-accent tracking-tight sm:text-3xl">{{ __('messages.hero.metric4') }}</span>
+                            <p class="mt-1 text-xs font-bold text-white">{{ __('messages.footer.help') }}</p>
+                            <p class="mt-1 text-[10px] text-white/70 leading-tight">كونسيرج مباشر خطوة بخطوة</p>
                         </div>
                     </div>
                 </div>
@@ -575,7 +613,7 @@
 
                     <p class="mt-5 text-[11px] text-white/50">{{ __('messages.mood.hint') }}</p>
 
-                    <div class="mt-6 glass-panel p-6 border-border-card">
+                    <div class="mt-6 rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-md">
                         @foreach ($moods as $mood)
                             @php
                                 $moodPackage = $mood['package'];
@@ -616,15 +654,32 @@
         {{-- 05 — SIGNATURE JOURNEYS --}}
         <section id="signature-journeys" class="editorial-section" aria-labelledby="journeys-title">
             <span class="section-index">05</span>
-            <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div class="max-w-3xl">
+            <div class="mt-2 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-2xl">
                     <p class="eyebrow">{{ __('messages.journeys.eyebrow') }}</p>
                     <h2 id="journeys-title" class="section-title mt-1.5">{{ __('messages.journeys.title') }}</h2>
                     <p class="section-lede !mt-2">{{ __('messages.journeys.subtitle') }}</p>
                 </div>
-                @if (\Illuminate\Support\Facades\Route::has('packages.index'))
-                    <a href="{{ route('packages.index') }}" class="link shrink-0 text-sm font-bold">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
-                @endif
+
+                {{-- High-Quality Visual Dispatch Pill in the empty space beside text --}}
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex items-center gap-3 rounded-2xl border border-[var(--border-card)] bg-[var(--surface)] p-2 pe-4 shadow-sm">
+                        <div class="relative size-12 overflow-hidden rounded-xl bg-sand">
+                            <x-responsive-image image="hero-secondary"
+                                                :alt="''"
+                                                sizes="48px"
+                                                class="size-full object-cover" />
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold)]">موسم 2026 الحصري</span>
+                            <span class="block text-xs font-bold text-[var(--text-heading)]">مسارات مدروسة بعناية</span>
+                        </div>
+                    </div>
+
+                    @if (\Illuminate\Support\Facades\Route::has('packages.index'))
+                        <a href="{{ route('packages.index') }}" class="link shrink-0 text-sm font-bold">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
+                    @endif
+                </div>
             </div>
 
             @if ($journeys->count() > 0)
@@ -640,14 +695,31 @@
                         <p class="type-meta !text-accent">{{ __('messages.journeys.feature_label') }} · 01</p>
                         <h3 class="type-editorial mt-4 !text-white">{{ madar_field($feature, 'title') }}</h3>
                         <p class="mt-4 text-sm leading-relaxed text-white/70">{{ madar_field($feature, 'summary', app()->getLocale(), '') }}</p>
-                        <div class="mt-6 flex flex-wrap items-center gap-3 text-[11px] text-white/60">
+                        <div class="mt-5 flex flex-wrap items-center gap-3 text-[11px] text-white/60">
                             @if ($feature->destination)
                                 <span class="chip !border-white/20 !bg-white/10 !text-white">{{ madar_field($feature->destination, 'title') }}</span>
                             @endif
                             <span class="chip !border-white/20 !bg-white/10 !text-white">{{ $feature->duration_days }} {{ __('messages.common.days') }}</span>
                         </div>
+
+                        {{-- Inset High-Quality Itinerary Highlight Snapshot --}}
+                        <div class="mt-6 rounded-xl border border-white/15 bg-white/5 p-3.5 backdrop-blur-md">
+                            <div class="flex items-center gap-3.5">
+                                <div class="relative size-16 shrink-0 overflow-hidden rounded-lg border border-white/20 bg-sand">
+                                    <x-responsive-image :image="$feature->media?->skip(1)?->first()?->media ?? $feature->destination?->coverMedia ?? 'destination-sanaa'"
+                                                        :alt="madar_field($feature, 'title')"
+                                                        sizes="64px"
+                                                        class="size-full object-cover" />
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <span class="block text-[11px] font-bold text-accent">مزايا البرنامج الحصرية</span>
+                                    <p class="mt-0.5 text-xs text-white/80 leading-snug">شامل الإقامة الفاخرة، تذاكر الطيران، ومرشد سياحي خاص</p>
+                                </div>
+                            </div>
+                        </div>
+
                         <a href="{{ route('packages.show', madar_field($feature, 'slug', app()->getLocale(), (string) $feature->slug)) }}"
-                           class="btn-primary mt-8 self-start">{{ __('messages.journeys.detail') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
+                           class="btn-primary mt-6 self-start">{{ __('messages.journeys.detail') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
                     </div>
                 </div>
 
@@ -683,12 +755,53 @@
             @if ($stays->count() > 0)
                 @php $leadStay = $stays->first(); @endphp
                 <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-                    <div class="reveal-image lg:col-span-6">
+                    <div class="reveal-image lg:col-span-6 flex flex-col gap-4">
                         <div class="frame frame-shadow aspect-[4/5] sm:aspect-[4/3] rounded-2xl overflow-hidden border border-border-card shadow-xl">
                             <x-responsive-image :image="$leadStay->coverMedia ?? null"
                                                 :alt="madar_field($leadStay, 'name')"
                                                 sizes="(max-width: 1024px) 100vw, 50vw"
                                                 class="size-full object-cover" />
+                        </div>
+
+                        {{-- High-Definition Panoramic Suite Preview --}}
+                        <div class="relative overflow-hidden rounded-2xl border border-border-card bg-sand aspect-[16/7] shadow-md group">
+                            <x-responsive-image image="destination-maldives"
+                                                :alt="''"
+                                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                                class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/30 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-4 text-white flex items-center justify-between">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-accent">أجنحة الملاذ الخاصة</span>
+                                    <p class="text-xs font-bold text-white">إطلالات بانورامية ومسابح خاصة مع خدمات كونسيرج متكاملة</p>
+                                </div>
+                                <span class="rounded-full bg-accent/20 border border-accent/40 px-2.5 py-1 text-[10px] font-bold text-accent backdrop-blur-md">
+                                    VIP 5★
+                                </span>
+                            </div>
+                        </div>
+
+                        {{-- Smart Atelier Hotel Privileges & Guarantee Box --}}
+                        <div class="rounded-2xl border border-[var(--border-card)] bg-[var(--surface)] p-4 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold)]">مزايا حصرية لنزلاء مدار</p>
+                            <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-[var(--text-heading)]">
+                                <span class="flex items-center gap-1.5 font-medium">
+                                    <svg class="size-3.5 text-[var(--accent-gold)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                                    <span>ترقية مجانية للغرفة</span>
+                                </span>
+                                <span class="flex items-center gap-1.5 font-medium">
+                                    <svg class="size-3.5 text-[var(--accent-gold)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                                    <span>إفطار فاخر يومي</span>
+                                </span>
+                                <span class="flex items-center gap-1.5 font-medium">
+                                    <svg class="size-3.5 text-[var(--accent-gold)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                                    <span>تسجيل وصول مرن</span>
+                                </span>
+                                <span class="flex items-center gap-1.5 font-medium">
+                                    <svg class="size-3.5 text-[var(--accent-gold)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                                    <span>ضمان السعر المباشر</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     <div class="lg:col-span-6">
@@ -938,24 +1051,48 @@
                             </a>
                         </article>
                     @endif
-                    <div class="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
-                        @foreach ($stories->slice(1, 3) as $post)
-                            <a href="{{ route('blog.show', madar_field($post, 'slug', app()->getLocale(), (string) $post->slug)) }}"
-                               class="group flex items-center gap-4 py-5 reveal" style="--stagger-index: {{ $loop->index }}">
-                                <div class="size-24 shrink-0 overflow-hidden bg-sand rounded-xl border border-border-card">
-                                    <x-responsive-image :image="$post->coverMedia ?? 'blog-travel-planning'"
-                                                        :alt="madar_field($post, 'title')"
-                                                        sizes="96px"
-                                                        class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <div class="flex flex-col gap-5 lg:col-span-5">
+                        <div class="divide-y divide-white/10 border-y border-white/10">
+                            @foreach ($stories->slice(1, 3) as $post)
+                                <a href="{{ route('blog.show', madar_field($post, 'slug', app()->getLocale(), (string) $post->slug)) }}"
+                                   class="group flex items-center gap-4 py-4 reveal" style="--stagger-index: {{ $loop->index }}">
+                                    <div class="size-20 shrink-0 overflow-hidden bg-sand rounded-xl border border-border-card sm:size-24">
+                                        <x-responsive-image :image="$post->coverMedia ?? 'blog-travel-planning'"
+                                                            :alt="madar_field($post, 'title')"
+                                                            sizes="96px"
+                                                            class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="type-card !text-white group-hover:!text-accent transition-colors duration-200 text-sm sm:text-base">{{ madar_field($post, 'title') }}</p>
+                                        <span class="mt-1.5 inline-flex items-center gap-1 text-[11px] text-white/50 group-hover:text-accent">
+                                            {{ __('messages.common.read_more') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                        </span>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
+
+                        {{-- High-Definition Magazine Dispatch Card & Smart Editorial Spotlight --}}
+                        <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-md shadow-lg group">
+                            <div class="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-sand mb-3.5">
+                                <x-responsive-image image="blog-packing-tips"
+                                                    :alt="''"
+                                                    sizes="(max-width: 1024px) 100vw, 40vw"
+                                                    class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/30 to-transparent"></div>
+                                <div class="absolute inset-x-0 bottom-0 p-3 text-white flex items-center justify-between">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-accent">دليل مدار الحصري · 2026</span>
+                                    <span class="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-bold text-accent">مجلة فصلية</span>
                                 </div>
-                                <div class="min-w-0">
-                                    <p class="type-card !text-white group-hover:!text-accent transition-colors duration-200">{{ madar_field($post, 'title') }}</p>
-                                    <span class="mt-2 inline-flex items-center gap-1 text-[11px] text-white/50 group-hover:text-accent">
-                                        {{ __('messages.common.read_more') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
-                                    </span>
-                                </div>
-                            </a>
-                        @endforeach
+                            </div>
+                            <h4 class="font-display text-sm font-bold text-white group-hover:text-accent transition-colors">أسرار السفر الفاخر وتنسيق الملاذات الهادئة</h4>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">تحليلات وتوصيات ميدانية يكتبها مسافرون متمرسون لضمان رحلة استثنائية دون مفاجآت.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-white/80">ملاذات استرخاء</span>
+                                <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-white/80">مغامرات جبلية</span>
+                                <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-white/80">جزر نائية</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             @endif
@@ -1062,28 +1199,88 @@
     </div>
 
     {{-- 14 — FINAL CONVERSION --}}
-    <section id="final-conversion" class="relative overflow-hidden bg-carbon py-10 text-white sm:py-14 border-t border-border-card" aria-labelledby="final-title">
-        <div class="container-madar relative grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-8">
-                <span class="section-index !text-accent">14</span>
-                <p class="eyebrow mt-4 !text-accent">{{ __('messages.final.eyebrow') }}</p>
-                <h2 id="final-title" class="type-display mt-3 !text-white">{{ __('messages.final.title') }}</h2>
-                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">{{ __('messages.final.subtitle') }}</p>
-                <div class="mt-7 flex flex-wrap gap-4">
-                    @if (\Illuminate\Support\Facades\Route::has('contact.create'))
-                        <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.final.cta') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
-                    @endif
-                    @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
-                        <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:border-accent hover:text-accent">{{ __('messages.hero.secondary') }}</a>
-                    @endif
+    <section id="final-conversion" class="relative overflow-hidden bg-carbon py-12 text-white sm:py-16 border-t border-border-card" aria-labelledby="final-title">
+        <div class="pointer-events-none absolute -start-32 -top-32 size-[32rem] rounded-full border border-accent/10 bg-accent/5 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -end-32 bottom-0 size-[28rem] rounded-full border border-forest/20 bg-forest/10 blur-3xl" aria-hidden="true"></div>
+
+        <div class="container-madar relative">
+            <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-8">
+                    <span class="section-index !text-accent">14</span>
+                    <p class="eyebrow mt-3 !text-accent">{{ __('messages.final.eyebrow') }}</p>
+                    <h2 id="final-title" class="type-display mt-2 !text-white">{{ __('messages.final.title') }}</h2>
+                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">{{ __('messages.final.subtitle') }}</p>
+                    <div class="mt-7 flex flex-wrap gap-4">
+                        @if (\Illuminate\Support\Facades\Route::has('contact.create'))
+                            <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.final.cta') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
+                        @endif
+                        @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
+                            <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:border-accent hover:text-accent">{{ __('messages.hero.secondary') }}</a>
+                        @endif
+                    </div>
+                    <p class="mt-4 text-[11px] text-white/50">{{ __('messages.final.note') }}</p>
                 </div>
-                <p class="mt-4 text-[11px] text-white/50">{{ __('messages.final.note') }}</p>
+                <div class="lg:col-span-4">
+                    <div class="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-md">
+                        <p class="type-meta !text-accent">MADAR ATELIER — BEYOND THE ORDINARY</p>
+                        <div class="orbit-rule mt-3 opacity-60"></div>
+                        <p class="type-editorial mt-3 !text-2xl !text-white">{{ __('messages.tagline') }}</p>
+                        <p class="mt-3 text-xs text-white/70 leading-relaxed">دار متخصصة في تنسيق الرحلات الاستثنائية والوجهات العالمية بمعايير شخصية رفيعة.</p>
+                    </div>
+                </div>
             </div>
-            <div class="lg:col-span-4">
-                <div class="border-t border-white/20 pt-6">
-                    <p class="type-meta !text-accent">MADAR ATELIER — BEYOND THE ORDINARY</p>
-                    <div class="orbit-rule mt-4 opacity-60"></div>
-                    <p class="type-editorial mt-4 !text-2xl !text-white">{{ __('messages.tagline') }}</p>
+
+            {{-- Developed Section 14 Bottom: Atelier Assurance & Direct Concierge Banner --}}
+            <div class="mt-10 border-t border-white/15 pt-8">
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">🛡️</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">استشارة خاصة مصممة لك</h4>
+                            <p class="mt-1 text-[11px] text-white/65 leading-snug">جلسة تخطيط شخصية مع استشاري سفر متمرس لتفصيل مسارك.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">⚡</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">تأكيد فوري وحجز مباشر</h4>
+                            <p class="mt-1 text-[11px] text-white/65 leading-snug">شراكات مع خطوط الطيران والفنادق تضمن سرعة الإصدار والمقاعد.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">💎</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">شفافية سعرية مطلقة</h4>
+                            <p class="mt-1 text-[11px] text-white/65 leading-snug">تسعير مفصل بدقة دون أي رسوم إضافية مخفية أو مفاجآت.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">🌍</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">مرافقة حية على مدار 24/7</h4>
+                            <p class="mt-1 text-[11px] text-white/65 leading-snug">فريق كونسيرج طوارئ ومتابعة مستمرة طوال أيام رحلتك.</p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Direct Concierge Fast-Connect Bar --}}
+                <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-accent/30 bg-accent/10 p-5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <span class="relative flex size-3">
+                            <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75"></span>
+                            <span class="relative inline-flex size-3 rounded-full bg-accent"></span>
+                        </span>
+                        <div>
+                            <p class="text-sm font-bold text-white">هل تفضل التخطيط المباشر عبر المحادثة الفورية؟</p>
+                            <p class="text-xs text-white/70">مستشارو مدار متواجدون الآن لمساعدتك في تنسيق رحلتك خطوة بخطوة.</p>
+                        </div>
+                    </div>
+                    @if (\Illuminate\Support\Facades\Route::has('contact.create'))
+                        <a href="{{ route('contact.create') }}" class="btn-primary shrink-0 self-start sm:self-auto !px-5 !py-2.5 text-xs">
+                            <span>تحدث مع المستشار الآن</span>
+                            <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
