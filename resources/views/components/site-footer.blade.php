@@ -61,15 +61,22 @@
             <div class="lg:col-span-4">
                 <h2 class="type-meta !text-[var(--accent-gold)]">{{ __('messages.footer.stay_close') }}</h2>
                 <p class="mt-3 max-w-sm text-xs leading-relaxed text-[var(--text-muted)]">{{ __('messages.footer.stay_close_text') }}</p>
-                <div class="mt-5 border border-[var(--border-card)] bg-[var(--surface)] p-4 rounded-xl shadow-md">
-                    <div class="flex items-center justify-between">
+                <div class="mt-5 border border-[var(--border-card)] bg-[var(--surface)] p-4 rounded-xl shadow-md space-y-2.5">
+                    <div class="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                         <div class="flex items-center gap-2">
-                            <span class="size-2 rounded-full bg-[var(--accent-gold)] animate-pulse"></span>
-                            <p class="text-xs font-bold text-[var(--text-heading)]">{{ __('messages.contact.hours') }}</p>
+                            <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <p class="text-xs font-bold text-[var(--text-heading)]">مكتب الكونسيرج 24/7</p>
                         </div>
                         <span class="font-mono text-[10px] text-[var(--accent-gold)] font-bold">GMT+3</span>
                     </div>
-                    <p class="mt-2 text-xs text-[var(--text-muted)]">{{ __('messages.footer.response_note') }}</p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="text-emerald-500 font-bold">واتساب:</span>
+                        <a href="https://wa.me/967770661902" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-[var(--text-heading)] hover:text-emerald-500" dir="ltr">+967 770 661 902</a>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="text-[var(--accent-gold)] font-bold">البريد:</span>
+                        <a href="mailto:88hmed55@gmail.com" class="font-mono font-semibold text-[var(--text-heading)] hover:text-[var(--accent-gold)] truncate" dir="ltr">88hmed55@gmail.com</a>
+                    </div>
                 </div>
                 @if ($demoMode)
                     <div class="mt-4">

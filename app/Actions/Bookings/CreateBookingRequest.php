@@ -39,10 +39,12 @@ final class CreateBookingRequest
                     'consents' => ['privacy' => (bool) ($data['consent'] ?? false)],
                 ]);
 
+                $branchId = madar_current_branch_id() ?? \App\Models\Branch::first()?->id ?? 1;
+
                 $request = BookingRequest::create([
                     'public_reference' => madar_unique_reference('booking_requests', 'public_reference', 'REQ', 12),
                     'customer_id' => $customer->id,
-                    'branch_id' => madar_current_branch_id(),
+                    'branch_id' => $branchId,
                     'service_type' => $data['service_type'],
                     'service_ref_id' => $data['service_ref_id'] ?? null,
                     'source' => $data['source'] ?? 'website',
@@ -62,13 +64,17 @@ final class CreateBookingRequest
 
                 madar_audit('booking_request.created', $request, null, $request->toArray(), 'Initial booking request received; no seats deducted.');
 
-                $this->notifications->notifyRole('Reservations Agent', 'booking_request.created', [
-                    'reference' => $request->public_reference,
-                    'service' => $request->service_type,
-                ], route('admin.requests.show', [
+                $adminUrl = route('admin.requests.show', [
                     'locale' => app()->getLocale(),
                     'request' => $request,
-                ]));
+                ]);
+
+                foreach (['Reservations Agent', 'Super Admin', 'Company Admin'] as $role) {
+                    $this->notifications->notifyRole($role, 'booking_request.created', [
+                        'reference' => $request->public_reference,
+                        'service' => $request->service_type,
+                    ], $adminUrl);
+                }
 
                 return $request;
             });

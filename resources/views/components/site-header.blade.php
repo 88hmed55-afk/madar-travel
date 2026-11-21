@@ -35,12 +35,10 @@
                     </a>
                 @endif
                 <span class="text-[var(--border-subtle)]">|</span>
-                @if (\Illuminate\Support\Facades\Route::has('contact.create'))
-                    <a href="{{ route('contact.create') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] hover:text-[var(--accent-gold-hover)] transition-colors">
-                        <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>اتصال مباشر مع المستشار</span>
-                    </a>
-                @endif
+                <a href="https://wa.me/967770661902" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] hover:text-[var(--accent-gold-hover)] transition-colors" title="+967 770 661 902">
+                    <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>واتساب الكونسيرج: 967770661902+</span>
+                </a>
                 <span class="text-[var(--border-subtle)]">|</span>
                 <span class="text-[10px] font-mono text-[var(--text-muted)] flex items-center gap-1">
                     <span>🔒</span>
