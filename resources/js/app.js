@@ -159,7 +159,7 @@ if ('IntersectionObserver' in window) {
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.02, rootMargin: '100px 0px 100px 0px' });
 
     const observeReveals = () => {
         document.querySelectorAll(revealSelectors).forEach((node) => revealObserver.observe(node));

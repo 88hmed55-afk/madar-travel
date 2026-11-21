@@ -83,7 +83,9 @@
 
             <x-nav-link route="hotels.search" :label="__('messages.nav.hotels')" pattern="hotels.*" />
             <x-nav-link route="flights.search" :label="__('messages.nav.flights')" pattern="flights.*" />
-            <x-nav-link route="services.index" :label="__('messages.nav.services')" pattern="services.*" />
+            <div class="hidden 2xl:inline-flex">
+                <x-nav-link route="services.index" :label="__('messages.nav.services')" pattern="services.*" />
+            </div>
 
             <div class="relative group/nav">
                 <x-nav-link route="offers.index" :label="__('messages.nav.offers')" pattern="offers.*" />
@@ -92,7 +94,9 @@
                 </span>
             </div>
 
-            <x-nav-link route="blog.index" :label="__('messages.nav.blog')" pattern="blog.*" />
+            <div class="hidden xl:inline-flex">
+                <x-nav-link route="blog.index" :label="__('messages.nav.blog')" pattern="blog.*" />
+            </div>
             <x-nav-link route="contact.create" :label="__('messages.nav.contact')" pattern="contact.*" />
         </nav>
 

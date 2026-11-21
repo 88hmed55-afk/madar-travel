@@ -13,8 +13,26 @@ final class HotelController extends Controller
 {
     public function search()
     {
+        $featuredHotels = \App\Models\HotelProfile::query()
+            ->where('status', 'published')
+            ->with(['city.country', 'coverMedia', 'translations'])
+            ->orderBy('sort_order')
+            ->take(8)
+            ->get();
+
+        $curatedOffers = HotelOffer::query()
+            ->with(['currency', 'supplier'])
+            ->where('status', 'quoted')
+            ->where(function ($q) {
+                $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+            })
+            ->take(4)
+            ->get();
+
         return view('public.hotels.search', [
             'destinations' => Destination::published()->with('translations')->orderBy('sort_order')->get(),
+            'featuredHotels' => $featuredHotels,
+            'curatedOffers' => $curatedOffers,
             'request' => old(),
             'providerEnabled' => ProviderFactory::hotel()->isLive(),
         ]);

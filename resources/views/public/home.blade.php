@@ -84,9 +84,9 @@
         {{-- Cinematic Background Slides with Crossfade and Subtle Zoom --}}
         <div class="absolute inset-0 -z-20 overflow-hidden">
             @foreach ($heroSlides as $idx => $s)
-                <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+                <div class="absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-in-out"
                      :class="active === {{ $idx }} ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'">
-                    <div class="size-full transform transition-transform duration-[7000ms] ease-out"
+                    <div class="size-full overflow-hidden transform transition-transform duration-[7000ms] ease-out"
                          :class="active === {{ $idx }} ? 'scale-105' : 'scale-100'">
                         <x-responsive-image :image="$s['image']"
                                             :alt="''"
@@ -124,16 +124,14 @@
                         </div>
                     </div>
 
-                    {{-- Dynamic Slide Title --}}
+                    {{-- Stable Editorial Title --}}
                     <h1 id="home-hero-title"
-                        class="type-display mt-5 !text-white leading-[1.08] tracking-tight transition-all duration-500"
-                        x-text="slides[active].title">
+                        class="type-display mt-5 !text-white leading-[1.08] tracking-tight">
                         {{ __('messages.hero.title') }}
                     </h1>
 
-                    {{-- Dynamic Slide Subtitle --}}
-                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base transition-all duration-500"
-                       x-text="slides[active].subtitle">
+                    {{-- Stable Editorial Subtitle --}}
+                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
                         {{ __('messages.hero.subtitle') }}
                     </p>
 
@@ -579,7 +577,9 @@
 
     {{-- 04 — DISCOVER BY MOOD (MADAR ORBIT, DB-linked) --}}
     <section id="discover-mood" class="editorial-section relative overflow-hidden bg-carbon text-white border-y border-border-card" aria-labelledby="mood-title">
-        <div class="pointer-events-none absolute -end-40 -top-40 size-[36rem] rounded-full border border-accent/15" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="absolute -end-40 -top-40 size-[36rem] rounded-full border border-accent/15"></div>
+        </div>
         <div class="container-madar relative">
             <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-7">
@@ -1127,10 +1127,12 @@
     </div>
 
     {{-- 11 — TRAVEL STORIES (MADAR EDITORIAL JOURNAL & DISPATCH ATELIER) --}}
-    <section id="travel-stories" class="editorial-section bg-carbon text-white border-y border-border-card" aria-labelledby="stories-title"
+    <section id="travel-stories" class="editorial-section relative overflow-hidden bg-carbon text-white border-y border-border-card" aria-labelledby="stories-title"
              x-data="{ activeFilter: 'all', dossierRequested: false }">
-        <div class="pointer-events-none absolute -start-40 -top-40 size-[36rem] rounded-full border border-accent/10 bg-accent/5 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -end-40 bottom-0 size-[32rem] rounded-full border border-forest/20 bg-forest/10 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="absolute -start-40 -top-40 size-[36rem] rounded-full border border-accent/10 bg-accent/5 blur-3xl"></div>
+            <div class="absolute -end-40 bottom-0 size-[32rem] rounded-full border border-forest/20 bg-forest/10 blur-3xl"></div>
+        </div>
 
         <div class="container-madar relative">
             <span class="section-index !text-accent">11</span>
@@ -1447,8 +1449,10 @@
 
     {{-- 15 — FINAL CONVERSION --}}
     <section id="final-conversion" class="relative overflow-hidden bg-carbon py-12 text-white sm:py-16 border-t border-border-card" aria-labelledby="final-title">
-        <div class="pointer-events-none absolute -start-32 -top-32 size-[32rem] rounded-full border border-accent/10 bg-accent/5 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -end-32 bottom-0 size-[28rem] rounded-full border border-forest/20 bg-forest/10 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="absolute -start-32 -top-32 size-[32rem] rounded-full border border-accent/10 bg-accent/5 blur-3xl"></div>
+            <div class="absolute -end-32 bottom-0 size-[28rem] rounded-full border border-forest/20 bg-forest/10 blur-3xl"></div>
+        </div>
 
         <div class="container-madar relative">
             <div class="grid gap-8 lg:grid-cols-12 lg:items-center">

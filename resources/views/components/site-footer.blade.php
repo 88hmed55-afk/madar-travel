@@ -5,8 +5,10 @@
 
 <footer class="relative mt-0 overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-body)]" aria-label="{{ __('messages.footer.title') }}">
     {{-- Ambient Orbit Background Glows --}}
-    <div class="pointer-events-none absolute -start-40 -top-52 size-[36rem] rounded-full border border-[var(--accent-gold)]/10 bg-[var(--accent-gold)]/5 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -end-32 bottom-0 size-[30rem] rounded-full border border-[var(--accent-tech)]/10 bg-[var(--accent-tech)]/5 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -start-40 -top-52 size-[36rem] rounded-full border border-[var(--accent-gold)]/10 bg-[var(--accent-gold)]/5 blur-3xl"></div>
+        <div class="absolute -end-32 bottom-0 size-[30rem] rounded-full border border-[var(--accent-tech)]/10 bg-[var(--accent-tech)]/5 blur-3xl"></div>
+    </div>
 
     <div class="orbit-rule absolute inset-x-0 top-0" aria-hidden="true"></div>
 
