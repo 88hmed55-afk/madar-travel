@@ -13,10 +13,37 @@ final class FlightController extends Controller
 {
     public function search()
     {
+        $airports = [
+            'SAH' => ['code' => 'SAH', 'city' => 'صنعاء', 'city_en' => 'Sana\'a', 'country' => 'اليمن', 'airport' => 'مطار صنعاء الدولي'],
+            'ADE' => ['code' => 'ADE', 'city' => 'عدن', 'city_en' => 'Aden', 'country' => 'اليمن', 'airport' => 'مطار عدن الدولي'],
+            'RIY' => ['code' => 'RIY', 'city' => 'المكلا', 'city_en' => 'Riyan Mukalla', 'country' => 'اليمن', 'airport' => 'مطار الريان الدولي'],
+            'GXF' => ['code' => 'GXF', 'city' => 'سيئون', 'city_en' => 'Seiyun', 'country' => 'اليمن', 'airport' => 'مطار سيئون الدولي'],
+            'SCT' => ['code' => 'SCT', 'city' => 'سقطرى', 'city_en' => 'Socotra', 'country' => 'اليمن', 'airport' => 'مطار سقطرى'],
+            'JED' => ['code' => 'JED', 'city' => 'جدة', 'city_en' => 'Jeddah', 'country' => 'السعودية', 'airport' => 'مطار الملك عبد العزيز الدولي'],
+            'RUH' => ['code' => 'RUH', 'city' => 'الرياض', 'city_en' => 'Riyadh', 'country' => 'السعودية', 'airport' => 'مطار الملك خالد الدولي'],
+            'DXB' => ['code' => 'DXB', 'city' => 'دبي', 'city_en' => 'Dubai', 'country' => 'الإمارات', 'airport' => 'مطار دبي الدولي'],
+            'DOH' => ['code' => 'DOH', 'city' => 'الدوحة', 'city_en' => 'Doha', 'country' => 'قطر', 'airport' => 'مطار حمد الدولي'],
+            'CAI' => ['code' => 'CAI', 'city' => 'القاهرة', 'city_en' => 'Cairo', 'country' => 'مصر', 'airport' => 'مطار القاهرة الدولي'],
+            'AMM' => ['code' => 'AMM', 'city' => 'عمان', 'city_en' => 'Amman', 'country' => 'الأردن', 'airport' => 'مطار الملكة علياء الدولي'],
+            'IST' => ['code' => 'IST', 'city' => 'إسطنبول', 'city_en' => 'Istanbul', 'country' => 'تركيا', 'airport' => 'مطار إسطنبول الدولي'],
+            'KUL' => ['code' => 'KUL', 'city' => 'كوالالمبور', 'city_en' => 'Kuala Lumpur', 'country' => 'ماليزيا', 'airport' => 'مطار كوالالمبور الدولي'],
+            'LHR' => ['code' => 'LHR', 'city' => 'لندن', 'city_en' => 'London', 'country' => 'بريطانيا', 'airport' => 'مطار لندن هيثرو'],
+        ];
+
+        $curatedFlights = FlightOffer::query()
+            ->with(['segments', 'currency', 'supplier'])
+            ->where('status', 'quoted')
+            ->where(function ($q) {
+                $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+            })
+            ->take(6)
+            ->get();
+
         return view('public.flights.search', [
             'request' => old(),
             'providerEnabled' => ProviderFactory::air()->isLive(),
-            'airports' => [],
+            'airports' => $airports,
+            'curatedFlights' => $curatedFlights,
         ]);
     }
 
