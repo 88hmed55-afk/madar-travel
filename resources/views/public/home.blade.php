@@ -102,12 +102,12 @@
         <div class="absolute inset-0 -z-10 bg-gradient-to-t from-carbon via-carbon/75 to-carbon/40"></div>
         <div class="absolute inset-0 -z-10 bg-radial at-center from-transparent via-carbon/40 to-carbon/90"></div>
 
-        <div class="container-madar relative z-10 flex min-h-[min(940px,calc(100svh-72px))] flex-col justify-between py-12 sm:py-16 lg:py-20">
-            <div class="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="container-madar relative z-10 flex min-h-[min(840px,calc(100svh-72px))] flex-col justify-between py-8 sm:py-12 lg:py-14">
+            <div class="grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
                 <div class="max-w-3xl lg:col-span-7">
                     {{-- High-tech luxury beacon badge & Location Tag --}}
                     <div class="flex flex-wrap items-center gap-3">
-                        <div class="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-carbon/85 px-4 py-2 backdrop-blur-md shadow-xl">
+                        <div class="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-carbon/85 px-4 py-1.5 backdrop-blur-md shadow-xl">
                             <span class="relative flex size-2.5">
                                 <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75"></span>
                                 <span class="relative inline-flex size-2.5 rounded-full bg-accent"></span>
@@ -118,7 +118,7 @@
                             </p>
                         </div>
 
-                        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
                             <svg class="size-3 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
                             <span x-text="slides[active].location">{{ __('messages.hero.slide1.location') }}</span>
                         </div>
@@ -126,13 +126,13 @@
 
                     {{-- Dynamic Slide Title --}}
                     <h1 id="home-hero-title"
-                        class="type-display mt-6 !text-white leading-[1.08] tracking-tight transition-all duration-500"
+                        class="type-display mt-5 !text-white leading-[1.08] tracking-tight transition-all duration-500"
                         x-text="slides[active].title">
                         {{ __('messages.hero.title') }}
                     </h1>
 
                     {{-- Dynamic Slide Subtitle --}}
-                    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base transition-all duration-500"
+                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base transition-all duration-500"
                        x-text="slides[active].subtitle">
                         {{ __('messages.hero.subtitle') }}
                     </p>
@@ -285,7 +285,7 @@
             </div>
 
             {{-- Slider Navigation Controls and Progress Indicators --}}
-            <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
                 {{-- Arrow buttons & Slide Index --}}
                 <div class="flex items-center gap-3">
                     <button type="button"
@@ -321,15 +321,15 @@
         </div>
     </section>
 
-    {{-- 02 — CURATED DESTINATIONS ATELIER (Reimagined, Gapless & Ultra-Luxurious) --}}
+    {{-- 02 — CURATED DESTINATIONS ATELIER --}}
     <section id="curated-destinations" class="editorial-section relative overflow-hidden" aria-labelledby="curated-title">
         <div class="container-madar">
             <span class="section-index">02</span>
-            <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-3xl">
                     <p class="eyebrow">{{ __('messages.curated.eyebrow') }}</p>
-                    <h2 id="curated-title" class="section-title mt-2">{{ __('messages.curated.title') }}</h2>
-                    <p class="section-lede">{{ __('messages.curated.subtitle') }}</p>
+                    <h2 id="curated-title" class="section-title mt-1.5">{{ __('messages.curated.title') }}</h2>
+                    <p class="section-lede !mt-2">{{ __('messages.curated.subtitle') }}</p>
                 </div>
                 @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
                     <a href="{{ route('destinations.index') }}" class="link shrink-0 text-sm font-bold">
@@ -340,7 +340,7 @@
 
             @if ($destinations->count() > 0)
                 {{-- Luxury Premier Duo Showcase (Top Tier, No Gaps) --}}
-                <div class="mt-10 grid gap-6 lg:grid-cols-12">
+                <div class="mt-6 grid gap-6 lg:grid-cols-12">
                     {{-- Grand Showcase 1 --}}
                     @if ($destinations->get(0))
                         @php
@@ -476,19 +476,19 @@
     <section id="planetary-atelier" class="editorial-section relative overflow-hidden bg-[var(--surface-elevated)] border-y border-[var(--border-card)]" aria-labelledby="globe-title">
         <div class="container-madar relative">
             <span class="section-index">03</span>
-            <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-3xl">
                     <p class="eyebrow">{{ __('messages.globe.eyebrow') }}</p>
-                    <h2 id="globe-title" class="type-editorial mt-2">{{ __('messages.globe.title') }}</h2>
-                    <p class="section-lede">{{ __('messages.globe.subtitle') }}</p>
+                    <h2 id="globe-title" class="type-editorial mt-1.5">{{ __('messages.globe.title') }}</h2>
+                    <p class="section-lede !mt-2">{{ __('messages.globe.subtitle') }}</p>
                 </div>
-                <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--accent-gold)] shadow-sm">
+                <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--surface)] px-4 py-1.5 text-xs font-bold text-[var(--accent-gold)] shadow-sm">
                     <span class="size-2 rounded-full bg-[var(--accent-gold)] animate-pulse"></span>
                     <span>{{ __('messages.globe.drag_hint') }}</span>
                 </div>
             </div>
 
-            <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-center">
                 {{-- Three.js Canvas Container (8 cols) --}}
                 <div class="relative overflow-hidden rounded-3xl border border-[var(--border-card)] bg-[#121513] shadow-2xl lg:col-span-8 aspect-[16/11] sm:aspect-[16/10] flex items-center justify-center">
                     <canvas id="madar-globe-canvas" class="size-full cursor-grab active:cursor-grabbing"></canvas>
@@ -501,20 +501,20 @@
                 </div>
 
                 {{-- Interactive Concierge HUD Panel (4 cols) --}}
-                <div class="lg:col-span-4 flex flex-col gap-5">
-                    <div id="madar-globe-hud" class="rounded-2xl border border-[var(--border-card)] bg-[var(--surface)] p-6 shadow-xl transition-all duration-300">
-                        <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div id="madar-globe-hud" class="rounded-2xl border border-[var(--border-card)] bg-[var(--surface)] p-5 shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                             <span class="type-meta">{{ __('messages.globe.coordinates') }}</span>
                             <span data-hud-coords class="font-mono text-xs font-bold text-[var(--accent-gold)]">36.3932° N, 25.4615° E</span>
                         </div>
-                        <div class="mt-5">
+                        <div class="mt-4">
                             <span data-hud-tag class="inline-block text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider">ملاذ كلاسيكي · استرخاء</span>
-                            <h3 data-hud-name class="mt-1 font-display text-2xl font-bold text-[var(--text-heading)]">سانتوريني، اليونان</h3>
-                            <div class="mt-4 flex items-baseline justify-between">
+                            <h3 data-hud-name class="mt-1 font-display text-xl font-bold text-[var(--text-heading)]">سانتوريني، اليونان</h3>
+                            <div class="mt-3 flex items-baseline justify-between">
                                 <span class="text-xs text-[var(--text-muted)]">{{ __('messages.globe.starting_from') }}</span>
                                 <span data-hud-price class="font-display text-2xl font-extrabold text-[var(--accent-gold)]">$1,850</span>
                             </div>
-                            <div class="mt-6">
+                            <div class="mt-5">
                                 <a data-hud-link href="{{ route('destinations.index') }}" class="btn-primary w-full text-center">
                                     <span>{{ __('messages.globe.explore_dest') }}</span>
                                     <span class="flip-icon" aria-hidden="true">&rarr;</span>
@@ -524,14 +524,14 @@
                     </div>
 
                     {{-- Quick Hub Selection Rail --}}
-                    <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)]/70 p-5 backdrop-blur-md">
-                        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">{{ __('messages.globe.hubs') }}</p>
-                        <div class="mt-3 flex flex-wrap gap-2">
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">سانتوريني · Santorini</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">طوكيو · Tokyo</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">الألب · Swiss Alps</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">سقطرى · Socotra</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">البتراء · Petra</span>
+                    <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)]/70 p-4 backdrop-blur-md">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">{{ __('messages.globe.hubs') }}</p>
+                        <div class="mt-2.5 flex flex-wrap gap-1.5">
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">سانتوريني</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">طوكيو</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">الألب</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">سقطرى</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">البتراء</span>
                         </div>
                     </div>
                 </div>
@@ -543,17 +543,17 @@
     <section id="discover-mood" class="editorial-section relative overflow-hidden bg-carbon text-white border-y border-border-card" aria-labelledby="mood-title">
         <div class="pointer-events-none absolute -end-40 -top-40 size-[36rem] rounded-full border border-accent/15" aria-hidden="true"></div>
         <div class="container-madar relative">
-            <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-7">
                     <span class="section-index !text-accent">04</span>
-                    <p class="eyebrow mt-3 !text-accent">{{ __('messages.mood.eyebrow') }}</p>
-                    <h2 id="mood-title" class="type-editorial mt-2 !text-white">{{ __('messages.mood.title') }}</h2>
+                    <p class="eyebrow mt-2 !text-accent">{{ __('messages.mood.eyebrow') }}</p>
+                    <h2 id="mood-title" class="type-editorial mt-1.5 !text-white">{{ __('messages.mood.title') }}</h2>
                 </div>
                 <p class="section-lede !text-white/70 lg:col-span-5">{{ __('messages.mood.subtitle') }}</p>
             </div>
 
             @if (count($moods ?? []) > 0)
-                <div class="mt-10" x-data="madarMood('{{ $moods[0]['slug'] }}')">
+                <div class="mt-6" x-data="madarMood('{{ $moods[0]['slug'] }}')">
                     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
                         @foreach ($moods as $mood)
                             <button type="button"
@@ -613,14 +613,14 @@
     </section>
 
     <div class="container-madar">
-        {{-- 04 — SIGNATURE JOURNEYS --}}
+        {{-- 05 — SIGNATURE JOURNEYS --}}
         <section id="signature-journeys" class="editorial-section" aria-labelledby="journeys-title">
-            <span class="section-index">04</span>
-            <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <span class="section-index">05</span>
+            <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-3xl">
                     <p class="eyebrow">{{ __('messages.journeys.eyebrow') }}</p>
-                    <h2 id="journeys-title" class="section-title mt-2">{{ __('messages.journeys.title') }}</h2>
-                    <p class="section-lede">{{ __('messages.journeys.subtitle') }}</p>
+                    <h2 id="journeys-title" class="section-title mt-1.5">{{ __('messages.journeys.title') }}</h2>
+                    <p class="section-lede !mt-2">{{ __('messages.journeys.subtitle') }}</p>
                 </div>
                 @if (\Illuminate\Support\Facades\Route::has('packages.index'))
                     <a href="{{ route('packages.index') }}" class="link shrink-0 text-sm font-bold">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
@@ -629,7 +629,7 @@
 
             @if ($journeys->count() > 0)
                 @php $feature = $journeys->first(); @endphp
-                <div class="journey-feature mt-10 lg:grid-cols-12 overflow-hidden rounded-2xl border border-border-card shadow-lg">
+                <div class="journey-feature mt-6 lg:grid-cols-12 overflow-hidden rounded-2xl border border-border-card shadow-lg">
                     <div class="relative aspect-[4/3] bg-sand reveal-image lg:col-span-7 lg:aspect-auto lg:min-h-[520px]" data-image-skeleton>
                         <x-responsive-image :image="$feature->media?->first()?->media ?? $feature->destination?->coverMedia ?? null"
                                             :alt="madar_field($feature, 'title')"
@@ -671,14 +671,14 @@
         </section>
     </div>
 
-    {{-- 05 — EXCEPTIONAL STAYS --}}
+    {{-- 06 — EXCEPTIONAL STAYS --}}
     <section id="exceptional-stays" class="editorial-section bg-surface/50 border-y border-border-card" aria-labelledby="stays-title">
         <div class="container-madar">
-            <span class="section-index">05</span>
+            <span class="section-index">06</span>
             <x-section-heading :title="__('messages.stays.title')"
                                :subtitle="__('messages.stays.subtitle')"
                                :eyebrow="__('messages.stays.eyebrow')"
-                               class="!mb-8" />
+                               class="!mb-6" />
 
             @if ($stays->count() > 0)
                 @php $leadStay = $stays->first(); @endphp
@@ -757,13 +757,13 @@
     </section>
 
     <div class="container-madar">
-        {{-- 06 — TRAVEL YOUR WAY --}}
+        {{-- 07 — TRAVEL YOUR WAY --}}
         <section id="travel-your-way" class="editorial-section" aria-labelledby="way-title">
-            <span class="section-index">06</span>
+            <span class="section-index">07</span>
             <x-section-heading :title="__('messages.way.title')"
                                :subtitle="__('messages.way.subtitle')"
                                :eyebrow="__('messages.way.eyebrow')"
-                               class="!mt-3" />
+                               class="!mt-2" />
 
             @if (($services ?? collect())->count() > 0)
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -844,25 +844,25 @@
         </section>
     </div>
 
-    {{-- 07 — WHY MADAR --}}
+    {{-- 08 — WHY MADAR --}}
     <section id="why-madar" class="editorial-section bg-carbon text-white border-y border-border-card" aria-labelledby="why-title">
-        <div class="container-madar grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="container-madar grid gap-10 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-5">
-                <span class="section-index !text-accent">07</span>
-                <p class="eyebrow mt-6 !text-accent">{{ __('messages.why.eyebrow') }}</p>
-                <h2 id="why-title" class="type-editorial mt-3 !text-white">{{ __('messages.why.title') }}</h2>
-                <p class="mt-5 max-w-lg text-sm leading-relaxed text-white/70">{{ __('messages.why.subtitle') }}</p>
-                <x-orbit-mark class="mt-10 size-24 text-accent/80" />
+                <span class="section-index !text-accent">08</span>
+                <p class="eyebrow mt-4 !text-accent">{{ __('messages.why.eyebrow') }}</p>
+                <h2 id="why-title" class="type-editorial mt-2 !text-white">{{ __('messages.why.title') }}</h2>
+                <p class="mt-4 max-w-lg text-sm leading-relaxed text-white/70">{{ __('messages.why.subtitle') }}</p>
+                <x-orbit-mark class="mt-8 size-20 text-accent/80" />
             </div>
             <div class="lg:col-span-7">
                 <ul class="divide-y divide-white/10 border-y border-white/10">
                     @foreach ($whyIcons as $index => $icon)
                         @php $number = $loop->iteration; @endphp
-                        <li class="grid gap-4 py-6 reveal sm:grid-cols-12 sm:items-start" style="--stagger-index: {{ $index }}">
+                        <li class="grid gap-3 py-5 reveal sm:grid-cols-12 sm:items-start" style="--stagger-index: {{ $index }}">
                             <span class="type-meta !text-accent sm:col-span-2">0{{ $number }}</span>
                             <div class="sm:col-span-10">
                                 <h3 class="type-card !text-white">{{ __('messages.home.why.'.$number.'.title') }}</h3>
-                                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-white/60">{{ __('messages.home.why.'.$number.'.text') }}</p>
+                                <p class="mt-1.5 max-w-2xl text-xs leading-relaxed text-white/60">{{ __('messages.home.why.'.$number.'.text') }}</p>
                             </div>
                         </li>
                     @endforeach
@@ -872,36 +872,36 @@
     </section>
 
     <div class="container-madar">
-        {{-- 08 — THE JOURNEY PROCESS --}}
+        {{-- 09 — THE JOURNEY PROCESS --}}
         <section id="journey-process" class="editorial-section" aria-labelledby="process-title">
-            <span class="section-index">08</span>
+            <span class="section-index">09</span>
             <x-section-heading :title="__('messages.process.title')"
                                :subtitle="__('messages.process.subtitle')"
                                :eyebrow="__('messages.process.eyebrow')"
-                               class="!mt-3" />
+                               class="!mt-2" />
 
-            <div class="process-rail mt-14">
+            <div class="process-rail mt-10">
                 @for ($i = 1; $i <= 4; $i++)
                     <article class="process-step text-center reveal" style="--stagger-index: {{ $i }}">
                         <div class="mx-auto flex size-12 items-center justify-center border-2 border-accent bg-carbon text-sm font-black text-accent shadow-md" style="border-radius: 50%">0{{ $i }}</div>
-                        <h3 class="type-card mt-6 text-heading">{{ __('messages.process.'.$i.'.title') }}</h3>
+                        <h3 class="type-card mt-4 text-heading">{{ __('messages.process.'.$i.'.title') }}</h3>
                         <p class="muted mx-auto mt-2 max-w-xs text-xs leading-relaxed">{{ __('messages.process.'.$i.'.text') }}</p>
                     </article>
                 @endfor
             </div>
         </section>
 
-        {{-- 09 — SPECIAL OFFERS --}}
+        {{-- 10 — SPECIAL OFFERS --}}
         @if (($activeOffers ?? collect())->count() > 0)
             <section id="special-offers" class="editorial-section" aria-labelledby="offers-title">
-                <span class="section-index">09</span>
+                <span class="section-index">10</span>
                 <x-section-heading :title="__('messages.offers.title')"
                                    :subtitle="__('messages.offers.subtitle')"
                                    :eyebrow="__('messages.offers.eyebrow')"
                                    route="offers.index"
                                    :actionLabel="__('messages.common.view_all')"
-                                   class="!mt-3" />
-                <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
+                                   class="!mt-2" />
+                <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
                     @foreach ($activeOffers as $coupon)
                         <div class="reveal {{ $loop->first ? 'sm:col-span-2 lg:col-span-6' : 'lg:col-span-3' }}" style="--stagger-index: {{ $loop->index }}">
                             <x-offer-card :coupon="$coupon" />
@@ -912,10 +912,10 @@
         @endif
     </div>
 
-    {{-- 10 — TRAVEL STORIES --}}
+    {{-- 11 — TRAVEL STORIES --}}
     <section id="travel-stories" class="editorial-section bg-carbon text-white border-y border-border-card" aria-labelledby="stories-title">
         <div class="container-madar">
-            <span class="section-index !text-accent">10</span>
+            <span class="section-index !text-accent">11</span>
             <x-section-heading :title="__('messages.stories.title')"
                                :subtitle="__('messages.stories.subtitle')"
                                :eyebrow="__('messages.stories.eyebrow')"
@@ -1001,18 +1001,18 @@
         @endif
 
         {{-- 12 — PERSONALIZED TRIP REQUEST --}}
-        <section id="personalized-request" class="relative overflow-hidden bg-carbon py-16 text-white rounded-3xl border border-border-card sm:py-24 my-12" aria-labelledby="trip-title">
+        <section id="personalized-request" class="relative overflow-hidden bg-carbon py-10 text-white rounded-3xl border border-border-card sm:py-14 my-6" aria-labelledby="trip-title">
             <div class="pointer-events-none absolute inset-y-0 end-0 hidden w-1/3 opacity-30 lg:block" aria-hidden="true">
                 <x-responsive-image image="hero-cta" :alt="''" sizes="33vw" class="size-full object-cover" />
             </div>
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-carbon via-carbon/90 to-transparent [dir=rtl]:bg-gradient-to-l lg:bg-none" aria-hidden="true"></div>
-            <div class="container-madar relative grid gap-10 lg:grid-cols-12">
+            <div class="container-madar relative grid gap-8 lg:grid-cols-12">
                 <div class="lg:col-span-7">
                     <span class="section-index !text-accent">12</span>
-                    <p class="eyebrow mt-6 !text-accent">{{ __('messages.trip.eyebrow') }}</p>
-                    <h2 id="trip-title" class="type-editorial mt-3 !text-white">{{ __('messages.trip.title') }}</h2>
-                    <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/75">{{ __('messages.trip.subtitle') }}</p>
-                    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+                    <p class="eyebrow mt-4 !text-accent">{{ __('messages.trip.eyebrow') }}</p>
+                    <h2 id="trip-title" class="type-editorial mt-2 !text-white">{{ __('messages.trip.title') }}</h2>
+                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/75">{{ __('messages.trip.subtitle') }}</p>
+                    <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
                         @foreach (['bullet1', 'bullet2', 'bullet3'] as $bullet)
                             <li class="flex items-start gap-2.5 text-xs text-white/75">
                                 <svg class="mt-0.5 size-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
@@ -1020,17 +1020,17 @@
                             </li>
                         @endforeach
                     </ul>
-                    <div class="mt-9 flex flex-wrap gap-4">
+                    <div class="mt-7 flex flex-wrap gap-4">
                         @if (\Illuminate\Support\Facades\Route::has('contact.create'))
                             <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.cta.quote') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
                         @endif
                         @if (\Illuminate\Support\Facades\Route::has('track.create'))
-                            <a href="{{ route('track.create') }}" class="btn border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm hover:border-accent hover:text-accent">{{ __('messages.cta.track') }}</a>
+                            <a href="{{ route('track.create') }}" class="btn border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm hover:border-accent hover:text-accent">{{ __('messages.cta.track') }}</a>
                         @endif
                     </div>
                 </div>
                 <div class="hidden items-center justify-center lg:col-span-5 lg:flex">
-                    <x-orbit-mark animated class="size-72 text-accent/60" />
+                    <x-orbit-mark animated class="size-56 text-accent/60" />
                 </div>
             </div>
         </section>
@@ -1044,12 +1044,12 @@
                                    :eyebrow="__('messages.journal.eyebrow')"
                                    route="blog.index"
                                    :actionLabel="__('messages.common.view_all')"
-                                   class="!mt-3" />
-                <ol class="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
+                                   class="!mt-2" />
+                <ol class="mt-6 divide-y divide-border-subtle border-y border-border-subtle">
                     @foreach ($stories as $post)
                         <li class="reveal" style="--stagger-index: {{ $loop->index }}">
                             <a href="{{ route('blog.show', madar_field($post, 'slug', app()->getLocale(), (string) $post->slug)) }}"
-                               class="group grid gap-2 py-5 sm:grid-cols-12 sm:items-center hover:bg-surface/50 px-2 rounded-lg transition-colors duration-200">
+                               class="group grid gap-2 py-4 sm:grid-cols-12 sm:items-center hover:bg-surface/50 px-2 rounded-lg transition-colors duration-200">
                                 <span class="type-meta !text-accent sm:col-span-2">{{ $post->published_at ? madar_date_label($post->published_at) : '—' }}</span>
                                 <span class="type-card text-heading group-hover:text-accent sm:col-span-8 transition-colors duration-200">{{ madar_field($post, 'title') }}</span>
                                 <span class="flip-icon text-accent sm:col-span-2 sm:text-end transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
@@ -1062,28 +1062,28 @@
     </div>
 
     {{-- 14 — FINAL CONVERSION --}}
-    <section id="final-conversion" class="relative overflow-hidden bg-carbon py-20 text-white sm:py-28 border-t border-border-card" aria-labelledby="final-title">
-        <div class="container-madar relative grid gap-10 lg:grid-cols-12 lg:items-center">
+    <section id="final-conversion" class="relative overflow-hidden bg-carbon py-10 text-white sm:py-14 border-t border-border-card" aria-labelledby="final-title">
+        <div class="container-madar relative grid gap-8 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-8">
                 <span class="section-index !text-accent">14</span>
-                <p class="eyebrow mt-6 !text-accent">{{ __('messages.final.eyebrow') }}</p>
-                <h2 id="final-title" class="type-display mt-4 !text-white">{{ __('messages.final.title') }}</h2>
-                <p class="mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">{{ __('messages.final.subtitle') }}</p>
-                <div class="mt-9 flex flex-wrap gap-4">
+                <p class="eyebrow mt-4 !text-accent">{{ __('messages.final.eyebrow') }}</p>
+                <h2 id="final-title" class="type-display mt-3 !text-white">{{ __('messages.final.title') }}</h2>
+                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">{{ __('messages.final.subtitle') }}</p>
+                <div class="mt-7 flex flex-wrap gap-4">
                     @if (\Illuminate\Support\Facades\Route::has('contact.create'))
                         <a href="{{ route('contact.create') }}" class="btn-primary">{{ __('messages.final.cta') }} <span class="flip-icon" aria-hidden="true">&rarr;</span></a>
                     @endif
                     @if (\Illuminate\Support\Facades\Route::has('destinations.index'))
-                        <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:border-accent hover:text-accent">{{ __('messages.hero.secondary') }}</a>
+                        <a href="{{ route('destinations.index') }}" class="btn border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:border-accent hover:text-accent">{{ __('messages.hero.secondary') }}</a>
                     @endif
                 </div>
-                <p class="mt-6 text-[11px] text-white/50">{{ __('messages.final.note') }}</p>
+                <p class="mt-4 text-[11px] text-white/50">{{ __('messages.final.note') }}</p>
             </div>
             <div class="lg:col-span-4">
                 <div class="border-t border-white/20 pt-6">
                     <p class="type-meta !text-accent">MADAR ATELIER — BEYOND THE ORDINARY</p>
-                    <div class="orbit-rule mt-5 opacity-60"></div>
-                    <p class="type-editorial mt-6 !text-2xl !text-white">{{ __('messages.tagline') }}</p>
+                    <div class="orbit-rule mt-4 opacity-60"></div>
+                    <p class="type-editorial mt-4 !text-2xl !text-white">{{ __('messages.tagline') }}</p>
                 </div>
             </div>
         </div>

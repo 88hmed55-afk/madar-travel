@@ -5,8 +5,8 @@
 @section('title', __('messages.blog.index.title'))
 
 @section('content')
-    <div class="container-madar pt-10 sm:pt-14">
-        <x-page-banner class="mb-8"
+    <div class="container-madar pt-6 sm:pt-8">
+        <x-page-banner class="mb-6"
                        :title="__('messages.blog.index.title')"
                        :subtitle="__('messages.blog.index.intro')"
                        :eyebrow="__('messages.nav.blog')" />
@@ -20,7 +20,7 @@
             $featuredSlug = madar_field($featuredPost, 'slug', app()->getLocale(), (string) $featuredPost->slug);
             $featuredExcerpt = madar_field($featuredPost, 'excerpt', app()->getLocale(), '');
         @endphp
-        <section class="relative isolate overflow-hidden border-y border-border-card bg-carbon py-12 text-ivory sm:py-16" aria-labelledby="blog-featured-title">
+        <section class="relative isolate overflow-hidden border-y border-border-card bg-carbon py-8 text-ivory sm:py-10" aria-labelledby="blog-featured-title">
             <div class="container-madar grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
                 <div class="reveal-image lg:col-span-7">
                     <div class="frame frame-shadow aspect-[16/10] overflow-hidden rounded-2xl border border-ivory/15 bg-canvas sm:aspect-[16/9]">

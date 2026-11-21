@@ -15,8 +15,8 @@
         ])->values()->all();
     @endphp
 
-    <div class="container-madar pt-10 sm:pt-14">
-        <x-page-banner class="mb-8"
+    <div class="container-madar pt-6 sm:pt-8">
+        <x-page-banner class="mb-6"
                        :title="__('messages.faq.title')"
                        :subtitle="__('messages.faq.intro')"
                        :eyebrow="__('messages.common.faq')" />

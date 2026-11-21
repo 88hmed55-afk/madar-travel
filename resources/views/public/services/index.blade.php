@@ -5,9 +5,9 @@
 @section('title', __('messages.services.index.title'))
 
 @section('content')
-    <div class="container-madar pt-10 sm:pt-14">
+    <div class="container-madar pt-6 sm:pt-8">
         {{-- High-End Cinematic Page Banner --}}
-        <x-page-banner class="mb-10"
+        <x-page-banner class="mb-6"
                        :title="__('messages.services.index.title')"
                        :subtitle="__('messages.services.index.intro')"
                        :eyebrow="__('messages.home.services.eyebrow')"

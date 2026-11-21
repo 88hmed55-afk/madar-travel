@@ -5,9 +5,9 @@
 @section('title', __('messages.contact.title'))
 
 @section('content')
-    <div class="container-madar py-10 sm:py-14">
+    <div class="container-madar py-6 sm:py-8">
         {{-- High-End Cinematic Page Banner --}}
-        <x-page-banner class="mb-10"
+        <x-page-banner class="mb-6"
                        :title="__('messages.contact.title')"
                        :subtitle="__('messages.contact.intro')"
                        :eyebrow="__('messages.footer.stay_close')"

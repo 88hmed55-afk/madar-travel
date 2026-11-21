@@ -5,16 +5,16 @@
 @section('content')
     @include('components.helpers')
 
-    <div class="container-madar py-10 sm:py-14">
+    <div class="container-madar py-6 sm:py-8">
         {{-- High-End Cinematic Page Banner --}}
-        <x-page-banner class="mb-10"
+        <x-page-banner class="mb-6"
                        :title="__('messages.destinations.index.title')"
                        :subtitle="__('messages.destinations.index.intro')"
                        :eyebrow="__('messages.nav.destinations')"
                        image="destination-sanaa" />
 
         {{-- Intelligent Filter Pod --}}
-        <div class="card p-6 sm:p-8 mb-10 border border-border-card bg-surface shadow-md">
+        <div class="card p-5 sm:p-6 mb-6 border border-border-card bg-surface shadow-md">
             <div class="flex items-center justify-between border-b border-border-subtle pb-4 mb-6">
                 <div class="flex items-center gap-2.5">
                     <span class="inline-flex size-8 items-center justify-center rounded-lg bg-accent/15 text-accent font-bold">

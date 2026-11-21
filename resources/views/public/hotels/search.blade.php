@@ -18,9 +18,9 @@
         };
     @endphp
 
-    <div class="container-madar max-w-5xl py-10 sm:py-14">
+    <div class="container-madar max-w-5xl py-6 sm:py-8">
         {{-- High-End Cinematic Page Banner --}}
-        <x-page-banner class="mb-10"
+        <x-page-banner class="mb-6"
                        :title="__('messages.hotels.search.title')"
                        :subtitle="__('messages.hotels.search.intro')"
                        :eyebrow="__('messages.hotels.search.eyebrow')"
