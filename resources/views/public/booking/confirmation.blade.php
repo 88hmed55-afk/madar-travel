@@ -13,7 +13,7 @@
                 <p class="muted mx-auto mt-3 max-w-lg">{{ __('messages.booking.confirmation.text') }}</p>
 
                 <div class="mx-auto mt-7 max-w-sm rounded-sm border border-dashed border-forest bg-forest/5 p-5"
-                     x-data="copyable(@json($request->public_reference))">
+                     x-data="copyable({{ \Illuminate\Support\Js::from($request->public_reference) }})">
                     <p class="text-xs text-muted">{{ __('messages.booking.confirmation.reference') }}</p>
                     <p class="mt-1 font-mono text-xl font-bold tracking-wider text-primary" dir="ltr">{{ $request->public_reference }}</p>
                     <button class="btn-ghost btn-sm mt-4" type="button" x-on:click="copy()">

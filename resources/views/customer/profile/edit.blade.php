@@ -24,8 +24,8 @@
                     <h2 class="font-display text-base font-bold text-primary">{{ __('messages.customer.profile.preferences') }}</h2>
                     <div class="mt-4 grid gap-5 sm:grid-cols-2">
                         <x-field name="preferred_locale" type="select" :label="__('messages.customer.profile.locale')" :value="old('preferred_locale', $user->preferred_locale)" :options="[
-                            'ar' => __('messages.nav.language').' — العربية',
-                            'en' => __('messages.nav.language').' — English',
+                            'ar' => __('messages.languages.ar'),
+                            'en' => __('messages.languages.en'),
                         ]" required />
                         <x-field name="timezone" :label="__('messages.common.time')" :value="old('timezone', $user->timezone)" />
                     </div>

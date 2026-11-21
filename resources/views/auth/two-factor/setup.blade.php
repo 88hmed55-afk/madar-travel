@@ -34,7 +34,7 @@
             </div>
 
             <div class="flex flex-col justify-center gap-3">
-                <div x-data="copyable(@json($secret))">
+                <div x-data="copyable({{ \Illuminate\Support\Js::from($secret) }})">
                     <p class="text-xs font-semibold text-muted">{{ __('messages.auth.2fa.secret') }}</p>
                     <p class="mt-1 font-mono text-lg font-bold tracking-wider text-primary" dir="ltr">{{ $secret }}</p>
                     <button class="btn-ghost btn-sm mt-3" type="button" x-on:click="copy()">

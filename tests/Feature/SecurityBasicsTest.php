@@ -17,7 +17,7 @@ final class SecurityBasicsTest extends TestCase
 
         $this->from('/ar')->withSession(['_token' => csrf_token()])
             ->post('/language/en', ['_token' => csrf_token()])
-            ->assertRedirect('/ar');
+            ->assertRedirect('/en');
     }
 
     public function test_named_rate_limiters_are_registered(): void

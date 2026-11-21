@@ -23,7 +23,7 @@
         <x-page-banner class="mb-10"
                        :title="__('messages.hotels.search.title')"
                        :subtitle="__('messages.hotels.search.intro')"
-                       :eyebrow="__('messages.nav.hotels')"
+                       :eyebrow="__('messages.hotels.search.eyebrow')"
                        image="hotel-grand-lobby" />
 
         <div class="mb-6">
@@ -36,8 +36,8 @@
                     🏨
                 </span>
                 <div>
-                    <h2 class="font-display text-xl font-bold text-heading">البحث في الإقامات والملاذات الفاخرة</h2>
-                    <p class="text-xs text-muted">حجوزات مباشرة مع شركائنا المعتمدين حول العالم</p>
+                    <h2 class="font-display text-xl font-bold text-heading">{{ __('messages.hotels.search.portal_title') }}</h2>
+                    <p class="text-xs text-muted">{{ __('messages.hotels.search.portal_subtitle') }}</p>
                 </div>
             </div>
 

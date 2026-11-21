@@ -20,6 +20,28 @@
             <div class="mb-6"><x-alert tone="danger">{{ __('messages.flights.offer.expired') }}</x-alert></div>
         @endif
 
+        {{-- EDITORIAL REASSURANCE BAND --}}
+        <section class="mb-6 grid gap-6 rounded-2xl border border-border-card bg-surface p-6 sm:p-8 lg:grid-cols-12 lg:items-center" aria-labelledby="flight-offer-reassurance-title">
+            <div class="lg:col-span-7">
+                <p class="eyebrow">{{ __('messages.flights.results.eyebrow') }}</p>
+                <h2 id="flight-offer-reassurance-title" class="type-card mt-2">{{ __('messages.flights.results.subtitle') }}</h2>
+                <p class="type-meta mt-6">{{ __('messages.flights.results.next') }}</p>
+                <ul class="mt-3 space-y-2 border-t border-border-card pt-4">
+                    @foreach (['flights.results.next1', 'flights.results.next2', 'flights.results.next3'] as $nextKey)
+                        <li class="flex gap-3 text-xs leading-relaxed text-body">
+                            <span class="font-mono text-brass">0{{ $loop->iteration }}</span>
+                            <span>{{ __('messages.'.$nextKey) }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="lg:col-span-5">
+                <div class="frame aspect-[16/9] overflow-hidden rounded-xl border border-border-card bg-sand">
+                    <x-responsive-image image="flight-terminal" :alt="''" sizes="(max-width: 1024px) 100vw, 40vw" class="size-full object-cover" />
+                </div>
+            </div>
+        </section>
+
         <div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
             <div class="space-y-6">
                 <section class="card-pad">

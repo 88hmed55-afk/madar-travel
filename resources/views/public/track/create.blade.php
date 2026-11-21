@@ -11,35 +11,63 @@
                        :subtitle="__('messages.track.create.intro')"
                        :eyebrow="__('messages.nav.track')" />
 
-        <div class="grid gap-6 lg:grid-cols-2">
-            <section class="card-pad">
-                <h2 class="text-lg font-bold text-primary">{{ __('messages.track.send_code') }}</h2>
-                <form method="POST" action="{{ route('track.send') }}" class="mt-5 space-y-5">
+        {{-- REASSURANCE & LIVE BEACON CARD --}}
+        <section class="mb-10 grid gap-6 rounded-3xl border border-[var(--border-card)] bg-[var(--surface)] p-6 sm:p-8 lg:grid-cols-12 lg:items-center shadow-lg" aria-label="Tracking Reassurance">
+            <div class="lg:col-span-8">
+                <div class="flex items-center gap-3">
+                    <span class="relative flex size-3">
+                        <span class="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent-gold)] opacity-75"></span>
+                        <span class="relative inline-flex size-3 rounded-full bg-[var(--accent-gold)]"></span>
+                    </span>
+                    <span class="type-meta">{{ __('messages.brand.live_atelier') }}</span>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-[var(--text-heading)] mt-2">{{ __('messages.track.create.intro') }}</h2>
+                <p class="text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
+                    {{ __('messages.editorial.concierge.text') }}
+                </p>
+            </div>
+            <div class="lg:col-span-4">
+                <div class="frame aspect-[16/9] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-sand">
+                    <x-responsive-image image="flight-terminal" :alt="''" sizes="(max-width: 1024px) 100vw, 30vw" class="size-full object-cover" />
+                </div>
+            </div>
+        </section>
+
+        <div class="grid gap-8 lg:grid-cols-2">
+            <section class="rounded-3xl border border-[var(--border-card)] bg-[var(--surface)] p-6 sm:p-8 shadow-md">
+                <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                    <h2 class="font-display text-lg font-bold text-[var(--text-heading)]">{{ __('messages.track.send_code') }}</h2>
+                    <span class="font-mono text-xs font-bold text-[var(--accent-gold)]">STEP 01</span>
+                </div>
+                <form method="POST" action="{{ route('track.send') }}" class="mt-6 space-y-5">
                     @csrf
                     <x-field name="reference" :label="__('messages.track.reference')" :value="$reference" :placeholder="__('messages.track.reference')" required />
                     <x-field name="channel" type="select" :label="__('messages.track.channel')" :value="old('channel')" :options="[
                         'email' => __('messages.track.channel.email'),
                         'phone' => __('messages.track.channel.phone'),
                     ]" required />
-                    <button class="btn-primary" type="submit">{{ __('messages.track.send_code') }}</button>
+                    <button class="btn-primary w-full" type="submit">{{ __('messages.track.send_code') }}</button>
                 </form>
 
                 @if (! empty($devCode))
-                    <div class="mt-5">
+                    <div class="mt-6">
                         <x-alert tone="warning" :title="__('messages.track.dev_code')">
-                            <span class="font-mono text-base font-bold tracking-widest" dir="ltr">{{ $devCode }}</span>
+                            <span class="font-mono text-base font-bold tracking-widest text-[var(--text-heading)]" dir="ltr">{{ $devCode }}</span>
                         </x-alert>
                     </div>
                 @endif
             </section>
 
-            <section class="card-pad">
-                <h2 class="text-lg font-bold text-primary">{{ __('messages.track.verify') }}</h2>
-                <form method="POST" action="{{ route('track.verify') }}" class="mt-5 space-y-5">
+            <section class="rounded-3xl border border-[var(--border-card)] bg-[var(--surface)] p-6 sm:p-8 shadow-md">
+                <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                    <h2 class="font-display text-lg font-bold text-[var(--text-heading)]">{{ __('messages.track.verify') }}</h2>
+                    <span class="font-mono text-xs font-bold text-[var(--accent-gold)]">STEP 02</span>
+                </div>
+                <form method="POST" action="{{ route('track.verify') }}" class="mt-6 space-y-5">
                     @csrf
                     <x-field name="reference" :label="__('messages.track.reference')" :value="$reference" required />
                     <x-field name="code" :label="__('messages.track.otp')" :value="old('code')" :help="__('messages.track.verify')" required />
-                    <button class="btn-primary" type="submit">{{ __('messages.track.verify') }}</button>
+                    <button class="btn-tech w-full !py-3" type="submit">{{ __('messages.track.verify') }}</button>
                 </form>
             </section>
         </div>

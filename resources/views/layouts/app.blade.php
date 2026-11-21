@@ -29,29 +29,21 @@
     @endif
     <title>{{ $pageTitle }} · {{ __('messages.app.name') }}</title>
 
-    {{-- Zero-Flicker Theme Detection & Application (Defaults to Signature Luxury Dark Theme) --}}
-    <script>
-        (function() {
-            try {
-                const storedTheme = localStorage.getItem('madar_theme');
-                if (storedTheme === 'light') {
-                    document.documentElement.classList.remove('dark');
-                } else {
-                    document.documentElement.classList.add('dark');
-                }
-            } catch (e) {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-    </script>
-
     <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'alexandria-arabic-400' : 'dm-serif-display-latin-400' }}.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'ibm-plex-sans-arabic-arabic-400' : 'manrope-latin-400' }}.woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
+    <script>
+        (function() {
+            var theme = localStorage.getItem('madar-theme') || 'system';
+            var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.classList.toggle('dark', isDark);
+        })();
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-screen bg-[var(--canvas)] text-[var(--text-body)] transition-colors duration-300">
+<body class="min-h-screen bg-[var(--canvas)] text-[var(--text-body)]">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-sm focus:bg-[var(--surface)] focus:border focus:border-[var(--accent-gold)] focus:px-4 focus:py-2 focus:text-[var(--text-heading)]">
         {{ __('messages.nav.skip') }}
     </a>
@@ -71,9 +63,9 @@
          aria-live="polite">
         <div class="pointer-events-auto flex items-center gap-3 border bg-[var(--surface)] px-5 py-3.5 shadow-2xl"
              style="border-radius: var(--radius-card)"
-             :class="tone === 'error' ? 'border-red-500/40 text-red-400' : 'border-emerald-500/40 text-emerald-400'">
+             :class="tone === 'error' ? 'border-clay/40 text-clay' : 'border-brass/40 text-brass'">
             <span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full"
-                  :class="tone === 'error' ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'"
+                  :class="tone === 'error' ? 'bg-clay/15 text-clay' : 'bg-brass/15 text-brass'"
                   aria-hidden="true">
                 <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>
             </span>

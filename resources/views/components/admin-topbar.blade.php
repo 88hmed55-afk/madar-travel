@@ -47,31 +47,19 @@
         @endif
 
         {{-- Admin Theme Switcher --}}
-        <button type="button"
-                x-data="madarTheme()"
-                x-on:click="toggle()"
-                class="relative inline-flex size-9 items-center justify-center rounded-lg border border-border-card bg-surface text-heading transition-all duration-200 hover:border-accent hover:text-accent focus:outline-none"
-                :title="theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'"
-                aria-label="Toggle Theme">
-            <template x-if="theme === 'dark'">
-                <svg class="size-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-            </template>
-            <template x-if="theme === 'light'">
-                <svg class="size-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </template>
-        </button>
+        <div class="relative" x-data="madarTheme">
+            <button type="button" class="btn-ghost btn-sm flex items-center gap-1.5 text-xs font-bold"
+                    x-on:click="setMode(mode === 'dark' ? 'light' : 'dark')"
+                    :title="'Current: ' + mode">
+                <template x-if="mode === 'dark'">
+                    <svg class="size-4 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </template>
+                <template x-if="mode !== 'dark'">
+                    <svg class="size-4 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </template>
+                <span class="capitalize hidden sm:inline" x-text="mode"></span>
+            </button>
+        </div>
 
         <div class="relative" x-data="{ open: false }">
             <button type="button" class="flex items-center gap-2 rounded-sm border border-sand bg-surface px-2.5 py-1.5 text-sm transition-all duration-200 hover:border-secondary/40 hover:bg-canvas"

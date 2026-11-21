@@ -44,12 +44,14 @@
     @endphp
 
     <div class="container-madar py-10 sm:py-14">
-        <x-section-heading :title="__('messages.booking.title')" />
+        <header class="mb-9 reveal">
+            <h1 class="section-title">{{ __('messages.booking.title') }}</h1>
+        </header>
 
         <ol class="mb-8 grid grid-cols-4 gap-3" aria-label="{{ __('messages.booking.step_label') }}">
             @foreach ($steps as $number => $label)
                 <li>
-                    <div class="h-2 rounded-full {{ $number <= $step ? 'bg-gradient-to-r from-accent to-amber-500 shadow-sm' : 'bg-border-card' }}"></div>
+                    <div class="h-2 rounded-full {{ $number <= $step ? 'bg-gradient-to-r from-accent to-brass shadow-sm' : 'bg-border-card' }}"></div>
                     <p class="mt-2 text-xs font-bold {{ $number === $step ? 'text-accent' : ($number < $step ? 'text-heading' : 'text-muted') }}">
                         <span class="sr-only">{{ __('messages.booking.step_label') }} {{ $number }} {{ __('messages.booking.step_of') }} 4: </span>
                         {{ $label }}

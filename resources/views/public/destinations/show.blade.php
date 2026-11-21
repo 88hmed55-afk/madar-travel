@@ -12,6 +12,7 @@
         $bestTime = madar_field($destination, 'best_time', app()->getLocale(), '');
         $cover = madar_media_url($destination->coverMedia ?? null);
         $country = $destination->city?->country ? madar_field($destination->city->country, 'name') : '';
+        $imageSet = madar_destination_image_set((string) $destination->slug);
         $faqItems = [];
         foreach (($faqs ?? $destination->faqs ?? []) as $faq) {
             $faqItems[] = [
@@ -68,8 +69,40 @@
                     </a>
                 @endif
                 <a href="#packages-section" class="btn border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md hover:border-accent hover:text-accent">
-                    عرض البرامج السياحية المتاحة
+                    {{ __('messages.destinations.show.cta') }}
                 </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Sense of Place — varied, semantic imagery for every destination --}}
+    <section class="border-b border-border-card bg-surface py-10 sm:py-14" aria-labelledby="destination-place-title">
+        <div class="container-madar grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div class="lg:col-span-5">
+                <span class="section-index">01</span>
+                <p class="eyebrow mt-5">{{ __('messages.editorial.place.eyebrow') }}</p>
+                <h2 id="destination-place-title" class="type-editorial mt-3">{{ __('messages.editorial.place.title') }}</h2>
+                <p class="section-lede">{{ __('messages.editorial.place.text') }}</p>
+                <div class="orbit-rule mt-7 max-w-xs opacity-70" aria-hidden="true"></div>
+                <p class="mt-5 text-[11px] leading-relaxed text-muted">{{ __('messages.editorial.honesty') }}</p>
+            </div>
+
+            <div class="lg:col-span-7">
+                <p class="type-meta mb-4 !text-brass">{{ __('messages.editorial.destination_gallery') }} · {{ $title }}</p>
+                <div class="grid grid-cols-5 gap-3">
+                    <div class="frame frame-shadow col-span-3 aspect-[4/3] overflow-hidden border border-border-card bg-sand">
+                        <x-responsive-image :image="$imageSet[0]" sizes="(max-width: 1024px) 60vw, 34vw"
+                                            class="size-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+                    </div>
+                    <div class="col-span-2 grid gap-3">
+                        @foreach (array_slice($imageSet, 1, 2) as $galleryKey)
+                            <div class="frame frame-shadow aspect-[4/3] overflow-hidden border border-border-card bg-sand">
+                                <x-responsive-image :image="$galleryKey" sizes="(max-width: 1024px) 40vw, 22vw"
+                                                    class="size-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -113,7 +146,7 @@
                 <section id="packages-section" class="space-y-6">
                     <div class="flex items-center justify-between">
                         <h2 class="font-display text-2xl font-black text-heading">{{ __('messages.destinations.related') }}</h2>
-                        <span class="text-xs font-bold text-accent">رحلات مخصصة وحصرية</span>
+                        <span class="text-xs font-bold text-accent">{{ __('messages.destinations.show.curated') }}</span>
                     </div>
 
                     <div class="grid gap-6 sm:grid-cols-2">
@@ -145,23 +178,23 @@
                             ✦
                         </span>
                         <div>
-                            <h3 class="font-display text-base font-bold text-heading">تخطيط رحلة مخصصة</h3>
-                            <p class="text-[11px] text-muted">صمم برنامجك مع مستشاري مدار</p>
+                            <h3 class="font-display text-base font-bold text-heading">{{ __('messages.destinations.plan.title') }}</h3>
+                            <p class="text-[11px] text-muted">{{ __('messages.destinations.plan.subtitle') }}</p>
                         </div>
                     </div>
 
                     <ul class="mt-5 space-y-3 text-xs text-body">
                         <li class="flex items-center gap-2">
                             <svg class="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>استشارة مجانية مع خبير الوجهة</span>
+                            <span>{{ __('messages.destinations.plan.b1') }}</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <svg class="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>ترتيبات خاصة وتأكيد فوري للحجوزات</span>
+                            <span>{{ __('messages.destinations.plan.b2') }}</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <svg class="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>دعم ميداني متواصل طوال مدة الرحلة</span>
+                            <span>{{ __('messages.destinations.plan.b3') }}</span>
                         </li>
                     </ul>
 
@@ -169,11 +202,11 @@
                         @if (\Illuminate\Support\Facades\Route::has('booking.create'))
                             <a href="{{ route('booking.create', ['service_type' => 'destination', 'service_ref_id' => $destination->id]) }}"
                                class="btn-primary w-full text-center">
-                                طلب عرض سعر تفصيلي
+                                {{ __('messages.destinations.plan.quote') }}
                             </a>
                         @endif
                         <a href="{{ route('contact.create') }}" class="btn-ghost w-full text-center mt-3 text-xs">
-                            تحدث مع مستشار السفر
+                            {{ __('messages.destinations.plan.talk') }}
                         </a>
                     </div>
 

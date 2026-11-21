@@ -94,7 +94,7 @@
                 </span>
                 <span class="chip !border-white/20 !bg-white/10 !text-white !py-1.5 !px-4">
                     <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    ضمان أفضل تنسيق وتأكيد فوري
+                    {{ __('messages.packages.guarantee') }}
                 </span>
             </div>
         </div>
@@ -139,7 +139,7 @@
                         <span class="size-2 rounded-full bg-accent"></span>
                         <h2 class="font-display text-2xl font-black text-heading">{{ __('messages.packages.itinerary.title') }}</h2>
                     </div>
-                    <span class="text-xs font-bold text-accent">{{ $package->duration_days }} أيام استثنائية</span>
+                    <span class="text-xs font-bold text-accent">{{ __('messages.packages.days', ['count' => $package->duration_days]) }}</span>
                 </div>
 
                 <div class="space-y-8">
@@ -163,60 +163,40 @@
             {{-- Inclusions & Exclusions Matrix --}}
             <section class="grid gap-6 sm:grid-cols-2">
                 <div class="card p-6 border border-border-card bg-surface shadow-sm">
-                    <h3 class="font-display text-base font-bold text-heading flex items-center gap-2 mb-4 text-emerald-500">
+                    <h3 class="font-display text-base font-bold text-heading flex items-center gap-2 mb-4 text-forest">
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                         <span>{{ __('messages.packages.included') }}</span>
                     </h3>
                     <ul class="space-y-2.5 text-xs text-body">
                         @forelse ($package->inclusions ?? [] as $inc)
                             <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold">✓</span>
+                                <span class="text-forest font-bold">✓</span>
                                 <span>{{ is_string($inc) ? $inc : madar_field($inc, 'title', app()->getLocale(), (string) $inc) }}</span>
                             </li>
                         @empty
                             <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold">✓</span>
-                                <span>إقامة فندقية فاخرة مع الإفطار اليومي</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold">✓</span>
-                                <span>جميع التنقلات بسيارات خاصة وسائق محترف</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold">✓</span>
-                                <span>جولات سياحية بصحبة مرشد خبير معتمد</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-500 font-bold">✓</span>
-                                <span>رسوم دخول جميع المعالم المذكورة بالبرنامج</span>
+                                <span class="text-forest font-bold">✓</span>
+                                <span>{{ __('messages.packages.included.default') }}</span>
                             </li>
                         @endforelse
                     </ul>
                 </div>
 
                 <div class="card p-6 border border-border-card bg-surface shadow-sm">
-                    <h3 class="font-display text-base font-bold text-heading flex items-center gap-2 mb-4 text-red-500">
+                    <h3 class="font-display text-base font-bold text-heading flex items-center gap-2 mb-4 text-clay-deep">
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                         <span>{{ __('messages.packages.excluded') }}</span>
                     </h3>
                     <ul class="space-y-2.5 text-xs text-body">
                         @forelse ($package->exclusions ?? [] as $exc)
                             <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">✕</span>
+                                <span class="text-clay-deep font-bold">✕</span>
                                 <span>{{ is_string($exc) ? $exc : madar_field($exc, 'title', app()->getLocale(), (string) $exc) }}</span>
                             </li>
                         @empty
                             <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">✕</span>
-                                <span>تذاكر الطيران الدولي (يمكن إضافتها عند الطلب)</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">✕</span>
-                                <span>المصاريف والطلبات الشخصية والأنشطة الاختيارية</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-red-500 font-bold">✕</span>
-                                <span>التأمين الطبي الدولي (متوفر كإضافة اختيارية)</span>
+                                <span class="text-clay-deep font-bold">✕</span>
+                                <span>{{ __('messages.packages.excluded.default') }}</span>
                             </li>
                         @endforelse
                     </ul>
@@ -256,7 +236,7 @@
 
                 {{-- Departures Selector --}}
                 <div class="mt-6">
-                    <label class="control-label mb-2 block font-bold text-xs text-heading">اختر موعد الانطلاق:</label>
+                    <label class="control-label mb-2 block font-bold text-xs text-heading">{{ __('messages.packages.departures.select') }}</label>
                     <div class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
                         @forelse ($departureList as $dep)
                             @php
@@ -270,31 +250,31 @@
                                            x-model.number="departureId" class="size-4 text-accent focus:ring-accent">
                                     <div>
                                         <span class="block text-xs font-bold text-heading">{{ madar_date_label($dep->starts_at) }}</span>
-                                        <span class="block text-[10px] text-muted">إلى {{ madar_date_label($dep->ends_at) }}</span>
+                                        <span class="block text-[10px] text-muted">{{ __('messages.packages.departures.until', ['date' => madar_date_label($dep->ends_at)]) }}</span>
                                     </div>
                                 </div>
                                 <div class="text-end">
                                     @if ($depPrice)
                                         <span class="block text-xs font-bold text-accent">{{ madar_money($depPrice->price, $depPrice->currency?->code) }}</span>
                                     @endif
-                                    <span class="text-[10px] {{ $seats > 0 ? 'text-emerald-600' : 'text-red-500' }}">
-                                        {{ $seats > 0 ? $seats . ' مقاعد متاحة' : 'مكتمل' }}
+                                    <span class="text-[10px] {{ $seats > 0 ? 'text-forest' : 'text-clay-deep' }}">
+                                        {{ $seats > 0 ? __('messages.packages.seats_available', ['count' => $seats]) : __('messages.packages.full') }}
                                     </span>
                                 </div>
                             </label>
                         @empty
-                            <p class="text-xs text-muted">لا توجد مواعيد مجدولة حالياً، يرجى طلب رحلة مخصصة.</p>
+                            <p class="text-xs text-muted">{{ __('messages.packages.departures.none') }}</p>
                         @endforelse
                     </div>
                 </div>
 
                 {{-- Travelers Counter --}}
                 <div class="mt-6">
-                    <label class="control-label mb-2 block font-bold text-xs text-heading">عدد المسافرين:</label>
+                    <label class="control-label mb-2 block font-bold text-xs text-heading">{{ __('messages.packages.travelers_count') }}</label>
                     <div class="flex items-center justify-between rounded-xl border border-border-card p-2 bg-canvas/40">
                         <button type="button" x-on:click="if (travelers > 1) travelers--"
                                 class="size-9 rounded-lg border border-border-card bg-surface font-bold text-heading hover:border-accent hover:text-accent cursor-pointer">-</button>
-                        <span class="font-bold text-sm text-heading" x-text="travelers + ' مسافر'">1 مسافر</span>
+                        <span class="font-bold text-sm text-heading" x-text="travelers + ' {{ __('messages.packages.travelers_suffix') }}'">1 {{ __('messages.packages.travelers_suffix') }}</span>
                         <button type="button" x-on:click="travelers++"
                                 class="size-9 rounded-lg border border-border-card bg-surface font-bold text-heading hover:border-accent hover:text-accent cursor-pointer">+</button>
                     </div>
@@ -304,12 +284,12 @@
                 <div class="mt-6 pt-5 border-t border-border-subtle">
                     <a x-bind:href="'{{ $bookingUrl }}' + (departureId ? '&departure_id=' + departureId : '') + '&travelers=' + travelers"
                        class="btn-primary w-full text-center block py-3.5">
-                        <span>احجز هذه الرحلة الآن</span>
+                        <span>{{ __('messages.packages.book') }}</span>
                         <span class="flip-icon" aria-hidden="true">&rarr;</span>
                     </a>
 
                     <a href="{{ route('contact.create') }}" class="btn-ghost w-full text-center block mt-3 text-xs">
-                        طلب تعديل خاص على البرنامج
+                        {{ __('messages.packages.customize') }}
                     </a>
                 </div>
 
@@ -317,15 +297,15 @@
                 <div class="mt-6 pt-5 border-t border-border-subtle flex items-center justify-around text-center text-[10px] text-muted">
                     <div>
                         <span class="block text-base text-accent mb-0.5">🔒</span>
-                        <span>دفع آمن</span>
+                        <span>{{ __('messages.packages.trust.secure') }}</span>
                     </div>
                     <div>
                         <span class="block text-base text-accent mb-0.5">✓</span>
-                        <span>أسعار نهائية</span>
+                        <span>{{ __('messages.packages.trust.final') }}</span>
                     </div>
                     <div>
                         <span class="block text-base text-accent mb-0.5">⚡</span>
-                        <span>تأكيد فوري</span>
+                        <span>{{ __('messages.packages.trust.instant') }}</span>
                     </div>
                 </div>
             </div>

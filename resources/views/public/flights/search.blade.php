@@ -22,7 +22,7 @@
         <x-page-banner class="mb-10"
                        :title="__('messages.flights.search.title')"
                        :subtitle="__('messages.flights.search.intro')"
-                       :eyebrow="__('messages.nav.flights')"
+                       :eyebrow="__('messages.flights.search.eyebrow')"
                        image="flight-takeoff" />
 
         @if (! ($providerEnabled ?? false))
@@ -37,12 +37,12 @@
                     ✈
                 </span>
                 <div>
-                    <h2 class="font-display text-xl font-bold text-heading">بوابة حجز ومطابقة رحلات الطيران</h2>
-                    <p class="text-xs text-muted">أفضل المسارات الجوية والدرجات الممتازة بأفضل الشروط</p>
+                    <h2 class="font-display text-xl font-bold text-heading">{{ __('messages.flights.search.portal_title') }}</h2>
+                    <p class="text-xs text-muted">{{ __('messages.flights.search.portal_subtitle') }}</p>
                 </div>
             </div>
 
-            <form method="POST" action="{{ route('flights.results') }}" x-data="{ tripType: @json($old('trip_type', 'one_way')) }">
+            <form method="POST" action="{{ route('flights.results') }}" x-data="{ tripType: {{ \Illuminate\Support\Js::from($old('trip_type', 'one_way')) }} }">
                 @csrf
 
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

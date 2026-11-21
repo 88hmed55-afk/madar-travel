@@ -13,7 +13,7 @@
     <div class="hidden border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)]/60 text-[var(--text-muted)] lg:block backdrop-blur-md">
         <div class="container-madar flex h-9 items-center justify-between text-xs font-semibold">
             <div class="flex items-center gap-3">
-                <span class="inline-flex size-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                <span class="inline-flex size-2 rounded-full bg-[var(--accent-gold)] animate-pulse" aria-hidden="true"></span>
                 <span class="text-[var(--text-heading)] font-bold">{{ __('messages.app.name') }} — {{ __('messages.tagline') }}</span>
                 <span class="text-[var(--border-subtle)]">|</span>
                 <span class="text-xs text-[var(--text-muted)]">{{ __('messages.contact.hours') }}</span>
@@ -26,7 +26,7 @@
                     </a>
                 @endif
                 <span class="text-[var(--border-subtle)]">|</span>
-                <span class="text-[11px] font-mono text-[var(--accent-tech)]">LIVE ATELIER 24/7</span>
+                <span class="text-[11px] font-mono text-[var(--accent-tech)]">{{ __('messages.brand.live_atelier') }}</span>
             </div>
         </div>
     </div>
@@ -38,13 +38,7 @@
            class="group flex shrink-0 items-center gap-3"
            x-on:click="closeMobile()"
            aria-label="{{ __('messages.app.name') }}">
-            <div class="relative flex size-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--surface)] shadow-[var(--glow-gold)] transition-transform duration-500 group-hover:scale-105">
-                <x-orbit-mark class="size-7 text-[var(--accent-gold)] transition-transform duration-700 group-hover:rotate-45" :showNodes="false" />
-            </div>
-            <div class="flex flex-col leading-none">
-                <span class="font-display text-xl font-extrabold tracking-[0.16em] text-[var(--text-heading)]">MADAR</span>
-                <span class="mt-1 text-[8px] font-bold uppercase tracking-[0.28em] text-[var(--accent-gold)]">{{ __('messages.brand.travel_tourism') }}</span>
-            </div>
+            <x-madar-logo compact class="transition-transform duration-500 group-hover:-translate-y-0.5" />
         </a>
 
         {{-- Desktop Navigation --}}
@@ -62,29 +56,6 @@
 
         {{-- Controls & Actions --}}
         <div class="flex items-center gap-2">
-            {{-- Theme Toggle Switcher (Dark / Light) --}}
-            <div x-data="madarTheme" class="relative">
-                <button type="button"
-                        x-on:click="toggle()"
-                        class="flex size-9 items-center justify-center rounded-lg border border-[var(--border-card)] bg-[var(--surface)] text-[var(--text-heading)] transition-all duration-300 hover:border-[var(--accent-gold)] hover:shadow-[0_0_15px_rgba(212,175,55,0.3)]"
-                        :title="dark ? 'تفعيل الوضع النهاري (Light Theme)' : 'تفعيل الوضع الفاخر (Dark Theme)'"
-                        aria-label="Toggle Theme">
-                    <template x-if="dark">
-                        {{-- Sun Icon for Dark Mode (click to switch to light) --}}
-                        <svg class="size-4 text-amber-400 animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                        </svg>
-                    </template>
-                    <template x-if="!dark">
-                        {{-- Moon Icon for Light Mode (click to switch to dark) --}}
-                        <svg class="size-4 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                        </svg>
-                    </template>
-                </button>
-            </div>
-
             {{-- Language Selector --}}
             <div class="relative hidden sm:block" x-on:click.outside="languageOpen = false">
                 <button type="button" class="flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition hover:border-[var(--accent-gold)]"
@@ -132,6 +103,54 @@
                     @empty
                         <p class="px-3 py-2 text-xs text-muted">{{ __('messages.common.none') }}</p>
                     @endforelse
+                </div>
+            </div>
+
+            {{-- Theme Switcher (Light / Dark / System) --}}
+            <div class="relative" x-data="madarTheme" x-on:click.outside="open = false">
+                <button type="button" class="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-card)] bg-[var(--surface)] text-[var(--accent-gold)] transition hover:border-[var(--accent-gold)]"
+                        x-on:click="open = !open"
+                        aria-label="Theme Mode"
+                        title="Theme Mode">
+                    <template x-if="mode === 'dark'">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </template>
+                    <template x-if="mode === 'light'">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    </template>
+                    <template x-if="mode === 'system'">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                    </template>
+                </button>
+                <div x-cloak x-show="open" x-transition.opacity.duration.180ms
+                     class="absolute end-0 top-full z-50 mt-2 w-36 rounded-xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-1.5 shadow-2xl backdrop-blur-xl">
+                    <button type="button" x-on:click="setMode('dark')"
+                            class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition"
+                            :class="mode === 'dark' ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] font-black' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]'">
+                        <span class="flex items-center gap-2">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                            <span>Dark</span>
+                        </span>
+                        <span x-show="mode === 'dark'">✓</span>
+                    </button>
+                    <button type="button" x-on:click="setMode('light')"
+                            class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition"
+                            :class="mode === 'light' ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] font-black' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]'">
+                        <span class="flex items-center gap-2">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                            <span>Light</span>
+                        </span>
+                        <span x-show="mode === 'light'">✓</span>
+                    </button>
+                    <button type="button" x-on:click="setMode('system')"
+                            class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition"
+                            :class="mode === 'system' ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] font-black' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]'">
+                        <span class="flex items-center gap-2">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                            <span>System</span>
+                        </span>
+                        <span x-show="mode === 'system'">✓</span>
+                    </button>
                 </div>
             </div>
 
@@ -193,19 +212,29 @@
             <div class="mt-4 border-t border-[var(--border-subtle)] pt-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-[var(--text-muted)]">{{ __('messages.nav.language') }}:</span>
-                    @foreach (['ar' => 'العربية', 'en' => 'English'] as $code => $label)
+                    @foreach (['ar' => __('messages.languages.ar'), 'en' => __('messages.languages.en')] as $code => $label)
                         <form method="POST" action="{{ route('language.switch', ['locale' => $code]) }}" class="inline">
                             @csrf
-                            <button type="submit" class="px-2.5 py-1 text-xs font-bold rounded {{ $locale === $code ? 'bg-[var(--accent-gold)] text-slate-950' : 'text-[var(--text-muted)] border border-[var(--border-subtle)]' }}">
-                                {{ $code === 'ar' ? 'عربي' : 'EN' }}
+                            <button type="submit" class="px-2.5 py-1 text-xs font-bold rounded {{ $locale === $code ? 'bg-[var(--accent-gold)] text-[var(--surface)]' : 'text-[var(--text-muted)] border border-[var(--border-subtle)]' }}">
+                                {{ $label }}
                             </button>
                         </form>
                     @endforeach
                 </div>
 
-                <div x-data="madarTheme">
-                    <button type="button" x-on:click="toggle()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-card)] text-xs font-bold">
-                        <span x-text="dark ? '☀️ وضع نهاري' : '🌙 وضع فاخر'"></span>
+                {{-- Mobile Theme Toggle --}}
+                <div class="flex items-center gap-1.5" x-data="madarTheme">
+                    <button type="button" x-on:click="setMode('dark')" class="px-2.5 py-1 text-xs font-bold rounded flex items-center gap-1" :class="mode === 'dark' ? 'bg-[var(--accent-gold)] text-[var(--surface)]' : 'text-[var(--text-muted)] border border-[var(--border-subtle)]'">
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <span>Dark</span>
+                    </button>
+                    <button type="button" x-on:click="setMode('light')" class="px-2.5 py-1 text-xs font-bold rounded flex items-center gap-1" :class="mode === 'light' ? 'bg-[var(--accent-gold)] text-[var(--surface)]' : 'text-[var(--text-muted)] border border-[var(--border-subtle)]'">
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2"/></svg>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" x-on:click="setMode('system')" class="px-2.5 py-1 text-xs font-bold rounded flex items-center gap-1" :class="mode === 'system' ? 'bg-[var(--accent-gold)] text-[var(--surface)]' : 'text-[var(--text-muted)] border border-[var(--border-subtle)]'">
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="12" x="3" y="4" rx="2"/></svg>
+                        <span>Auto</span>
                     </button>
                 </div>
             </div>

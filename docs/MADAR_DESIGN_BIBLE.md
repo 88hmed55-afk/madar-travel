@@ -1,199 +1,112 @@
-# MADAR — Design Bible
+# MADAR — Design Bible & Visual System
+## Version 2.0 — Creative Vision 2.0: Beyond the Ordinary
 
-**MADAR — Beyond the Ordinary** · Premium Travel Atelier & Intelligent Travel Platform
+**MADAR — Beyond the Ordinary** · Luxury Digital Experience & Intelligent Travel Atelier
 
-This is the single source of truth for the MADAR visual system. Every public page, customer area, authentication screen and admin surface must be composed from the tokens, primitives and rules below. It replaces the earlier navy/teal/brass system.
-
----
-
-## 1. Brand personality
-
-MADAR is a **travel atelier**, not a booking portal. It coordinates destinations, journeys, stays and the services around travel with quiet expertise.
-
-| Trait | Expression |
-| --- | --- |
-| Refined, not ostentatious | Warm paper grounds, ink typography, one restrained clay action colour |
-| Modern, not technical | Editorial composition, generous negative space, no gadget-like chrome |
-| Inspiring, not salesy | Observation and invitation instead of urgency claims |
-| Confident, not boastful | Only provable facts; Demo content is labelled, never presented as live |
-| Warm and human | Photography with people and place, human microcopy |
-| Precise and ordered | A strict grid, a measured type scale, one motion rhythm |
-
-**Signature line** — AR: «العالم، على إيقاعك.» · EN: "See the world differently."
-
-**Hero line** — AR: "هناك أماكن لا تُنسى... ورحلات تبدأ بقصة." · EN: "Some places stay with you. Every journey begins as a story."
+This document is the absolute single source of truth for the MADAR brand identity, visual architecture, component design, typography, spacing, themes, motion language, and 3D experience.
 
 ---
 
-## 2. Art direction
+## 1. Brand Personality & Atelier Philosophy
 
-- Editorial travel magazine meets a design atelier.
-- Asymmetric grids, full-bleed photography, large visual anchors, intentional negative space.
-- Overlapping frames, offset image crops, vertical labels, numbered sections, subtle route graphics.
-- No repeated three-card grid. Each section has its own composition but shares spacing, type and colour rules.
-- **MADAR ORBIT** is the signature device: measured orbital arcs, route lines and nodes inspired by maps and flight paths. Used in the wordmark, section dividers, hero choreography and selected transitions — never as decoration on every element.
-- No gradients between blue and bright green. No default Laravel-admin look. No icon-only interfaces.
+MADAR is not an automated booking commodity or a generic ticket retailer. MADAR is a **Digital Travel Atelier** — an orchestrator of transformative journeys, world-class accommodations, and bespoke travel concierge services.
 
----
+| Dimension | Atelier Expression |
+| :--- | :--- |
+| **Refinement** | Obsidian ink, warm ivory paper canvas, hairline antique brass accents, tailored negative space. |
+| **Technology** | Real-time interactive 3D Globe, fluid Bezier travel arcs, ambient lighting, precision status beacons. |
+| **Inspiration** | Editorial photo essays, storytelling titles, mood-driven discovery, context-rich narratives. |
+| **Confidence** | Provable facts, authentic database metrics, zero synthetic reviews, full transparent pricing. |
+| **Human Warmth** | Concierge desk microcopy, personal travel advisors, intuitive forms, empathetic error states. |
+| **Discipline** | Strict 12-column asymmetric grid, uniform type scale, deterministic motion choreography. |
 
-## 3. Colour system
-
-| Token | Hex | Role |
-| --- | --- | --- |
-| Obsidian | `#191D1A` | Headings, body text, dark editorial panels |
-| Warm Ivory | `#F3F0E8` | Primary content ground |
-| Burnt Clay | `#C96F4A` | Limited primary actions, key accents |
-| Deep Forest | `#345448` | Selected sections, secondary actions, trust surfaces |
-| Soft Sand | `#D7CBB8` | Dividers, quiet bands, media frames |
-| Antique Brass | `#A88B5A` | Fine detail only — rules, eyebrow marks, orbital nodes |
-| White | `#FFFFFF` | Raised surfaces, form fields, cards on dark grounds |
-
-Usage rules:
-
-- Ivory is the default page ground. White is reserved for raised surfaces.
-- Clay is used for **one primary action per view** and rare emphasis. Never for every button.
-- Forest anchors selected sections ("Why MADAR", process, final conversion).
-- Soft Sand separates editorial blocks; it is not a card colour.
-- Brass is a hairline detail, never a large fill.
-- Dark sections use obsidian or forest with ivory text; never a bright gradient.
-- Contrast target: ≥ 4.5:1 for body, ≥ 3:1 for large text and UI borders.
-
-Semantic aliases kept for source compatibility: `primary → Obsidian`, `secondary → Deep Forest`, `accent → Antique Brass`, `canvas → Warm Ivory`, `surface → White`, `body → Obsidian`, `muted → #5C655D`.
+### Brand Signatures
+- **Arabic Signature**: «العالم، على إيقاعك.»
+- **English Signature**: "See the world differently."
+- **Atelier Hero Lead**: "هناك أماكن لا تُنسى... ورحلات تبدأ بقصة." / "Some places stay with you. Every journey begins as a story."
+- **Supporting Narrative**: "من الوجهة التي تحلم بها إلى أدق تفاصيل إقامتك، نرتب لك الطريق لتتفرغ لما يستحق أن تعيشه."
 
 ---
 
-## 4. Typography
+## 2. Color System & Palettes
 
-| Locale | Headings | Body / UI |
-| --- | --- | --- |
-| Arabic | **Alexandria** | **IBM Plex Sans Arabic** |
-| English | **DM Serif Display** | **Manrope** |
+The MADAR color system is rooted in natural, timeless elements: earth, dark slate, ivory parchment, rich terracotta, and antique brass.
 
-All fonts are served locally from `public/fonts/fonts.css` with safe fallbacks. Direction is declared on `<html lang dir>`; CSS swaps the display/body stacks via `html[lang="en"]`.
+```
++---------------------------------------------------------------------------------------+
+|  #191D1A        #F3F0E8        #C96F4A        #345448        #D7CBB8        #A88B5A   |
+|  Obsidian      Warm Ivory     Burnt Clay     Deep Forest     Soft Sand     Antique Brass|
++---------------------------------------------------------------------------------------+
+```
 
-### Scale
+### Approved Color Palette & Usage Ratios
 
-| Role | Class | Desktop | Purpose |
-| --- | --- | --- | --- |
-| Display | `.type-display` | clamp(2.75rem, 6vw, 5.25rem) | Hero statement only |
-| Editorial | `.type-editorial` | clamp(2rem, 4vw, 3.5rem) | Section lead statements |
-| Section | `.type-section` | clamp(1.5rem, 2.6vw, 2.25rem) | Section headings |
-| Card | `.type-card` | 1.0625rem – 1.25rem | Card and item titles |
-| Body | `.type-body` | 0.9375rem – 1rem | Reading copy |
-| Caption | `.type-caption` | 0.8125rem | Supporting text |
-| Metadata | `.type-meta` | 0.6875rem | Eyebrows, labels, timestamps |
-| Price | `.type-price` | 1.25rem – 1.75rem | Tabular numerals, consistent currency placement |
-
-- Arabic line-height 1.75–1.9 for body, 1.25–1.35 for headings; English body 1.65.
-- Numerals, prices and dates use `font-variant-numeric: tabular-nums` and `dir="ltr"` where mixed with RTL text.
-- Never put copy in CSS or JavaScript. All strings live in `lang/*/messages.php`.
+| Token Name | Hex Code | Primary Role | Usage Ratio | Rules |
+| :--- | :--- | :--- | :--- | :--- |
+| **Obsidian** | `#191D1A` | Dark ground, display headings, high-contrast surfaces | 40% (Dark) / 15% (Light) | Never pure `#000000`. Used for solid depth. |
+| **Warm Ivory** | `#F3F0E8` | Light canvas, text in dark mode, editorial backdrops | 45% (Light) / 30% (Dark) | Warm, breathable background avoiding clinical white glare. |
+| **Burnt Clay** | `#C96F4A` | Primary calls to action (CTAs), focus rings, alerts | 5% | Restrained. At most 1 primary CTA per viewport. |
+| **Deep Forest** | `#345448` | Trust badges, secondary buttons, subtle glow layers | 15% | Grounding organic green-slate. |
+| **Soft Sand** | `#D7CBB8` | Hairlines, borders, secondary cards, muted labels | 10% | Structural dividers and subtle framing. |
+| **Antique Brass**| `#A88B5A` | Orbit nodes, 3D pin highlights, icons, active states | 5% | Jewelry-level details, never broad background fills. |
+| **White** | `#FFFFFF` | Card surfaces in Light mode, crisp input backgrounds | Contextual | High-contrast readability on ivory canvas. |
 
 ---
 
-## 5. Layout grid & container
+## 3. Typography Scale & Multilingual Foundry
 
-- Unified container: `.container-madar` — `max-width: 1320px`, gutters 16 / 24 / 32px at sm / lg.
-- 12-column conceptual grid; content blocks span 4, 5, 7, 8 or 12 columns. Avoid orphan narrow columns.
-- Section rhythm: 72px mobile, 112px desktop; internal gaps 16–32px.
-- Full-bleed media may escape the container; **text never does**.
-- Asymmetry is deliberate: pair a 7-column text block with a 5-column media block, then invert.
+Typography expresses editorial stature. We pair geometric humanist Arabic typography with high-fashion English serif display and crisp grotesk body text.
 
----
+### Font Stacks
+- **Arabic Display & Headings**: `Alexandria`, ui-sans-serif, system-ui
+- **Arabic Interface & Body**: `IBM Plex Sans Arabic`, ui-sans-serif, system-ui
+- **English Editorial Headings**: `DM Serif Display`, Georgia, serif
+- **English Interface & Body**: `Manrope`, ui-sans-serif, system-ui
 
-## 6. Spacing scale
+### Type Scale Specification
 
-Base 4px: `1=4 · 2=8 · 3=12 · 4=16 · 6=24 · 8=32 · 12=48 · 16=64 · 24=96 · 32=128`.
-Use Tailwind spacing utilities mapped to this scale. Do not invent arbitrary pixel gaps except for optical alignment of the orbit device.
-
-## 7. Border radius
-
-- Editorial frames and media: **4px** (`.frame`).
-- Controls and buttons: **3px** (`.control`).
-- Pills and badges: **999px**.
-- No `rounded-2xl`/`rounded-3xl` on new components. Corners should feel cut, not inflated.
-
-## 8. Shadows
-
-- Hairline border `rgba(25,29,26,.12)` is the primary separation.
-- `.frame-shadow`: `0 24px 60px -40px rgba(25,29,26,.45)`.
-- `.frame-lift`: `0 32px 80px -44px rgba(25,29,26,.62)`.
-- No coloured glows, no neon, no heavy drop shadows.
-
-## 9. Buttons
-
-| Variant | Fill | Text | Use |
-| --- | --- | --- | --- |
-| `.btn-primary` | Burnt Clay | White | The single main action of a view |
-| `.btn-forest` | Deep Forest | Ivory | Secondary consideration actions |
-| `.btn-outline` | Transparent, Obsidian 1px border | Obsidian | Quiet secondary |
-| `.btn-ghost` | Transparent | Forest | Tertiary, inline |
-| `.btn-quiet` | Transparent | Muted | Utility, admin, tables |
-| `.btn-danger` | Clay-deep `#A95437` | White | Destructive confirmation only |
-
-Height 44px default, 34px `.btn-sm`; padding 0 20px; uppercase tracking on `.btn-primary` only in EN. Feedback: 180ms colour + 1px lift, `active:scale(.99)`, disabled 45% opacity. Arrow uses `.flip-icon` in RTL.
-
-## 10. Form controls
-
-One system for search and forms: `.field`, `.control`, `.control-label`, `.control-help`, `.control-error`.
-Height 46px (search 50px), 1px Soft Sand border, White background, 12px horizontal padding, 3px radius. Focus: 1px Forest border + 2px Clay/20% ring. Hover: border Obsidian/30%. Error: clay-deep border and message. Disabled: canvas ground, muted text. Labels above with 12px uppercase metadata in EN and 12px medium in AR. Icon alignment uses logical `start`/`end` inset.
-
-Specialised search panels: packages (destination + duration), flights (route + dates + cabin), stays (destination + dates + guests). Never one crowded form.
-
-## 11. Cards
-
-Cards are editorial modules, not a single repeated template:
-- `.editorial-card` — full-bleed image with bottom gradient and ivory text.
-- `.journey-feature` — large image + offset text panel + numbered index.
-- `.travel-card` — image top, meta, title, price row, hairline dividers.
-- `.mood-tile` — image with overlay label, used in an asymmetric mosaic.
-- `.testimonial-card` — ivory ground, brass quote mark, no photo grid.
-- `.stat-block` — number-led, no card chrome.
-
-Every card has a real link target and a clear action. No card is decorative-only.
-
-## 12. Image treatments
-
-- Hero: real cinematic photography, ≥ 2400px source, `loading=eager`, `fetchpriority=high`, full `srcset`, width/height, aspect-ratio 16:9.
-- Featured/section: ≥ 1800px source. Cards ≥ 1200px.
-- WebP/AVIF only, locally stored, verified source and licence, manifest in `config/madar_images.php`.
-- `object-fit: cover`, declared aspect ratios, no upscaling of small sources, no repeated image without editorial reason.
-- Below-fold images `loading=lazy`; skeleton while loading; `onerror` → local fallback SVG with one logged source error.
-- Every `<img>` has meaningful `alt` (or `alt=""` when decorative and adjacent text names the subject).
-
-## 13. Iconography
-
-Icons support, never replace, photography. Thin 1.6–1.8px stroke, currentColor, 18–24px. Use only where a visual cue aids scanning (trust points, service tiles, form affordances). MADAR ORBIT is a graphic device, not an icon set.
-
-## 14. Responsive breakpoints
-
-`sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536`. Validate at 1440×900, 1366×768, 768×1024, 390×844. No horizontal overflow; no unjustified empty columns; media crops recompose at sm and lg.
-
-## 15. Accessibility
-
-- Skip link, semantic landmarks, one `<h1>`, ordered headings, real buttons/links.
-- Visible focus ring (2px Clay, 2px offset) on every interactive element.
-- Contrast ≥ 4.5:1 body; labels never rely on colour alone.
-- `aria-labelledby` on sections, `aria-current` on active nav, `aria-live` on toasts.
-- Full keyboard operation of tabs, accordions, orbit-linked navigation.
-- `prefers-reduced-motion` removes transforms, counters, parallax and path drawing.
-
-## 16. Arabic RTL rules
-
-- `dir="rtl"` on `<html>`; logical properties (`start`, `end`, `ms`, `me`, `ps`, `pe`) everywhere.
-- Typography: Alexandria headings, IBM Plex Sans Arabic body; 1.8 line-height; no letter-spacing on Arabic.
-- Directional arrows and orbit route direction flip via `.flip-icon` / `[dir='rtl'] .orbit-rotatable`.
-- Prices, dates, references and phone numbers keep `dir="ltr"` with `tabular-nums`.
-- Vertical labels use `writing-mode: vertical-rl` and read naturally in RTL.
-
-## 17. English LTR rules
-
-- `lang="en" dir="ltr"`; DM Serif Display headings, Manrope body.
-- Editorial headings use sentence case, not uppercase shouting.
-- Eyebrows and metadata may be uppercase with `0.18em` tracking.
-- Same container, spacing and motion system as Arabic — no parallel layout.
+| Level | CSS Class | Size Range | Line Height | Weight | Letter Spacing |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Display** | `.type-display` | `clamp(2.75rem, 6.5vw, 5.5rem)` | 1.05 | 800 (Extrabold) | -0.03em |
+| **Editorial** | `.type-editorial` | `clamp(2.0rem, 4.2vw, 3.75rem)` | 1.15 | 700 (Bold) | -0.02em |
+| **Section** | `.type-section` | `clamp(1.6rem, 2.8vw, 2.35rem)` | 1.25 | 700 (Bold) | -0.015em |
+| **Card** | `.type-card` | `1.125rem – 1.35rem` | 1.35 | 700 (Bold) | Normal |
+| **Body Large** | `.type-body-lg` | `1.0625rem – 1.125rem` | 1.8 (AR) / 1.65 (EN) | 400–500 | Normal |
+| **Body Base** | `.type-body` | `0.9375rem – 1.0rem` | 1.75 (AR) / 1.6 (EN) | 400 | Normal |
+| **Caption** | `.type-caption` | `0.8125rem – 0.875rem` | 1.5 | 400–500 | Normal |
+| **Metadata** | `.type-meta` | `0.6875rem – 0.75rem` | 1.4 | 700 (Bold) | 0.2em (Uppercase) |
+| **Price** | `.type-price` | `1.25rem – 2.0rem` | 1.1 | 800 | Tabular Numerals |
 
 ---
 
-### Enforcement
+## 4. The MADAR ORBIT Visual Device
 
-Any new component must be added here first. Build order: tokens → primitives → sections → pages. Do not edit pages with one-off colours or spacing; extend the system.
+The **MADAR ORBIT** represents trajectories, celestial navigation, and journey arcs. It consists of:
+1. **Measured Orbital Arcs**: Ultra-fine SVG paths (`stroke-width: 1.5px`) with dashed or gradient stroke animations.
+2. **Waypoints & Nodes**: Small circular beads (`4px` to `8px`) placed at trajectory intersections with subtle pulse beacons.
+3. **Flight Path Overlays**: Connecting origin and destination points both in 2D cards and in the 3D Globe interactive visualization.
+
+Rules:
+- Never apply Orbit graphics as chaotic wallpaper.
+- Apply strictly to: Brand Mark, Section Dividers, Flight Route Trackers, and the 3D Planetary Canvas.
+
+---
+
+## 5. Dual-Theme Engine (Dark Luxury / Light Platinum / System)
+
+MADAR provides a state-of-the-art theme engine supporting:
+1. **Dark Luxury (`dark`)**: Obsidian background, warm ivory typography, gold glowing borders, deep celestial depth.
+2. **Light Platinum (`light`)**: Warm ivory parchment canvas, white elevated cards, obsidian typography, crisp sand hairlines.
+3. **System Default (`system`)**: Automatic synchronization with OS `prefers-color-scheme`.
+
+### Anti-FOUC Implementation
+A zero-latency inline script placed inside `<head>` reads `localStorage.getItem('madar-theme')` or system preference and applies `html.dataset.theme = mode` and `html.classList.toggle('dark', isDark)` before the first paint occurs.
+
+---
+
+## 6. Motion Language & 3D Integration
+
+- **Durations**: Micro (180ms), UI (280ms), Panel (420ms), Cinematic (900ms).
+- **Easings**: `cubic-bezier(.16, 1, .3, 1)` for fluid editorial reveals.
+- **3D Globe**: Three.js WebGL canvas displaying interactive destinations with coordinate markers, flight vectors, and drag-to-orbit physics.
+- **Reduced Motion**: Complete compliance with `prefers-reduced-motion: reduce` across CSS, Alpine, and WebGL.

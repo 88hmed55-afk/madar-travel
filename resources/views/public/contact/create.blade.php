@@ -21,8 +21,8 @@
                         ✉
                     </span>
                     <div>
-                        <h2 class="font-display text-xl font-bold text-heading">استشارة سفر خاصة</h2>
-                        <p class="text-xs text-muted">فريق مستشاري مدار في خدمتك لتنسيق أدق متطلبات رحلتك</p>
+                        <h2 class="font-display text-xl font-bold text-heading">{{ __('messages.contact.eyebrow') }}</h2>
+                        <p class="text-xs text-muted">{{ __('messages.contact.lead') }}</p>
                     </div>
                 </div>
 
@@ -84,8 +84,8 @@
 
                     <div class="mt-6 pt-5 border-t border-border-subtle">
                         <div class="rounded-xl bg-accent/10 border border-accent/20 p-3 text-center">
-                            <p class="text-xs font-bold text-accent">دعم كونسيرج متواصل</p>
-                            <p class="text-[11px] text-muted mt-1">نرد على كافة الاستفسارات خلال 15 دقيقة</p>
+                            <p class="text-xs font-bold text-accent">{{ __('messages.contact.concierge_title') }}</p>
+                            <p class="text-[11px] text-muted mt-1">{{ __('messages.contact.reply_note') }}</p>
                         </div>
                     </div>
                 </div>

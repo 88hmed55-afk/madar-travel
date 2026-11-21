@@ -12,6 +12,30 @@
     <div class="container-madar py-10 sm:py-14">
         <x-section-heading :title="__('messages.flights.results.title')" />
 
+        {{-- EDITORIAL REASSURANCE BAND --}}
+        <section class="relative isolate mb-8 overflow-hidden rounded-3xl border border-border-card bg-carbon text-ivory" aria-labelledby="flights-reassurance-title">
+            <div class="grid lg:grid-cols-12">
+                <div class="px-6 py-9 sm:px-9 sm:py-11 lg:col-span-7">
+                    <p class="eyebrow !text-brass">{{ __('messages.flights.results.eyebrow') }}</p>
+                    <h2 id="flights-reassurance-title" class="type-section mt-2 !text-ivory">{{ __('messages.editorial.flights.title') }}</h2>
+                    <p class="mt-4 text-sm leading-relaxed text-ivory/70">{{ __('messages.flights.results.subtitle') }}</p>
+                    <p class="type-meta mt-7 !text-brass">{{ __('messages.flights.results.next') }}</p>
+                    <ol class="mt-3 space-y-2 border-t border-ivory/15 pt-4">
+                        @foreach (['flights.results.next1', 'flights.results.next2', 'flights.results.next3'] as $nextKey)
+                            <li class="flex gap-3 text-xs leading-relaxed text-ivory/70">
+                                <span class="font-mono text-brass">0{{ $loop->iteration }}</span>
+                                <span>{{ __('messages.'.$nextKey) }}</span>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+                <div class="relative min-h-[220px] overflow-hidden bg-canvas lg:col-span-5">
+                    <x-responsive-image image="flight-above-clouds" :alt="''" sizes="(max-width: 1024px) 100vw, 42vw" class="absolute inset-0 size-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/50 to-transparent" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
         <div class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="card p-4"><p class="text-xs text-muted">{{ __('messages.search.origin') }}</p><p class="font-semibold text-primary">{{ data_get($searchData, 'origin', __('messages.common.not_available')) }}</p></div>
             <div class="card p-4"><p class="text-xs text-muted">{{ __('messages.common.destination') }}</p><p class="font-semibold text-primary">{{ data_get($searchData, 'destination', __('messages.common.not_available')) }}</p></div>

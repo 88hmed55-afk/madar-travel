@@ -1,29 +1,47 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
+import { initMadarGlobe } from './madar-globe';
 
 window.Alpine = Alpine;
+window.initMadarGlobe = initMadarGlobe;
+
+/* ------------------------------------------------------------------ *
+ * MADAR Theme Engine — Light / Dark / System
+ * ------------------------------------------------------------------ */
+
+Alpine.data('madarTheme', () => ({
+    mode: localStorage.getItem('madar-theme') || 'system',
+    open: false,
+    init() {
+        this.apply();
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (this.mode === 'system') this.apply();
+        });
+    },
+    setMode(newMode) {
+        this.mode = newMode;
+        localStorage.setItem('madar-theme', newMode);
+        this.apply();
+        this.open = false;
+    },
+    apply() {
+        let isDark = false;
+        if (this.mode === 'dark') {
+            isDark = true;
+        } else if (this.mode === 'light') {
+            isDark = false;
+        } else {
+            isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        document.documentElement.dataset.theme = this.mode;
+        document.documentElement.classList.toggle('dark', isDark);
+        window.dispatchEvent(new CustomEvent('madar:theme-changed', { detail: { mode: this.mode, isDark } }));
+    }
+}));
 
 /* ------------------------------------------------------------------ *
  * Alpine components — existing public/customer/admin behaviour
  * ------------------------------------------------------------------ */
-
-Alpine.data('madarTheme', () => ({
-    dark: document.documentElement.classList.contains('dark'),
-    init() {
-        this.dark = document.documentElement.classList.contains('dark');
-    },
-    toggle() {
-        this.dark = !this.dark;
-        if (this.dark) {
-            document.documentElement.classList.add('dark');
-            try { localStorage.setItem('madar_theme', 'dark'); } catch (e) {}
-        } else {
-            document.documentElement.classList.remove('dark');
-            try { localStorage.setItem('madar_theme', 'light'); } catch (e) {}
-        }
-        window.dispatchEvent(new CustomEvent('madar:theme-changed', { detail: { dark: this.dark } }));
-    }
-}));
 
 Alpine.data('copyable', (value = '') => ({
     value,
@@ -273,3 +291,16 @@ if (header) {
 window.madarToast = (message, tone = 'success') => {
     window.dispatchEvent(new CustomEvent('madar:toast', { detail: { message, tone } }));
 };
+
+/* Initialize MADAR 3D Globe when canvas container is present */
+const startGlobe = () => {
+    if (document.getElementById('madar-globe-canvas')) {
+        initMadarGlobe('madar-globe-canvas', 'madar-globe-hud');
+    }
+};
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startGlobe, { once: true });
+} else {
+    startGlobe();
+}
+window.addEventListener('madar:content', startGlobe);

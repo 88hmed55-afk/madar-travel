@@ -20,10 +20,10 @@
                     <span class="inline-flex size-8 items-center justify-center rounded-lg bg-accent/15 text-accent font-bold">
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     </span>
-                    <h2 class="font-display text-lg font-bold text-heading">فلترة وتخصيص الوجهات</h2>
+                    <h2 class="font-display text-lg font-bold text-heading">{{ __('messages.destinations.refine_eyebrow') }}</h2>
                 </div>
                 <span class="text-xs font-semibold text-accent">
-                    عرض {{ $destinations->total() }} وجهة معتمدة
+                    {{ __('messages.destinations.showing', ['total' => $destinations->total()]) }}
                 </span>
             </div>
 

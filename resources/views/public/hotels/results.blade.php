@@ -20,6 +20,30 @@
     <div class="container-madar py-10 sm:py-14">
         <x-section-heading :title="__('messages.hotels.results.title')" />
 
+        {{-- EDITORIAL REASSURANCE BAND --}}
+        <section class="relative isolate mb-8 overflow-hidden rounded-3xl border border-border-card bg-carbon text-ivory" aria-labelledby="hotels-reassurance-title">
+            <div class="grid lg:grid-cols-12">
+                <div class="relative min-h-[220px] overflow-hidden bg-canvas lg:col-span-5">
+                    <x-responsive-image image="hotel-grand-lobby" :alt="''" sizes="(max-width: 1024px) 100vw, 42vw" class="absolute inset-0 size-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/50 to-transparent" aria-hidden="true"></div>
+                </div>
+                <div class="px-6 py-9 sm:px-9 sm:py-11 lg:col-span-7">
+                    <p class="eyebrow !text-brass">{{ __('messages.hotels.results.eyebrow') }}</p>
+                    <h2 id="hotels-reassurance-title" class="type-section mt-2 !text-ivory">{{ __('messages.editorial.hotels.title') }}</h2>
+                    <p class="mt-4 text-sm leading-relaxed text-ivory/70">{{ __('messages.hotels.results.subtitle') }}</p>
+                    <p class="type-meta mt-7 !text-brass">{{ __('messages.hotels.results.next') }}</p>
+                    <ol class="mt-3 space-y-2 border-t border-ivory/15 pt-4">
+                        @foreach (['hotels.results.next1', 'hotels.results.next2', 'hotels.results.next3'] as $nextKey)
+                            <li class="flex gap-3 text-xs leading-relaxed text-ivory/70">
+                                <span class="font-mono text-brass">0{{ $loop->iteration }}</span>
+                                <span>{{ __('messages.'.$nextKey) }}</span>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+            </div>
+        </section>
+
         <div class="mb-6 grid gap-3 sm:grid-cols-4">
             <div class="card p-4"><p class="text-xs text-muted">{{ __('messages.common.check_in') }}</p><p class="font-semibold text-primary">{{ madar_date_label(data_get($searchData, 'check_in')) }}</p></div>
             <div class="card p-4"><p class="text-xs text-muted">{{ __('messages.common.check_out') }}</p><p class="font-semibold text-primary">{{ madar_date_label(data_get($searchData, 'check_out')) }}</p></div>

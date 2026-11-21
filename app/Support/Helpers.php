@@ -653,6 +653,54 @@ if (! function_exists('madar_image_group_keys')) {
     }
 }
 
+if (! function_exists('madar_destination_image_set')) {
+    /**
+     * Return a semantic, stable image set for a demo destination slug.
+     *
+     * The keys are curated from the local manifest so destination pages can
+     * show varied photography that still matches the place. The first key is
+     * the preferred cover; the remaining two support an editorial gallery.
+     *
+     * @return array<int,string>
+     */
+    function madar_destination_image_set(string $slug): array
+    {
+        static $sets = [
+            'sanaa-old-city' => ['destination-sanaa', 'hotel-sanaa-heritage', 'destination-oman-desert'],
+            'aden-coast' => ['destination-zanzibar', 'hotel-beachfront-resort', 'activity-snorkeling'],
+            'shibam' => ['destination-oman-desert', 'destination-sanaa', 'hotel-sanaa-heritage'],
+            'jeddah' => ['destination-riyadh', 'destination-dubai', 'hotel-grand-lobby'],
+            'makkah' => ['destination-riyadh', 'destination-sanaa', 'hotel-sanaa-heritage'],
+            'madinah' => ['destination-riyadh', 'destination-cairo', 'hotel-grand-lobby'],
+            'dubai' => ['destination-dubai', 'destination-dubai-marina', 'hotel-dubai-luxury'],
+            'abu-dhabi' => ['destination-dubai-marina', 'destination-dubai', 'hotel-rooftop-pool'],
+            'istanbul' => ['destination-istanbul', 'blog-coffee-culture', 'hotel-boutique-stay'],
+            'cappadocia' => ['activity-hot-air-balloon', 'destination-alps', 'blog-travel-lifestyle'],
+            'cairo' => ['destination-cairo', 'hotel-grand-lobby', 'blog-hotel-review'],
+            'luxor' => ['destination-cairo', 'destination-sanaa', 'blog-hotel-review'],
+            'amman' => ['destination-oman-desert', 'destination-cairo', 'hotel-boutique-suite'],
+            'petra' => ['destination-oman-desert', 'destination-cairo', 'activity-hiking'],
+            'kuala-lumpur' => ['destination-singapore', 'destination-bangkok', 'hotel-rooftop-pool'],
+            'bali' => ['destination-maldives', 'activity-snorkeling', 'hotel-tropical-retreat'],
+            'bangkok' => ['destination-bangkok', 'blog-urban-guide', 'hotel-boutique-stay'],
+            'phuket' => ['destination-maldives', 'activity-kayaking', 'hotel-beachfront-resort'],
+            'tbilisi' => ['destination-bled', 'destination-alps', 'blog-cafe-guide'],
+            'paris' => ['destination-paris', 'blog-cafe-guide', 'hotel-boutique-suite'],
+            'rome' => ['destination-florence', 'destination-venice', 'blog-urban-guide'],
+            'zurich' => ['destination-alps', 'activity-hiking', 'package-alpine-retreat'],
+            'muscat' => ['destination-oman-desert', 'destination-zanzibar', 'hotel-pool-resort'],
+            'marrakech' => ['destination-sanaa', 'destination-cairo', 'blog-coffee-culture'],
+        ];
+
+        $fallback = ['destination-sanaa', 'destination-cairo', 'blog-travel-lifestyle'];
+
+        return array_values(array_filter(
+            $sets[$slug] ?? $fallback,
+            static fn (string $key): bool => is_array(config('madar_images.'.$key))
+        )) ?: $fallback;
+    }
+}
+
 if (! function_exists('madar_image_key_from_path')) {
     /**
      * Reverse lookup: find the stable config key for a stored Media base path.

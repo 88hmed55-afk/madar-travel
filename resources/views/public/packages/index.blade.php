@@ -20,10 +20,10 @@
                     <span class="inline-flex size-8 items-center justify-center rounded-lg bg-accent/15 text-accent font-bold">
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     </span>
-                    <h2 class="font-display text-lg font-bold text-heading">تخصيص وبرمجة الرحلات</h2>
+                    <h2 class="font-display text-lg font-bold text-heading">{{ __('messages.packages.refine_eyebrow') }}</h2>
                 </div>
                 <span class="text-xs font-semibold text-accent">
-                    عرض {{ $packages->total() }} برنامج سياحي معتمد
+                    {{ __('messages.packages.showing', ['total' => $packages->total()]) }}
                 </span>
             </div>
 
@@ -59,7 +59,7 @@
                     </div>
                     <div>
                         <label class="control-label" for="pkg-price-max">{{ __('messages.packages.filter.price_max') }}</label>
-                        <input id="pkg-price-max" type="number" name="price_max" min="0" step="0.01" value="{{ data_get($filters ?? [], 'price_max') }}" class="input" placeholder="أقصى ميزانية">
+                        <input id="pkg-price-max" type="number" name="price_max" min="0" step="0.01" value="{{ data_get($filters ?? [], 'price_max') }}" class="input" placeholder="{{ __('messages.packages.filter.budget_max') }}">
                     </div>
                     <div>
                         <label class="control-label" for="pkg-sort">{{ __('messages.packages.sort') }}</label>

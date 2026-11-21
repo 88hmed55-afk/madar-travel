@@ -52,7 +52,7 @@
                                 class="relative size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
             <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
                 @if ($package->is_featured)
-                    <span class="rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-black shadow-md">{{ __('messages.home.featured_packages') }}</span>
+                    <span class="rounded-full bg-brass px-3 py-1 text-[10px] font-black uppercase tracking-wider text-black shadow-md">{{ __('messages.home.featured_packages') }}</span>
                 @else
                     <span></span>
                 @endif
@@ -61,7 +61,7 @@
                 @endif
             </div>
             @if ($seatsLeft !== null && $seatsLeft <= 6)
-                <span class="absolute bottom-3 start-3 rounded-full bg-red-600/90 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+                <span class="absolute bottom-3 start-3 rounded-full bg-clay/90 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
                     {{ $seatsLeft }} {{ __('messages.packages.seats_left') }}
                 </span>
             @endif

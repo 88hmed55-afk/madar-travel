@@ -68,21 +68,37 @@ async function run() {
         await page.screenshot({ path: outFile, fullPage: false });
         console.log(`  ✓ Saved ${item.name}-${vpKey}.png`);
 
-        // If this is homepage desktop, also capture light theme
+        // If this is homepage desktop, also capture light theme and 3D globe section
         if ((item.name === 'home-ar' || item.name === 'home-en') && vpKey === '1440x900') {
+          // 3D Globe section screenshot
           await page.evaluate(() => {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('madar_theme', 'light');
+            const el = document.getElementById('planetary-atelier');
+            if (el) el.scrollIntoView({ behavior: 'instant', block: 'center' });
           });
-          await new Promise(r => setTimeout(r, 400));
+          await new Promise(r => setTimeout(r, 1200));
+          const globeFile = path.join(OUTPUT_DIR, `${item.name}-3d-globe-${vpKey}.png`);
+          await page.screenshot({ path: globeFile, fullPage: false });
+          console.log(`  ✓ Saved 3D globe: ${item.name}-3d-globe-${vpKey}.png`);
+
+          // Scroll back to top
+          await page.evaluate(() => window.scrollTo(0, 0));
+
+          // Switch to Light Theme
+          await page.evaluate(() => {
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('madar-theme', 'light');
+          });
+          await new Promise(r => setTimeout(r, 500));
           const lightFile = path.join(OUTPUT_DIR, `${item.name}-light-${vpKey}.png`);
           await page.screenshot({ path: lightFile, fullPage: false });
           console.log(`  ✓ Saved light mode: ${item.name}-light-${vpKey}.png`);
 
           // Restore dark mode
           await page.evaluate(() => {
+            document.documentElement.dataset.theme = 'dark';
             document.documentElement.classList.add('dark');
-            localStorage.setItem('madar_theme', 'dark');
+            localStorage.setItem('madar-theme', 'dark');
           });
         }
       } catch (err) {

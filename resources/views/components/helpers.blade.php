@@ -67,10 +67,28 @@
 
             $path = ltrim((string) $media->path, '/');
 
-            // Curated MADAR media is stored directly under public/images so it
-            // is served without depending on the public-disk symlink.
+            // Curated MADAR media is stored as a manifest base path without a
+            // width suffix. That base path is not a real file and would 404
+            // when used directly as an image source, so resolve it to a
+            // generated width variant before emitting the URL.
             if (str_starts_with($path, 'images/')) {
-                return '/'.$path;
+                if (function_exists('madar_image_key_from_path')) {
+                    $key = madar_image_key_from_path($path);
+                    if ($key !== null && $key !== '' && function_exists('madar_image')) {
+                        $variant = madar_image($key, 960);
+                        if ($variant !== '') {
+                            return str_starts_with($variant, '/') ? $variant : '/'.ltrim($variant, '/');
+                        }
+                    }
+                }
+
+                // A path that already carries an extension points to a real
+                // file; otherwise use the safe local fallback.
+                if (preg_match('/\.[a-z0-9]+$/i', $path)) {
+                    return '/'.$path;
+                }
+
+                return function_exists('madar_image_fallback') ? madar_image_fallback() : '/images/fallback.svg';
             }
 
             try {

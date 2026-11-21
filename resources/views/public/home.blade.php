@@ -20,6 +20,36 @@
         $stories = ($recentPosts ?? collect())->values();
         $whyIcons = ['compass', 'shield', 'wallet', 'headset'];
         $serviceIcons = ['visa', 'car', 'shield', 'compass', 'plane', 'ticket'];
+        $heroSlides = [
+            [
+                'image' => 'hero-main',
+                'location' => __('messages.hero.slide1.location'),
+                'eyebrow' => __('messages.hero.slide1.eyebrow'),
+                'title' => __('messages.hero.title'),
+                'subtitle' => __('messages.hero.subtitle'),
+            ],
+            [
+                'image' => 'hero-cta',
+                'location' => __('messages.hero.slide2.location'),
+                'eyebrow' => __('messages.hero.slide2.eyebrow'),
+                'title' => __('messages.hero.slide2.title'),
+                'subtitle' => __('messages.hero.slide2.subtitle'),
+            ],
+            [
+                'image' => 'hero-secondary',
+                'location' => __('messages.hero.slide3.location'),
+                'eyebrow' => __('messages.hero.slide3.eyebrow'),
+                'title' => __('messages.hero.slide3.title'),
+                'subtitle' => __('messages.hero.slide3.subtitle'),
+            ],
+            [
+                'image' => 'destination-santorini',
+                'location' => __('messages.hero.slide4.location'),
+                'eyebrow' => __('messages.hero.slide4.eyebrow'),
+                'title' => __('messages.hero.slide4.title'),
+                'subtitle' => __('messages.hero.slide4.subtitle'),
+            ],
+        ];
     @endphp
 
     {{-- 01 — SIGNATURE CINEMATIC HERO SLIDER --}}
@@ -28,38 +58,9 @@
              aria-labelledby="home-hero-title"
              x-data="{
                 active: 0,
-                total: 4,
+                total: {{ count($heroSlides) }},
                 timer: null,
-                slides: [
-                    {
-                        image: 'hero-main',
-                        location: 'المالديف · المحيط الهندي',
-                        eyebrow: 'MADAR ATELIER · سيمفونية السفر الذكي والملاذات البكر',
-                        title: 'هناك أماكن لا تُنسى... ورحلات تبدأ بقصة.',
-                        subtitle: 'من الوجهة التي تحلم بها إلى أدق تفاصيل إقامتك، نرتب لك الطريق لتتفرغ لما يستحق أن تعيشه بحرية وفخامة استثنائية.'
-                    },
-                    {
-                        image: 'hero-cta',
-                        location: 'جبال الألب السويسرية · أوروبا',
-                        eyebrow: 'MADAR ATELIER · ما بعد المألوف وفوق السحاب',
-                        title: 'قمم تعانق السماء... وتجارب صُممت لتبقى في الذاكرة.',
-                        subtitle: 'اكتشف ملاذات جبلية بكر وعوالم خفية لم تطأها خطى العابرين، بتنسيق مخصص من دار مدار للسفر الذكي.'
-                    },
-                    {
-                        image: 'hero-secondary',
-                        location: 'دبي مارينا · الشرق الأوسط',
-                        eyebrow: 'MADAR ATELIER · عواصم الأناقة والرفاهية المطلقة',
-                        title: 'نبض المدن الاستثنائية... بإيقاع صُمم خصيصاً لذوقك.',
-                        subtitle: 'أفخم الفنادق العالمية، حجوزات طيران خاصة، وخدمات كونسيرج متكاملة على مدار الساعة تلبي أدق متطلباتك.'
-                    },
-                    {
-                        image: 'destination-santorini',
-                        location: 'سانتوريني · بحر إيجه اليوناني',
-                        eyebrow: 'MADAR ATELIER · أفق لا متناهٍ من السحر والخلود',
-                        title: 'زر أجمل بقاع الأرض... وصُغ ذكرياتك الخالدة.',
-                        subtitle: 'باقات سياحية متكاملة بأسعار شفافة، وخدمة عملاء فائقة ترافقك خطوة بخطوة في كل محطة من محطات رحلتك.'
-                    }
-                ],
+                slides: {{ \Illuminate\Support\Js::from($heroSlides) }},
                 start() {
                     this.timer = setInterval(() => { this.next(); }, 6000);
                 },
@@ -82,15 +83,7 @@
 
         {{-- Cinematic Background Slides with Crossfade and Subtle Zoom --}}
         <div class="absolute inset-0 -z-20 overflow-hidden">
-            @php
-                $heroSlideImages = [
-                    ['image' => 'hero-main', 'loc' => 'المالديف · المحيط الهندي'],
-                    ['image' => 'hero-cta', 'loc' => 'جبال الألب السويسرية · أوروبا'],
-                    ['image' => 'hero-secondary', 'loc' => 'دبي مارينا · الشرق الأوسط'],
-                    ['image' => 'destination-santorini', 'loc' => 'سانتوريني · بحر إيجه'],
-                ];
-            @endphp
-            @foreach ($heroSlideImages as $idx => $s)
+            @foreach ($heroSlides as $idx => $s)
                 <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
                      :class="active === {{ $idx }} ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'">
                     <div class="size-full transform transition-transform duration-[7000ms] ease-out"
@@ -121,13 +114,13 @@
                             </span>
                             <p class="text-[11px] font-bold uppercase tracking-widest text-accent"
                                x-text="slides[active].eyebrow">
-                                {{ __('messages.hero.eyebrow') }} · {{ __('messages.tagline') }}
+                                {{ __('messages.hero.slide1.eyebrow') }}
                             </p>
                         </div>
 
                         <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
                             <svg class="size-3 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                            <span x-text="slides[active].location">المالديف · المحيط الهندي</span>
+                            <span x-text="slides[active].location">{{ __('messages.hero.slide1.location') }}</span>
                         </div>
                     </div>
 
@@ -162,19 +155,19 @@
                     {{-- Live Atelier Metrics Bar --}}
                     <div class="mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
                         <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <p class="font-display text-2xl font-black text-white sm:text-3xl">24+</p>
+                            <span class="font-display text-lg font-bold text-white sm:text-xl">{{ __('messages.hero.metric1') }}</span>
                             <p class="text-[11px] font-medium text-white/70">{{ __('messages.destinations.title') }}</p>
                         </div>
                         <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <p class="font-display text-2xl font-black text-white sm:text-3xl">30+</p>
+                            <span class="font-display text-lg font-bold text-white sm:text-xl">{{ __('messages.hero.metric2') }}</span>
                             <p class="text-[11px] font-medium text-white/70">{{ __('messages.journeys.title') }}</p>
                         </div>
                         <div class="card-glass p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <p class="font-display text-2xl font-black text-white sm:text-3xl">25+</p>
+                            <span class="font-display text-lg font-bold text-white sm:text-xl">{{ __('messages.hero.metric3') }}</span>
                             <p class="text-[11px] font-medium text-white/70">{{ __('messages.stays.title') }}</p>
                         </div>
                         <div class="card-glass p-3 rounded-xl border border-accent/20 bg-accent/10 backdrop-blur-sm">
-                            <p class="font-display text-2xl font-black text-accent sm:text-3xl">24/7</p>
+                            <span class="font-display text-lg font-bold text-accent sm:text-xl">{{ __('messages.hero.metric4') }}</span>
                             <p class="text-[11px] font-medium text-white/70">{{ __('messages.footer.help') }}</p>
                         </div>
                     </div>
@@ -197,7 +190,7 @@
                             <button type="button" class="btn-accent btn-sm shrink-0"
                                     x-on:click="toggle()"
                                     x-bind:aria-expanded="open ? 'true' : 'false'"
-                                    x-text="open ? @json(__('messages.common.close')) : @json(__('messages.hero.search_open'))">
+                                    x-text="open ? {{ \Illuminate\Support\Js::from(__('messages.common.close')) }} : {{ \Illuminate\Support\Js::from(__('messages.hero.search_open')) }}">
                             </button>
                         </div>
 
@@ -298,17 +291,17 @@
                     <button type="button"
                             x-on:click="prev()"
                             class="inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:bg-white/20 cursor-pointer"
-                            aria-label="Previous Slide">
+                            aria-label="{{ __('messages.hero.prev') }}">
                         <span class="flip-icon text-sm" aria-hidden="true">&larr;</span>
                     </button>
                     <button type="button"
                             x-on:click="next()"
                             class="inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:bg-white/20 cursor-pointer"
-                            aria-label="Next Slide">
+                            aria-label="{{ __('messages.hero.next') }}">
                         <span class="flip-icon text-sm" aria-hidden="true">&rarr;</span>
                     </button>
                     <span class="font-mono text-xs font-bold text-accent ms-2">
-                        0<span x-text="active + 1"></span> / 04
+                        <span x-text="String(active + 1).padStart(2, '0')"></span> / <span x-text="String(total).padStart(2, '0')"></span>
                     </span>
                 </div>
 
@@ -323,7 +316,7 @@
                     </template>
                 </div>
 
-                <p class="type-meta !text-accent">MADAR ATELIER — 01</p>
+                <p class="type-meta !text-accent">{{ __('messages.brand.live_atelier') }}</p>
             </div>
         </div>
     </section>
@@ -366,10 +359,10 @@
 
                                     <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
                                         <span class="rounded-full bg-accent/20 border border-accent/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent backdrop-blur-md">
-                                            وجهة الموسم المختارة
+                                            {{ __('messages.hero.signature_label') }}
                                         </span>
                                         <span class="rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
-                                            15°21′N 44°12′E
+                                            {{ __('messages.hero.coordinate_label') }}
                                         </span>
                                     </div>
 
@@ -381,9 +374,7 @@
                                         <p class="mt-2 line-clamp-2 text-xs sm:text-sm text-white/80 leading-relaxed">{{ madar_field($d1, 'summary', app()->getLocale(), '') }}</p>
                                         <div class="mt-4 flex items-center justify-between">
                                             <span class="text-xs font-semibold text-accent flex items-center gap-1.5">
-                                                <span>{{ $d1->packages_count ?? 3 }} {{ __('messages.destinations.count') }}</span>
-                                                <span>·</span>
-                                                <span>أفضل موعد: أكتوبر - أبريل</span>
+                                                <span>{{ __('messages.hero.best_time', ['period' => madar_field($d1, 'best_time', app()->getLocale(), __('messages.common.not_available'))]) }}</span>
                                             </span>
                                             <span class="btn-primary btn-sm">
                                                 {{ __('messages.common.view_details') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
@@ -413,10 +404,10 @@
 
                                     <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
                                         <span class="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                                            ملاذ هادئ
+                                            {{ __('messages.hero.mood_label') }}
                                         </span>
                                         <span class="rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
-                                            3°12′N 73°13′E
+                                            {{ __('messages.hero.coordinate_label') }}
                                         </span>
                                     </div>
 
@@ -428,7 +419,7 @@
                                         <p class="mt-2 line-clamp-2 text-xs text-white/80 leading-relaxed">{{ madar_field($d2, 'summary', app()->getLocale(), '') }}</p>
                                         <div class="mt-4 flex items-center justify-between">
                                             <span class="text-xs font-semibold text-white/90">
-                                                {{ $d2->packages_count ?? 2 }} {{ __('messages.destinations.count') }}
+                                                {{ __('messages.hero.best_time', ['period' => madar_field($d2, 'best_time', app()->getLocale(), __('messages.common.not_available'))]) }}
                                             </span>
                                             <span class="inline-flex size-8 items-center justify-center rounded-full bg-accent text-carbon transition-transform group-hover:scale-110">
                                                 <span class="flip-icon text-xs font-bold" aria-hidden="true">&rarr;</span>
@@ -463,9 +454,9 @@
                                         @endif
                                         <h4 class="mt-1 font-display text-lg font-bold text-white group-hover:text-accent transition-colors">{{ madar_field($dest, 'title') }}</h4>
                                         <div class="mt-2.5 flex items-center justify-between text-xs text-white/80">
-                                            <span>{{ $dest->packages_count ?? 1 }} {{ __('messages.destinations.count') }}</span>
+                                            <span>{{ madar_field($dest, 'best_time', app()->getLocale(), __('messages.common.not_available')) }}</span>
                                             <span class="text-accent flex items-center gap-1 font-semibold">
-                                                <span>استكشف</span>
+                                                <span>{{ __('messages.hero.explore') }}</span>
                                                 <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                             </span>
                                         </div>
@@ -481,13 +472,80 @@
         </div>
     </section>
 
-    {{-- 03 — DISCOVER BY MOOD (MADAR ORBIT, DB-linked) --}}
+    {{-- 03 — MADAR PLANETARY ATELIER (Interactive 3D Three.js Globe & Flight Arcs) --}}
+    <section id="planetary-atelier" class="editorial-section relative overflow-hidden bg-[var(--surface-elevated)] border-y border-[var(--border-card)]" aria-labelledby="globe-title">
+        <div class="container-madar relative">
+            <span class="section-index">03</span>
+            <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-3xl">
+                    <p class="eyebrow">{{ __('messages.globe.eyebrow') }}</p>
+                    <h2 id="globe-title" class="type-editorial mt-2">{{ __('messages.globe.title') }}</h2>
+                    <p class="section-lede">{{ __('messages.globe.subtitle') }}</p>
+                </div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--accent-gold)] shadow-sm">
+                    <span class="size-2 rounded-full bg-[var(--accent-gold)] animate-pulse"></span>
+                    <span>{{ __('messages.globe.drag_hint') }}</span>
+                </div>
+            </div>
+
+            <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+                {{-- Three.js Canvas Container (8 cols) --}}
+                <div class="relative overflow-hidden rounded-3xl border border-[var(--border-card)] bg-[#121513] shadow-2xl lg:col-span-8 aspect-[16/11] sm:aspect-[16/10] flex items-center justify-center">
+                    <canvas id="madar-globe-canvas" class="size-full cursor-grab active:cursor-grabbing"></canvas>
+
+                    {{-- Subtle UI Overlay Controls --}}
+                    <div class="absolute inset-x-0 bottom-4 flex items-center justify-between px-6 pointer-events-none">
+                        <span class="font-mono text-[10px] tracking-widest text-white/50 uppercase">MADAR ORBITAL PROJECTION · EPSG:4326</span>
+                        <span class="font-mono text-[10px] tracking-widest text-[var(--accent-gold)] font-bold">THREE.JS ENGINE</span>
+                    </div>
+                </div>
+
+                {{-- Interactive Concierge HUD Panel (4 cols) --}}
+                <div class="lg:col-span-4 flex flex-col gap-5">
+                    <div id="madar-globe-hud" class="rounded-2xl border border-[var(--border-card)] bg-[var(--surface)] p-6 shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                            <span class="type-meta">{{ __('messages.globe.coordinates') }}</span>
+                            <span data-hud-coords class="font-mono text-xs font-bold text-[var(--accent-gold)]">36.3932° N, 25.4615° E</span>
+                        </div>
+                        <div class="mt-5">
+                            <span data-hud-tag class="inline-block text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider">ملاذ كلاسيكي · استرخاء</span>
+                            <h3 data-hud-name class="mt-1 font-display text-2xl font-bold text-[var(--text-heading)]">سانتوريني، اليونان</h3>
+                            <div class="mt-4 flex items-baseline justify-between">
+                                <span class="text-xs text-[var(--text-muted)]">{{ __('messages.globe.starting_from') }}</span>
+                                <span data-hud-price class="font-display text-2xl font-extrabold text-[var(--accent-gold)]">$1,850</span>
+                            </div>
+                            <div class="mt-6">
+                                <a data-hud-link href="{{ route('destinations.index') }}" class="btn-primary w-full text-center">
+                                    <span>{{ __('messages.globe.explore_dest') }}</span>
+                                    <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Quick Hub Selection Rail --}}
+                    <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)]/70 p-5 backdrop-blur-md">
+                        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">{{ __('messages.globe.hubs') }}</p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">سانتوريني · Santorini</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">طوكيو · Tokyo</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">الألب · Swiss Alps</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">سقطرى · Socotra</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-bold text-[var(--text-heading)]">البتراء · Petra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 04 — DISCOVER BY MOOD (MADAR ORBIT, DB-linked) --}}
     <section id="discover-mood" class="editorial-section relative overflow-hidden bg-carbon text-white border-y border-border-card" aria-labelledby="mood-title">
         <div class="pointer-events-none absolute -end-40 -top-40 size-[36rem] rounded-full border border-accent/15" aria-hidden="true"></div>
         <div class="container-madar relative">
             <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-7">
-                    <span class="section-index !text-accent">03</span>
+                    <span class="section-index !text-accent">04</span>
                     <p class="eyebrow mt-3 !text-accent">{{ __('messages.mood.eyebrow') }}</p>
                     <h2 id="mood-title" class="type-editorial mt-2 !text-white">{{ __('messages.mood.title') }}</h2>
                 </div>

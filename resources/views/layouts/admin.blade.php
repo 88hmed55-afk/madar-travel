@@ -12,29 +12,21 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle }} · {{ __('messages.nav.admin') }}</title>
 
-    {{-- Zero-Flicker Theme Detection & Application --}}
-    <script>
-        (function() {
-            try {
-                const storedTheme = localStorage.getItem('madar_theme');
-                if (storedTheme === 'light') {
-                    document.documentElement.classList.remove('dark');
-                } else {
-                    document.documentElement.classList.add('dark');
-                }
-            } catch (e) {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-    </script>
-
     <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-arabic-arabic-400.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-arabic-latin-400.woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
+    <script>
+        (function() {
+            var theme = localStorage.getItem('madar-theme') || 'system';
+            var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.classList.toggle('dark', isDark);
+        })();
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-screen bg-[var(--canvas)] text-[var(--text-body)] transition-colors duration-300">
+<body class="min-h-screen bg-[var(--canvas)] text-[var(--text-body)]">
     <a href="#admin-content" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-white">
         {{ __('messages.nav.skip') }}
     </a>

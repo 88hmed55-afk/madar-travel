@@ -9,9 +9,38 @@
     $cover = $profile ? madar_media_url($profile->coverMedia ?? null) : '';
     $city = $profile?->city ? madar_field($profile->city, 'name') : null;
     $country = $profile?->country ? madar_field($profile->country, 'name') : null;
-    $locationLabel = trim(($city ? $city . '، ' : '') . ($country ?? ''), '، ');
+    $separator = __('messages.common.location_separator');
+    $locationLabel = trim(($city ? $city . $separator : '') . ($country ?? ''), $separator);
     $description = $profile ? madar_field($profile, 'description', app()->getLocale(), '') : '';
-    $amenities = $profile?->amenities ?? ['Wi-Fi', 'Swimming Pool', 'Concierge', 'Spa & Wellness', 'Fine Dining', 'Air Conditioning'];
+    $amenityLabels = [
+        'wifi' => 'messages.hotels.amenity.wifi',
+        'Wi-Fi' => 'messages.hotels.amenity.wifi',
+        'breakfast' => 'messages.hotels.amenity.breakfast',
+        'Breakfast' => 'messages.hotels.amenity.breakfast',
+        'parking' => 'messages.hotels.amenity.parking',
+        'Parking' => 'messages.hotels.amenity.parking',
+        'pool' => 'messages.hotels.amenity.pool',
+        'Swimming Pool' => 'messages.hotels.amenity.pool',
+        'gym' => 'messages.hotels.amenity.gym',
+        'Gym' => 'messages.hotels.amenity.gym',
+        'airport_shuttle' => 'messages.hotels.amenity.airport_shuttle',
+        'Airport Shuttle' => 'messages.hotels.amenity.airport_shuttle',
+        'concierge' => 'messages.hotels.amenity.concierge',
+        'Concierge' => 'messages.hotels.amenity.concierge',
+        'spa' => 'messages.hotels.amenity.spa',
+        'Spa & Wellness' => 'messages.hotels.amenity.spa',
+        'fine_dining' => 'messages.hotels.amenity.fine_dining',
+        'Fine Dining' => 'messages.hotels.amenity.fine_dining',
+        'air_conditioning' => 'messages.hotels.amenity.air_conditioning',
+        'Air Conditioning' => 'messages.hotels.amenity.air_conditioning',
+    ];
+    $amenities = collect($profile?->amenities ?? ['wifi', 'breakfast', 'parking', 'pool', 'concierge', 'spa', 'fine_dining', 'air_conditioning'])
+        ->map(fn ($amenity): string => is_string($amenity) && isset($amenityLabels[$amenity])
+            ? __($amenityLabels[$amenity])
+            : (is_array($amenity) ? (string) ($amenity['name'] ?? '') : ''))
+        ->filter()
+        ->values()
+        ->all();
     $rating = $profile?->rating ?? 5;
     $isDemo = (bool) data_get($offer->snapshot_redacted, 'demo', false);
 @endphp

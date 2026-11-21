@@ -18,10 +18,10 @@
         @foreach ($flashMessages as $flash)
             <div class="pointer-events-auto flex items-start gap-3 border bg-obsidian p-4 text-ivory shadow-lift"
                  style="border-radius: var(--radius-card)"
-                 :class="@json($flash['tone'] === 'danger' ? 'border-clay/60' : 'border-brass/50')"
+                 :class="{{ \Illuminate\Support\Js::from($flash['tone'] === 'danger' ? 'border-clay/60' : 'border-brass/50') }}"
                  role="{{ $flash['tone'] === 'danger' ? 'alert' : 'status' }}">
                 <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full"
-                      :class="@json($flash['tone'] === 'danger' ? 'bg-clay/20 text-clay' : 'bg-brass/20 text-brass')"
+                      :class="{{ \Illuminate\Support\Js::from($flash['tone'] === 'danger' ? 'bg-clay/20 text-clay' : 'bg-brass/20 text-brass') }}"
                       aria-hidden="true">
                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         @if ($flash['tone'] === 'danger')

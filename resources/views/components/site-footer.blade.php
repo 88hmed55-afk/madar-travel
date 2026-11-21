@@ -14,12 +14,7 @@
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
             {{-- Brand Column --}}
             <div class="lg:col-span-4">
-                <div class="flex items-center gap-3">
-                    <div class="flex size-11 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--surface)] shadow-[var(--glow-gold)]">
-                        <x-orbit-mark class="size-8 text-[var(--accent-gold)]" :showNodes="false" />
-                    </div>
-                    <span class="font-display text-2xl font-extrabold tracking-[0.16em] text-[var(--text-heading)]">MADAR</span>
-                </div>
+                <x-madar-logo />
                 <p class="type-editorial mt-6 max-w-md !text-2xl leading-snug !text-[var(--text-heading)]">
                     {{ __('messages.tagline') }}
                 </p>
@@ -66,7 +61,7 @@
                 <p class="mt-4 max-w-sm text-xs leading-relaxed text-[var(--text-muted)]">{{ __('messages.footer.stay_close_text') }}</p>
                 <div class="mt-6 border border-[var(--border-card)] bg-[var(--surface)] p-5 rounded-xl shadow-lg">
                     <div class="flex items-center gap-2">
-                        <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="size-2 rounded-full bg-brass animate-pulse"></span>
                         <p class="text-xs font-bold text-[var(--text-heading)]">{{ __('messages.contact.hours') }}</p>
                     </div>
                     <p class="mt-2 text-xs text-[var(--text-muted)]">{{ __('messages.footer.response_note') }}</p>
@@ -92,7 +87,7 @@
                 </div>
                 <div class="flex items-center gap-4">
                     <span>{{ __('messages.footer.built_for') }}</span>
-                    <span class="text-[var(--accent-gold)]">★ MADAR ATELIER 2.0</span>
+                    <span class="text-[var(--accent-gold)]">✦ {{ __('messages.footer.signature') }}</span>
                 </div>
             </div>
         </div>
