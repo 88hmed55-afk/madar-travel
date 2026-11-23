@@ -89,6 +89,27 @@ final class BookingRequestTest extends TestCase
         $this->assertSame(0, BookingRequest::count());
     }
 
+    public function test_review_step_carries_contact_details_from_the_query_string(): void
+    {
+        $response = $this->get($this->localRoute('booking.create', [
+            'step' => 4,
+            'service_type' => 'package',
+            'service_ref_id' => 1,
+            'departure_id' => 1,
+            'travelers_count' => 2,
+            'contact_name' => 'Step Four Traveler',
+            'email' => 'step.four@example.test',
+            'phone' => '+967700000009',
+            'notes' => 'Carry me over',
+        ]));
+
+        $response->assertOk()
+            ->assertSee('name="contact_name" value="Step Four Traveler"', false)
+            ->assertSee('name="email" value="step.four@example.test"', false)
+            ->assertSee('name="phone" value="+967700000009"', false)
+            ->assertSee('name="notes" value="Carry me over"', false);
+    }
+
     public function test_public_booking_route_creates_a_request_and_redirects_to_confirmation(): void
     {
         $departure = $this->makeDeparture(6);

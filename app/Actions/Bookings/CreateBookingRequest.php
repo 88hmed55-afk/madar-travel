@@ -84,11 +84,16 @@ final class CreateBookingRequest
                     'request' => $request,
                 ]);
 
-                foreach (['Reservations Agent', 'Super Admin', 'Company Admin'] as $role) {
-                    $this->notifications->notifyRole($role, 'booking_request.created', [
-                        'reference' => $request->public_reference,
-                        'service' => $request->service_type,
-                    ], $adminUrl);
+                // A notification failure must never roll back a received booking.
+                try {
+                    foreach (['Reservations Agent', 'Super Admin', 'Company Admin'] as $role) {
+                        $this->notifications->notifyRole($role, 'booking_request.created', [
+                            'reference' => $request->public_reference,
+                            'service' => $request->service_type,
+                        ], $adminUrl);
+                    }
+                } catch (\Throwable $e) {
+                    report($e);
                 }
 
                 return $request;

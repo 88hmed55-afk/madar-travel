@@ -63,7 +63,7 @@
             <div class="mt-8 flex flex-wrap items-center gap-4">
                 @if (\Illuminate\Support\Facades\Route::has('booking.create'))
                     <a class="btn-primary"
-                       href="{{ route('booking.create', ['service_type' => 'destination', 'service_ref_id' => $destination->id]) }}">
+                       href="{{ route('contact.create') }}">
                         <span>{{ __('messages.destinations.inquiry') }}</span>
                         <span class="flip-icon" aria-hidden="true">&rarr;</span>
                     </a>
@@ -200,7 +200,7 @@
 
                     <div class="mt-6 pt-5 border-t border-border-subtle">
                         @if (\Illuminate\Support\Facades\Route::has('booking.create'))
-                            <a href="{{ route('booking.create', ['service_type' => 'destination', 'service_ref_id' => $destination->id]) }}"
+                            <a href="{{ route('contact.create') }}"
                                class="btn-primary w-full text-center">
                                 {{ __('messages.destinations.plan.quote') }}
                             </a>

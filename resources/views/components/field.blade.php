@@ -68,6 +68,7 @@
         @case('checkbox')
             <input type="hidden" name="{{ $name }}" value="0">
             <input id="{{ $fieldId }}" type="checkbox" name="{{ $name }}" value="1"
+                   @if ($required) required @endif
                    @checked((bool) $fieldValue)
                    class="mt-1 size-4 rounded border-border-card text-accent focus:ring-accent/20">
             @if ($label)

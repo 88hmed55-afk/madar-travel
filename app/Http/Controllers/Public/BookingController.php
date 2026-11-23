@@ -49,7 +49,12 @@ final class BookingController extends Controller
             'packages' => TravelPackage::published()->with(['translations', 'departures'])->latest()->take(6)->get(),
             'hotelOffers' => HotelOffer::with('currency')->latest()->take(4)->get(),
             'paymentMethods' => PaymentMethod::where('is_active', true)->get(),
-            'old' => old(),
+            // Wizard steps 1-3 are GET requests: carry their values into step 4
+            // so the final POST never loses the contact details.
+            'old' => array_merge(
+                $request->only(['service_type', 'service_ref_id', 'departure_id', 'travelers_count', 'contact_name', 'email', 'phone', 'notes']),
+                old()
+            ),
             'requestRef' => 'bk-'.Str::lower(Str::random(12)),
         ]);
     }
@@ -63,12 +68,14 @@ final class BookingController extends Controller
         }
 
         $result = $this->createRequest->handle($data);
-        $bookingRequest = $result['result'];
+        // On an idempotent replay the stored result is a snapshot array, so
+        // always use the explicit reference returned by Idempotency::run().
+        $reference = $result['reference'] ?? ($result['result']->public_reference ?? null);
         $request->session()->forget('madar.idempotency_key');
 
         return redirect()->route('booking.confirmation', [
             'locale' => app()->getLocale(),
-            'reference' => $bookingRequest->public_reference,
+            'reference' => $reference,
         ])
             ->with('success', __('messages.request_received'));
     }

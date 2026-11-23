@@ -107,6 +107,17 @@
             {{-- 3. Wizard Content Card --}}
             <div class="card-pad shadow-xl border border-sand/70 rounded-2xl bg-card p-6 sm:p-10 reveal">
 
+                @if ($errors->any())
+                    <div class="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200" role="alert">
+                        <p class="font-bold mb-2">{{ __('messages.errors.title') }}</p>
+                        <ul class="list-disc ps-5 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 {{-- STEP 1: SERVICE SELECTION --}}
                 @if ($step === 1)
                     <form method="GET" action="{{ route('booking.create') }}" class="space-y-8" x-data="{ selectedType: '{{ $serviceType }}', selectedRef: '{{ $serviceRefId }}' }">
@@ -203,9 +214,20 @@
                                 </div>
                             @endif
 
-                            {{-- Optional Reference ID Field --}}
+                            {{-- Optional Reference ID Field (syncs the single hidden service_ref_id) --}}
                             <div class="pt-2">
-                                <x-field name="service_ref_id" type="number" :label="__('messages.booking.service') . ' ' . __('hardcoded_booking.wizard.step1.optional_ref')" :value="$serviceRefId" :help="__('hardcoded_booking.wizard.step1.optional_ref_help')" :min="1" />
+                                <label class="control-label" for="manual-service-ref">
+                                    {{ __('messages.booking.service') . ' ' . __('hardcoded_booking.wizard.step1.optional_ref') }}
+                                </label>
+                                <input id="manual-service-ref" type="number" min="1"
+                                       x-model="selectedRef" value="{{ $serviceRefId }}"
+                                       class="input">
+                                @if (__('hardcoded_booking.wizard.step1.optional_ref_help'))
+                                    <p class="help-text">{{ __('hardcoded_booking.wizard.step1.optional_ref_help') }}</p>
+                                @endif
+                                @error('service_ref_id')
+                                    <p class="field-error" role="alert">{{ $message }}</p>
+                                @enderror
                             </div>
                         @endif
 
@@ -402,10 +424,10 @@
                 {{-- STEP 4: REVIEW & SUBMIT --}}
                 @if ($step === 4)
                     @php
-                        $contactName = old('contact_name', data_get($old ?? [], 'contact_name'));
-                        $contactEmail = old('email', data_get($old ?? [], 'email'));
-                        $contactPhone = old('phone', data_get($old ?? [], 'phone'));
-                        $contactNotes = old('notes', data_get($old ?? [], 'notes'));
+                        $contactName = old('contact_name', data_get($old ?? [], 'contact_name', request('contact_name')));
+                        $contactEmail = old('email', data_get($old ?? [], 'email', request('email')));
+                        $contactPhone = old('phone', data_get($old ?? [], 'phone', request('phone')));
+                        $contactNotes = old('notes', data_get($old ?? [], 'notes', request('notes')));
                     @endphp
                     <form method="POST" action="{{ route('booking.store') }}" class="space-y-8" x-data="{ submitting: false }" x-on:submit="submitting = true">
                         @csrf
