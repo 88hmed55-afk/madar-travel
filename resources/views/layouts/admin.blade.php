@@ -12,8 +12,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle }} · {{ __('messages.nav.admin') }}</title>
 
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-arabic-arabic-400.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-arabic-latin-400.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'ibm-plex-sans-arabic-arabic-400' : 'manrope-latin-400' }}.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'alexandria-arabic-700' : 'dm-serif-display-latin-400' }}.woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
     <script>
         (function() {

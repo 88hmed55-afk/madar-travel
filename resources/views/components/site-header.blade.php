@@ -1,6 +1,6 @@
 @php
     $locale = app()->getLocale();
-    $currentCurrency = session('currency', config('madar.base_currency', 'YER'));
+    $currentCurrency = madar_currency();
     try {
         $currencies = \App\Models\Currency::active()->orderBy('code')->get();
     } catch (\Throwable $e) {
@@ -22,7 +22,7 @@
                 <span class="text-[var(--border-subtle)]">|</span>
                 <span class="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
                     <svg class="size-3 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>صنعاء · توقيت غرينتش +3 (24/7 Desk)</span>
+                    <span>{{ __('hardcoded_home.header.local_time') }}</span>
                 </span>
             </div>
 
@@ -37,7 +37,7 @@
                 <span class="text-[var(--border-subtle)]">|</span>
                 <a href="https://wa.me/967770661902" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] hover:text-[var(--accent-gold-hover)] transition-colors" title="+967 770 661 902">
                     <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>واتساب الكونسيرج: 967770661902+</span>
+                    <span>{{ __('hardcoded_home.header.whatsapp') }}</span>
                 </a>
                 <span class="text-[var(--border-subtle)]">|</span>
                 <span class="text-[10px] font-mono text-[var(--text-muted)] flex items-center gap-1">
@@ -56,7 +56,7 @@
            x-on:click="closeMobile()"
            aria-label="{{ __('messages.app.name') }}">
             <x-madar-logo compact class="transition-transform duration-500 group-hover:-translate-y-0.5" />
-            <span class="hidden xl:inline-block rounded-full border border-[var(--border-accent)] bg-[var(--surface-elevated)]/60 px-2 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-widest text-[var(--accent-gold)]">
+            <span class="hidden xl:inline-block rounded-full border border-[var(--border-accent)] bg-[var(--surface-elevated)]/60 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--accent-gold)]">
                 ATELIER
             </span>
         </a>
@@ -115,7 +115,7 @@
                     @foreach (['ar' => __('messages.languages.ar'), 'en' => __('messages.languages.en')] as $code => $label)
                         <form method="POST" action="{{ route('language.switch', ['locale' => $code]) }}">
                             @csrf
-                            <button type="submit" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition {{ $locale === $code ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] font-black' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]' }}">
+                            <button type="submit" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition {{ $locale === $code ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] font-bold' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]' }}">
                                 <span>{{ $label }}</span>
                                 @if ($locale === $code)<span aria-hidden="true">✓</span>@endif
                             </button>
@@ -130,7 +130,7 @@
                         x-on:click="currencyOpen = !currencyOpen"
                         x-bind:aria-expanded="currencyOpen ? 'true' : 'false'"
                         aria-haspopup="true">
-                    <span class="inline-flex size-4 items-center justify-center rounded-full bg-[var(--accent-gold)]/20 text-[9px] font-black text-[var(--accent-gold)]">{{ substr($currentCurrency, 0, 1) }}</span>
+                    <span class="inline-flex size-4 items-center justify-center rounded-full bg-[var(--accent-gold)]/20 text-[9px] font-bold text-[var(--accent-gold)]">{{ substr($currentCurrency, 0, 1) }}</span>
                     <span>{{ $currentCurrency }}</span>
                     <svg class="size-3 transition-transform duration-200" :class="{ 'rotate-180': currencyOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -201,7 +201,7 @@
                 </a>
                 @if (\Illuminate\Support\Facades\Route::has('contact.create'))
                     <a href="{{ route('contact.create') }}" class="btn-primary hidden !h-9 !py-1.5 md:inline-flex text-xs font-bold shadow-[var(--glow-gold)]">
-                        <span>تخطيط رحلة خاصة</span>
+                        <span>{{ __('hardcoded_home.header.plan_private_trip') }}</span>
                         <span class="flip-icon" aria-hidden="true">&rarr;</span>
                     </a>
                 @elseif (\Illuminate\Support\Facades\Route::has('register'))
@@ -280,7 +280,7 @@
                     </a>
                     @if (\Illuminate\Support\Facades\Route::has('contact.create'))
                         <a href="{{ route('contact.create') }}" class="btn-primary flex-1 text-center">
-                            تخطيط رحلة خاصة
+                            {{ __('hardcoded_home.header.plan_private_trip') }}
                         </a>
                     @elseif (\Illuminate\Support\Facades\Route::has('register'))
                         <a href="{{ route('register') }}" class="btn-primary flex-1 text-center">

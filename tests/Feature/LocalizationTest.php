@@ -57,6 +57,24 @@ final class LocalizationTest extends TestCase
             ->assertSee('dir="rtl"', false);
     }
 
+    public function test_english_pages_do_not_render_hardcoded_arabic_copy(): void
+    {
+        $paths = [
+            '/', '/contact', '/booking', '/flights', '/hotels', '/faq',
+            '/packages', '/destinations', '/services', '/offers', '/track', '/legal/terms',
+        ];
+
+        foreach ($paths as $path) {
+            $html = $this->get('/en'.$path)->assertOk()->getContent();
+
+            $this->assertSame(
+                0,
+                preg_match('/[\x{0600}-\x{06FF}]/u', $html),
+                "Arabic copy leaked into the English version of {$path}."
+            );
+        }
+    }
+
     public function test_external_referer_cannot_control_the_redirect(): void
     {
         $this->from('https://evil.example/ar')

@@ -15,7 +15,7 @@ final class HotelController extends Controller
     {
         $featuredHotels = \App\Models\HotelProfile::query()
             ->where('status', 'published')
-            ->with(['city.country', 'coverMedia', 'translations'])
+            ->with(['city.country', 'country', 'coverMedia', 'translations', 'currency', 'offer'])
             ->orderBy('sort_order')
             ->take(8)
             ->get();

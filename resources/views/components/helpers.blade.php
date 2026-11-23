@@ -117,6 +117,67 @@
         }
     }
 
+    if (! function_exists('madar_destination_media_position')) {
+        /**
+         * Keep the interesting part of a destination photograph inside a
+         * full-bleed card at every aspect ratio. Values are consumed as a CSS
+         * custom property by .featured-destination-card__image.
+         */
+        function madar_destination_media_position($media = null, string $slug = '', string $fallback = 'center'): string
+        {
+            $key = '';
+
+            if (is_string($media)) {
+                $key = $media;
+            } elseif (is_object($media) || is_array($media)) {
+                $path = (string) (data_get($media, 'path') ?? '');
+                if ($path !== '' && function_exists('madar_image_key_from_path')) {
+                    $key = (string) (madar_image_key_from_path($path) ?? '');
+                }
+                if ($key === '' && $path !== '') {
+                    $key = basename($path);
+                }
+            }
+
+            $byImage = [
+                'destination-sanaa' => 'center 38%',
+                'destination-zanzibar' => 'center 55%',
+                'destination-maldives' => 'center 52%',
+                'destination-santorini' => 'center 45%',
+                'destination-oman-desert' => 'center 50%',
+                'destination-dubai' => 'center 45%',
+                'destination-dubai-marina' => 'center 45%',
+                'destination-riyadh' => 'center 45%',
+                'destination-cairo' => 'center 42%',
+                'destination-istanbul' => 'center 45%',
+                'destination-cinque-terre' => 'center 48%',
+            ];
+
+            foreach ($byImage as $needle => $position) {
+                if ($key !== '' && str_contains($key, $needle)) {
+                    return $position;
+                }
+            }
+
+            $bySlug = [
+                'sanaa-old-city' => 'center 38%',
+                'aden-coast' => 'center 55%',
+                'jeddah' => 'center 50%',
+                'makkah' => 'center 45%',
+                'dubai' => 'center 45%',
+                'abu-dhabi' => 'center 45%',
+                'istanbul' => 'center 45%',
+                'cairo' => 'center 42%',
+                'petra' => 'center 48%',
+                'bali' => 'center 52%',
+                'bangkok' => 'center 48%',
+                'paris' => 'center 45%',
+            ];
+
+            return $bySlug[$slug] ?? $fallback;
+        }
+    }
+
     if (! function_exists('madar_pill_class')) {
         function madar_pill_class($status): string
         {

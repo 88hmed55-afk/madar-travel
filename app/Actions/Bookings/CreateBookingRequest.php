@@ -21,23 +21,38 @@ final class CreateBookingRequest
             return DB::transaction(function () use ($data, $key) {
                 $email = $data['email'] ?? null;
                 $phone = $data['phone'] ?? null;
+                $authUserId = auth()->id();
 
                 $customer = null;
-                if ($email) {
+                if ($authUserId) {
+                    $customer = Customer::where('user_id', $authUserId)->first();
+                }
+
+                if (! $customer && $email) {
                     $customer = Customer::where('email', $email)->first();
-                } elseif ($phone) {
+                }
+
+                if (! $customer && $phone) {
                     $customer = Customer::where('phone', $phone)->first();
                 }
 
-                $customer ??= Customer::create([
-                    'customer_no' => madar_unique_reference('customers', 'customer_no', 'CUS', 9),
-                    'name' => $data['contact_name'],
-                    'email' => $email,
-                    'phone' => $phone,
-                    'preferred_locale' => $data['locale'] ?? app()->getLocale(),
-                    'branch_id' => madar_current_branch_id(),
-                    'consents' => ['privacy' => (bool) ($data['consent'] ?? false)],
-                ]);
+                if ($customer) {
+                    if ($authUserId && ! $customer->user_id) {
+                        $customer->user_id = $authUserId;
+                        $customer->save();
+                    }
+                } else {
+                    $customer = Customer::create([
+                        'user_id' => $authUserId,
+                        'customer_no' => madar_unique_reference('customers', 'customer_no', 'CUS', 9),
+                        'name' => $data['contact_name'],
+                        'email' => $email,
+                        'phone' => $phone,
+                        'preferred_locale' => $data['locale'] ?? app()->getLocale(),
+                        'branch_id' => madar_current_branch_id() ?? \App\Models\Branch::first()?->id ?? 1,
+                        'consents' => ['privacy' => (bool) ($data['consent'] ?? false)],
+                    ]);
+                }
 
                 $branchId = madar_current_branch_id() ?? \App\Models\Branch::first()?->id ?? 1;
 

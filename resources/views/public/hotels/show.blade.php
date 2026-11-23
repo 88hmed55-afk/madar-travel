@@ -171,11 +171,11 @@
             </div>
 
             {{-- Sticky Reservation Sidebar --}}
-            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+            <aside class="lg:col-span-4 lg:sticky sticky-below-header">
                 <div class="frame frame-shadow border border-sand bg-surface p-6 sm:p-8" style="border-radius: var(--radius-card)">
                     <p class="type-meta !text-brass">{{ __('messages.common.total') }}</p>
                     <div class="mt-3 flex items-baseline gap-2">
-                        <span class="type-display text-primary">{{ madar_money($offer->total_price, $currencyCode) }}</span>
+                        <span class="type-display text-primary">{{ madar_display_money($offer->total_price, $currencyCode) }}</span>
                     </div>
                     <p class="help-text mt-3">{{ __('messages.flights.offer.recheck') }}</p>
 

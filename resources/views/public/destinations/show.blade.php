@@ -50,7 +50,7 @@
                 @endif
             </div>
 
-            <h1 class="mt-4 max-w-4xl font-display text-3xl font-black text-white sm:text-5xl lg:text-6xl tracking-tight">
+            <h1 class="mt-4 max-w-4xl font-display text-3xl font-bold text-white sm:text-5xl lg:text-6xl">
                 {{ $title }}
             </h1>
 
@@ -116,7 +116,7 @@
                     <section class="card p-7 sm:p-10 border border-border-card bg-surface shadow-sm">
                         <div class="flex items-center gap-3 mb-6">
                             <span class="size-2 rounded-full bg-accent"></span>
-                            <h2 class="font-display text-2xl font-black text-heading">{{ __('messages.common.overview') }}</h2>
+                            <h2 class="font-display text-2xl font-bold text-heading">{{ __('messages.common.overview') }}</h2>
                         </div>
                         <div class="prose max-w-none text-body leading-relaxed whitespace-pre-line text-sm sm:text-base">
                             {{ $body }}
@@ -145,7 +145,7 @@
                 {{-- Curated Packages in this Destination --}}
                 <section id="packages-section" class="space-y-6">
                     <div class="flex items-center justify-between">
-                        <h2 class="font-display text-2xl font-black text-heading">{{ __('messages.destinations.related') }}</h2>
+                        <h2 class="font-display text-2xl font-bold text-heading">{{ __('messages.destinations.related') }}</h2>
                         <span class="text-xs font-bold text-accent">{{ __('messages.destinations.show.curated') }}</span>
                     </div>
 
@@ -163,7 +163,7 @@
                 {{-- Destination FAQs --}}
                 @if (count($faqItems))
                     <section class="space-y-6">
-                        <h2 class="font-display text-2xl font-black text-heading">{{ __('messages.common.faq') }}</h2>
+                        <h2 class="font-display text-2xl font-bold text-heading">{{ __('messages.common.faq') }}</h2>
                         <x-accordion :items="$faqItems" />
                     </section>
                 @endif
@@ -172,7 +172,7 @@
             {{-- Sticky Concierge Sidebar --}}
             <aside class="space-y-6">
                 {{-- Quick Inquiry Box --}}
-                <div class="card p-6 border border-border-card bg-surface shadow-md sticky top-24">
+                <div class="card p-6 border border-border-card bg-surface shadow-md sticky sticky-below-header">
                     <div class="flex items-center gap-3 pb-4 border-b border-border-subtle">
                         <span class="inline-flex size-10 items-center justify-center rounded-full bg-accent/15 text-accent font-bold">
                             ✦

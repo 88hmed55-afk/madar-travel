@@ -32,4 +32,15 @@ return [
 
     // Business values remain editable in the database; these are only UI-safe defaults.
     'deposit_percent_default' => (float) env('MADAR_DEPOSIT_PERCENT', 30),
+
+    // ── Security ──────────────────────────────────────────────────────────────
+    // Set FORCE_HTTPS=true in production .env to redirect all HTTP → HTTPS
+    // and emit HSTS headers. Must be false in local dev (artisan serve is HTTP).
+    'force_https' => (bool) env('FORCE_HTTPS', false),
+
+    // ── CDN / Asset delivery ─────────────────────────────────────────────────
+    // Set ASSET_URL to your CDN base URL in production (e.g. https://cdn.example.com).
+    // Laravel's asset() / mix() / Vite helpers respect this automatically.
+    // Leave empty locally — assets are served by artisan serve.
+    'cdn_url' => env('ASSET_URL', ''),
 ];

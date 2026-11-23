@@ -60,7 +60,7 @@
                 <div class="flex flex-wrap items-center gap-4">
                     <div>
                         <p class="text-xs text-muted">{{ __('messages.common.total') }}</p>
-                        <p class="text-lg font-bold text-heading">{{ madar_money($offer->price, data_get($offer, 'currency.code', config('madar.base_currency', 'YER'))) }}</p>
+                        <p class="text-lg font-bold text-heading">{{ madar_display_money($offer->price, data_get($offer, 'currency.code', config('madar.base_currency', 'YER'))) }}</p>
                     </div>
                     <x-status-pill :status="$offer->status ?? 'quoted'" />
                     <a class="btn-primary" href="{{ route('flight-offers.show', $offer) }}">{{ __('messages.common.view_details') }}</a>

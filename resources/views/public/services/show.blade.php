@@ -118,12 +118,12 @@
                 @endif
             </article>
 
-            <aside class="h-fit space-y-4 lg:sticky lg:top-6">
+            <aside class="h-fit space-y-4 lg:sticky sticky-below-header">
                 <div class="card-pad">
                     <p class="text-xs text-muted">{{ __('messages.services.fee_from') }}</p>
                     <p class="mt-1 text-2xl font-bold text-primary">
                         @if ($service->default_fee !== null)
-                            {{ madar_money($service->default_fee, data_get($service, 'currency.code')) }}
+                            {{ madar_display_money($service->default_fee, data_get($service, 'currency.code')) }}
                         @else
                             {{ __('messages.common.price_on_request') }}
                         @endif

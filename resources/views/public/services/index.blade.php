@@ -50,11 +50,11 @@
                         <section aria-labelledby="service-type-{{ $type->id }}">
                             <div class="flex items-center gap-3 mb-6">
                                 <span class="size-2 rounded-full bg-brass"></span>
-                                <h2 id="service-type-{{ $type->id }}" class="font-display text-2xl font-black text-heading">{{ madar_field($type, 'name') }}</h2>
+                                <h2 id="service-type-{{ $type->id }}" class="font-display text-2xl font-bold text-heading">{{ madar_field($type, 'name') }}</h2>
                             </div>
                             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                                 @foreach ($typeServices as $service)
-                                    <article class="card flex h-full flex-col justify-between p-6 sm:p-7 border border-border-card bg-surface shadow-sm hover:border-brass hover:-translate-y-1 transition-all duration-300">
+                                    <article class="card editorial-stack h-full p-6 sm:p-7 border border-border-card bg-surface shadow-sm hover:border-brass hover:-translate-y-1 transition-all duration-300">
                                         <div>
                                             <span class="inline-flex size-10 items-center justify-center rounded-xl bg-brass/15 text-brass font-bold mb-4">
                                                 ✦
@@ -66,12 +66,12 @@
                                             @endif
                                         </div>
 
-                                        <div class="mt-6 pt-4 border-t border-border-subtle flex items-end justify-between gap-3">
+                                        <div class="pt-4 border-t border-border-subtle flex items-end justify-between gap-3">
                                             <div>
                                                 <p class="text-[11px] text-muted">{{ __('messages.services.fee_from') }}</p>
                                                 <p class="font-display text-base font-bold text-heading mt-0.5">
                                                     @if ($service->default_fee !== null)
-                                                        {{ madar_money($service->default_fee, data_get($service, 'currency.code')) }}
+                                                        {{ madar_display_money($service->default_fee, data_get($service, 'currency.code')) }}
                                                     @else
                                                         {{ __('messages.common.price_on_request') }}
                                                     @endif

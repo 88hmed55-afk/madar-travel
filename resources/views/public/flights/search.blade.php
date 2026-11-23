@@ -55,32 +55,32 @@
                 </div>
 
                 {{-- Grand Editorial Headline --}}
-                <h1 id="flights-hero-title" class="type-display mt-5 !text-white leading-[1.08] tracking-tight">
+                <h1 id="flights-hero-title" class="hero-title mt-5">
                     {{ __('messages.editorial.flights.title') }}
                 </h1>
 
                 {{-- Persuasive Editorial Copy --}}
-                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-                    بوابتك الاستثنائية لحجز رحلات الطيران التجاري الفاخر، مقصورات الدرجة الأولى ورجال الأعمال، وتأجير الطائرات الخاصة (Private Jets). تنسيق مسارات ذكي يربطك بأكثر من 150 وجهة حول العالم مع أولوية الأمتعة واستقبال صالات كبار الشخصيات.
+                <p class="hero-subtitle max-w-2xl text-white/85">
+                    {{ __('hardcoded_search.flights.hero_copy') }}
                 </p>
 
                 {{-- Aviation Reassurance Privileges Tags --}}
                 <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-white/80">
                     <span class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-md border border-white/15">
                         <span class="text-accent">✦</span>
-                        <span>أفضل مسارات الطيران المباشرة</span>
+                        <span>{{ __('hardcoded_search.flights.privilege.direct_routes') }}</span>
                     </span>
                     <span class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-md border border-white/15">
                         <span class="text-accent">✦</span>
-                        <span>دخول صالات كبار الشخصيات (VIP)</span>
+                        <span>{{ __('hardcoded_search.flights.privilege.lounge_access') }}</span>
                     </span>
                     <span class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-md border border-white/15">
                         <span class="text-accent">✦</span>
-                        <span>أوزان أمتعة إضافية معتمدة</span>
+                        <span>{{ __('hardcoded_search.flights.privilege.extra_baggage') }}</span>
                     </span>
                     <span class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-md border border-white/15">
                         <span class="text-accent">✦</span>
-                        <span>مستشار طيران شخصي 24/7</span>
+                        <span>{{ __('hardcoded_search.flights.privilege.personal_advisor') }}</span>
                     </span>
                 </div>
             </div>
@@ -121,19 +121,19 @@
                             x-on:click="tripType = 'return'"
                             class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer"
                             :class="tripType === 'return' ? 'bg-accent text-white shadow-sm' : 'text-muted hover:text-heading'">
-                        <span>ذهاب وعودة</span>
+                        <span>{{ __('hardcoded_search.flights.trip_type.return') }}</span>
                     </button>
                     <button type="button"
                             x-on:click="tripType = 'one_way'"
                             class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer"
                             :class="tripType === 'one_way' ? 'bg-accent text-white shadow-sm' : 'text-muted hover:text-heading'">
-                        <span>اتجاه واحد</span>
+                        <span>{{ __('hardcoded_search.flights.trip_type.one_way') }}</span>
                     </button>
                     <button type="button"
                             x-on:click="tripType = 'multi_city'"
                             class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer"
                             :class="tripType === 'multi_city' ? 'bg-accent text-white shadow-sm' : 'text-muted hover:text-heading'">
-                        <span>وجهات متعددة</span>
+                        <span>{{ __('hardcoded_search.flights.trip_type.multi_city') }}</span>
                     </button>
                 </div>
             </div>
@@ -145,17 +145,17 @@
 
                 {{-- Cabin Class Bar --}}
                 <div class="mb-5 flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-bold text-muted ps-1">درجة السفر:</span>
+                    <span class="text-xs font-bold text-muted ps-1">{{ __('hardcoded_search.flights.cabin.label') }}</span>
                     @foreach ([
-                        'economy' => 'السياحية (Economy)',
-                        'premium_economy' => 'السياحية الممتازة (Premium)',
-                        'business' => 'درجة رجال الأعمال (Business)',
-                        'first' => 'الدرجة الأولى (First Class)'
+                        'economy' => __('hardcoded_search.flights.cabin.economy'),
+                        'premium_economy' => __('hardcoded_search.flights.cabin.premium_economy'),
+                        'business' => __('hardcoded_search.flights.cabin.business'),
+                        'first' => __('hardcoded_search.flights.cabin.first')
                     ] as $cabinKey => $cabinLabel)
                         <label class="cursor-pointer">
                             <input type="radio" name="cabin" value="{{ $cabinKey }}" x-model="cabin" class="sr-only">
                             <span class="inline-block rounded-lg px-3 py-1 text-xs font-bold transition-all border"
-                                  :class="cabin === '{{ $cabinKey }}' ? 'border-accent bg-accent/15 text-accent font-black shadow-sm' : 'border-border-subtle bg-surface text-muted hover:text-heading'">
+                                  :class="cabin === '{{ $cabinKey }}' ? 'border-accent bg-accent/15 text-accent font-bold shadow-sm' : 'border-border-subtle bg-surface text-muted hover:text-heading'">
                                 {{ $cabinLabel }}
                             </span>
                         </label>
@@ -168,11 +168,11 @@
                     <div class="lg:col-span-3">
                         <label class="control-label text-xs font-bold text-heading flex items-center gap-1.5" for="flight-origin">
                             <svg class="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-                            <span>{{ __('messages.search.origin') }} (المغادرة)</span>
+                            <span>{{ __('messages.search.origin') }} ({{ __('hardcoded_search.flights.origin_hint') }})</span>
                         </label>
                         <select id="flight-origin" name="origin" x-model="origin" class="input mt-1.5 h-12 text-sm font-semibold" required>
                             @foreach ($airportsList as $code => $info)
-                                <option value="{{ $code }}">{{ $info['city'] }} — {{ $code }} ({{ $info['country'] }})</option>
+                                <option value="{{ $code }}">{{ madar_field($info, 'city') }} — {{ $code }} ({{ madar_field($info, 'country') }})</option>
                             @endforeach
                         </select>
                         @error('origin')<p class="field-error" role="alert">{{ $message }}</p>@enderror
@@ -183,8 +183,8 @@
                         <button type="button"
                                 x-on:click="swapAirports()"
                                 class="flex size-10 items-center justify-center rounded-xl border border-border-card bg-surface hover:border-accent hover:text-accent shadow-sm transition-transform active:scale-95 cursor-pointer"
-                                title="تبديل محطتي المغادرة والوصول"
-                                aria-label="تبديل محطتي المغادرة والوصول">
+                                title="{{ __('hardcoded_search.flights.swap_airports') }}"
+                                aria-label="{{ __('hardcoded_search.flights.swap_airports') }}">
                             <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
                         </button>
                     </div>
@@ -193,11 +193,11 @@
                     <div class="lg:col-span-3">
                         <label class="control-label text-xs font-bold text-heading flex items-center gap-1.5" for="flight-destination">
                             <svg class="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-                            <span>{{ __('messages.common.destination') }} (الوصول)</span>
+                            <span>{{ __('messages.common.destination') }} ({{ __('hardcoded_search.flights.destination_hint') }})</span>
                         </label>
                         <select id="flight-destination" name="destination" x-model="destination" class="input mt-1.5 h-12 text-sm font-semibold" required>
                             @foreach ($airportsList as $code => $info)
-                                <option value="{{ $code }}">{{ $info['city'] }} — {{ $code }} ({{ $info['country'] }})</option>
+                                <option value="{{ $code }}">{{ madar_field($info, 'city') }} — {{ $code }} ({{ madar_field($info, 'country') }})</option>
                             @endforeach
                         </select>
                         @error('destination')<p class="field-error" role="alert">{{ $message }}</p>@enderror
@@ -227,13 +227,13 @@
                 {{-- Passengers Counter Cluster --}}
                 <div class="mt-5 pt-5 border-t border-border-subtle grid gap-4 sm:grid-cols-3 lg:grid-cols-6 items-center">
                     <div class="sm:col-span-3 lg:col-span-2">
-                        <p class="text-xs font-bold text-heading">المسافرون والركاب:</p>
-                        <p class="text-[11px] text-muted">تحديد التوزيع العمري للمسافرين</p>
+                        <p class="text-xs font-bold text-heading">{{ __('hardcoded_search.flights.passengers.title') }}</p>
+                        <p class="text-[11px] text-muted">{{ __('hardcoded_search.flights.passengers.subtitle') }}</p>
                     </div>
 
                     <div>
                         <label class="control-label text-[11px] font-bold text-heading" for="adults">
-                            <span>{{ __('messages.common.adults') }} (+12 سنة)</span>
+                            <span>{{ __('hardcoded_search.flights.ages', ['age' => '12']) }}</span>
                         </label>
                         <input id="adults" name="adults" type="number" min="1" max="9" value="{{ $old('adults', 1) }}" class="input mt-1 h-11 text-center text-sm font-bold" required>
                         @error('adults')<p class="field-error" role="alert">{{ $message }}</p>@enderror
@@ -241,7 +241,7 @@
 
                     <div>
                         <label class="control-label text-[11px] font-bold text-heading" for="children">
-                            <span>{{ __('messages.common.children') }} (2-11 سنة)</span>
+                            <span>{{ __('hardcoded_search.flights.children_ages', ['from' => '2', 'to' => '11']) }}</span>
                         </label>
                         <input id="children" name="children" type="number" min="0" max="9" value="{{ $old('children', 0) }}" class="input mt-1 h-11 text-center text-sm font-bold">
                         @error('children')<p class="field-error" role="alert">{{ $message }}</p>@enderror
@@ -249,7 +249,7 @@
 
                     <div>
                         <label class="control-label text-[11px] font-bold text-heading" for="infants">
-                            <span>{{ __('messages.common.infants') }} (أقل من سنتين)</span>
+                            <span>{{ __('hardcoded_search.flights.infant_ages') }}</span>
                         </label>
                         <input id="infants" name="infants" type="number" min="0" max="9" value="{{ $old('infants', 0) }}" class="input mt-1 h-11 text-center text-sm font-bold">
                         @error('infants')<p class="field-error" role="alert">{{ $message }}</p>@enderror
@@ -260,14 +260,14 @@
                 <div class="mt-8 pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="flex flex-wrap items-center gap-3">
                         <button type="submit" class="btn-primary h-12 px-8 text-sm font-bold shadow-lg shadow-accent/25 hover:shadow-accent/40">
-                            <span>البحث في مصفوفة الرحلات</span>
+                            <span>{{ __('hardcoded_search.flights.search_submit') }}</span>
                             <span class="flip-icon" aria-hidden="true">&rarr;</span>
                         </button>
 
                         @if (\Illuminate\Support\Facades\Route::has('booking.create'))
                             <a class="btn border border-border-card bg-surface-elevated px-5 h-12 inline-flex items-center text-xs font-bold text-heading hover:border-accent hover:text-accent transition-all"
                                href="{{ route('booking.create', ['service_type' => 'flight']) }}">
-                                <span>طلب طائرة خاصة (Private Charter)</span>
+                                <span>{{ __('hardcoded_search.flights.private_charter_cta') }}</span>
                             </a>
                         @endif
                     </div>
@@ -276,12 +276,12 @@
                     <div class="flex items-center gap-4 text-[11px] font-medium text-muted">
                         <span class="flex items-center gap-1">
                             <svg class="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            <span>اعتماد IATA الدولي الموثوق</span>
+                            <span>{{ __('hardcoded_search.flights.badge.iata') }}</span>
                         </span>
                         <span class="hidden sm:inline text-border-subtle">|</span>
                         <span class="flex items-center gap-1">
                             <svg class="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-                            <span>إصدار تذاكر إلكترونية فورية</span>
+                            <span>{{ __('hardcoded_search.flights.badge.e_ticket') }}</span>
                         </span>
                     </div>
                 </div>
@@ -299,15 +299,15 @@
                     <div>
                         <span class="section-index">01 · FLIGHT SCHEDULES</span>
                         <h2 id="curated-flights-title" class="type-section mt-2 text-heading">
-                            مصفوفة الرحلات الجوية النخبوية
+                            {{ __('hardcoded_search.flights.curated.title') }}
                         </h2>
                         <p class="section-lede mt-2 text-muted max-w-2xl">
-                            مسارات مجدولة ومباشرة عبر أرقى خطوط الطيران المعتمدة، مع أسعار تنافسية ومقاعد مميزة تم حجزها مسبقاً لعملاء مدار.
+                            {{ __('hardcoded_search.flights.curated.lede') }}
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="rounded-full bg-accent/15 border border-accent/30 px-3 py-1 text-xs font-bold text-accent">
-                            {{ $curatedFlights->count() }} مسار جوي متاح
+                            {{ __('hardcoded_search.flights.route_count', ['count' => $curatedFlights->count()]) }}
                         </span>
                     </div>
                 </div>
@@ -317,25 +317,26 @@
                     @foreach ($curatedFlights as $flight)
                         @php
                             $seg = $flight->segments->first();
-                            $carrier = $seg?->carrier ?? 'اليمنية (Yemenia)';
+                            $carrier = $seg?->carrier ?? __('hardcoded_search.flights.default_carrier');
                             $originCode = $seg?->origin ?? 'SAH';
                             $destCode = $seg?->destination ?? 'JED';
                             $flightNo = $seg?->flight_no ?? 'IY-640';
                             $cabinClass = $seg?->cabin ?? 'economy';
                             $cabinLabel = match($cabinClass) {
-                                'business' => 'درجة رجال الأعمال',
-                                'first' => 'الدرجة الأولى',
-                                'premium_economy' => 'السياحية الممتازة',
-                                default => 'الدرجة السياحية',
+                                'business' => __('hardcoded_search.flights.cabin_short.business'),
+                                'first' => __('hardcoded_search.flights.cabin_short.first'),
+                                'premium_economy' => __('hardcoded_search.flights.cabin_short.premium_economy'),
+                                default => __('hardcoded_search.flights.cabin_short.economy'),
                             };
-                            $currencyCode = data_get($flight, 'currency.code', 'USD');
-                            $priceAmount = $flight->price ?? 120;
+                            $convertedPrice = madar_convert_for_display($flight->price ?? 120, data_get($flight, 'currency.code', 'USD'));
+                            $currencyCode = $convertedPrice['currency'];
+                            $priceAmount = $convertedPrice['amount'];
                         @endphp
-                        <article class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border-card bg-surface p-5 shadow-sm transition-all duration-300 hover:border-accent hover:shadow-xl hover:-translate-y-1">
+                        <article class="group editorial-stack overflow-hidden rounded-2xl border border-border-card bg-surface p-5 shadow-sm transition-all duration-300 hover:border-accent hover:shadow-xl hover:-translate-y-1">
                             {{-- Flight Header: Carrier & Flight No --}}
                             <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="flex size-8 items-center justify-center rounded-lg bg-accent/15 text-accent font-mono text-xs font-black">
+                                    <span class="flex size-8 items-center justify-center rounded-lg bg-accent/15 text-accent font-mono text-xs font-bold">
                                         ✈
                                     </span>
                                     <div>
@@ -351,14 +352,14 @@
                             {{-- Route Visualizer --}}
                             <div class="my-5 flex items-center justify-between gap-4">
                                 <div class="text-center">
-                                    <span class="font-mono text-2xl font-black text-heading block">{{ $originCode }}</span>
+                                    <span class="font-mono text-2xl font-bold text-heading block">{{ $originCode }}</span>
                                     <span class="text-[11px] text-muted block mt-0.5">
-                                        {{ $airportsList[$originCode]['city'] ?? $originCode }}
+                                        {{ madar_field($airportsList[$originCode] ?? [], 'city', app()->getLocale(), $originCode) }}
                                     </span>
                                 </div>
 
                                 <div class="flex flex-1 flex-col items-center">
-                                    <span class="text-[10px] font-mono text-accent font-semibold">مباشر ✦ Direct</span>
+                                    <span class="text-[10px] font-mono text-accent font-semibold">{{ __('hardcoded_search.flights.direct_badge') }}</span>
                                     <div class="relative w-full my-1.5 flex items-center">
                                         <div class="h-0.5 w-full bg-border-card"></div>
                                         <svg class="size-4 text-accent absolute inset-x-0 mx-auto transform -rotate-45" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
@@ -367,9 +368,9 @@
                                 </div>
 
                                 <div class="text-center">
-                                    <span class="font-mono text-2xl font-black text-heading block">{{ $destCode }}</span>
+                                    <span class="font-mono text-2xl font-bold text-heading block">{{ $destCode }}</span>
                                     <span class="text-[11px] text-muted block mt-0.5">
-                                        {{ $airportsList[$destCode]['city'] ?? $destCode }}
+                                        {{ madar_field($airportsList[$destCode] ?? [], 'city', app()->getLocale(), $destCode) }}
                                     </span>
                                 </div>
                             </div>
@@ -378,26 +379,26 @@
                             <div class="flex flex-wrap items-center gap-2 text-[10px] text-muted pb-4 border-b border-border-subtle">
                                 <span class="flex items-center gap-1">
                                     <span>🧳</span>
-                                    <span>أمتعة 30 كجم</span>
+                                    <span>{{ __('hardcoded_search.flights.feature.baggage') }}</span>
                                 </span>
                                 <span>·</span>
                                 <span class="flex items-center gap-1">
                                     <span>🍽️</span>
-                                    <span>وجبة ساخنة مشمولة</span>
+                                    <span>{{ __('hardcoded_search.flights.feature.meal') }}</span>
                                 </span>
                                 <span>·</span>
                                 <span class="flex items-center gap-1">
                                     <span>⚡</span>
-                                    <span>تأكيد فوري</span>
+                                    <span>{{ __('hardcoded_search.flights.feature.instant') }}</span>
                                 </span>
                             </div>
 
                             {{-- Price & CTA --}}
                             <div class="mt-4 flex items-center justify-between">
                                 <div>
-                                    <span class="text-[10px] text-muted block">السعر الإجمالي للشخص</span>
-                                    <span class="font-mono text-lg font-black text-heading">
-                                        ${{ number_format((float) $priceAmount, 0) }}
+                                    <span class="text-[10px] text-muted block">{{ __('hardcoded_search.flights.price_per_person') }}</span>
+                                    <span class="font-mono text-lg font-bold text-heading">
+                                        {{ madar_display_money($priceAmount, $currencyCode) }}
                                         <span class="text-xs font-sans font-normal text-muted">{{ $currencyCode }}</span>
                                     </span>
                                 </div>
@@ -405,7 +406,7 @@
                                 @if (\Illuminate\Support\Facades\Route::has('flight-offers.show'))
                                     <a href="{{ route('flight-offers.show', $flight) }}"
                                        class="btn-primary !py-2 !px-4 text-xs font-bold">
-                                        <span>تفاصيل وحجز</span>
+                                        <span>{{ __('hardcoded_search.flights.details_cta') }}</span>
                                         <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                     </a>
                                 @endif
@@ -430,10 +431,10 @@
             <div class="max-w-2xl">
                 <span class="section-index !text-accent">02 · PRIVATE AVIATION SPECTRUM</span>
                 <h2 id="aviation-pillars-title" class="type-section mt-2 !text-white">
-                    خدمات الطيران الاستثنائية مع مدار
+                    {{ __('hardcoded_search.flights.pillars.title') }}
                 </h2>
                 <p class="section-lede mt-2 !text-white/75">
-                    سواء كنت تسافر في رحلة عمل عاجلة، إجازة عائلية نادرة، أو ترغب في استئجار طائرة خاصة؛ نوفر لك حلول طيران تلغي عناء السفر وتمنحك أعلى معايير الرفاهية في السماء.
+                    {{ __('hardcoded_search.flights.pillars.lede') }}
                 </p>
             </div>
 
@@ -443,12 +444,12 @@
                     <div class="inline-flex size-12 items-center justify-center rounded-xl bg-accent/20 text-accent font-mono text-xl font-bold">
                         ✈️
                     </div>
-                    <h3 class="font-display text-lg font-bold text-white mt-4">الطيران التجاري النخبوي</h3>
+                    <h3 class="font-display text-lg font-bold text-white mt-4">{{ __('hardcoded_search.flights.pillar.commercial.title') }}</h3>
                     <p class="mt-2 text-xs leading-relaxed text-white/70">
-                        حجوزات الدرجة الأولى ورجال الأعمال على أكثر من 50 شركة طيران عالمية، بمقاعد منبسطة 180°، خصوصية كاملة، ووجبات ذواقة بإشراف طهاة عالميين.
+                        {{ __('hardcoded_search.flights.pillar.commercial.copy') }}
                     </p>
                     <div class="mt-4 text-[11px] font-bold text-accent">
-                        ✦ أولوية صعود واستقبال VIP
+                        {{ __('hardcoded_search.flights.pillar.commercial.highlight') }}
                     </div>
                 </div>
 
@@ -457,12 +458,12 @@
                     <div class="inline-flex size-12 items-center justify-center rounded-xl bg-accent/20 text-accent font-mono text-xl font-bold">
                         🛩️
                     </div>
-                    <h3 class="font-display text-lg font-bold text-white mt-4">تأجير الطائرات الخاصة</h3>
+                    <h3 class="font-display text-lg font-bold text-white mt-4">{{ __('hardcoded_search.flights.pillar.charter.title') }}</h3>
                     <p class="mt-2 text-xs leading-relaxed text-white/70">
-                        خدمات تشارتر (Private Jet Charters) لرجال الأعمال والشخصيات المهمة والعائلات؛ انطلاق مرن في أي وقت بدون انتظار في المطارات التجارية.
+                        {{ __('hardcoded_search.flights.pillar.charter.copy') }}
                     </p>
                     <div class="mt-4 text-[11px] font-bold text-accent">
-                        ✦ طائرات نفاثة حديثة ومجهزة
+                        {{ __('hardcoded_search.flights.pillar.charter.highlight') }}
                     </div>
                 </div>
 
@@ -471,12 +472,12 @@
                     <div class="inline-flex size-12 items-center justify-center rounded-xl bg-accent/20 text-accent font-mono text-xl font-bold">
                         🛂
                     </div>
-                    <h3 class="font-display text-lg font-bold text-white mt-4">مرافقة المطار السريعة</h3>
+                    <h3 class="font-display text-lg font-bold text-white mt-4">{{ __('hardcoded_search.flights.pillar.fast_track.title') }}</h3>
                     <p class="mt-2 text-xs leading-relaxed text-white/70">
-                        خدمة (Meet & Assist Fast-Track) لعبور بوابات الجوازات والتفتيش دون وقوف في الطوابير، مع نقل خاص بسيارات ليموزين بين الصالات والطائرة.
+                        {{ __('hardcoded_search.flights.pillar.fast_track.copy') }}
                     </p>
                     <div class="mt-4 text-[11px] font-bold text-accent">
-                        ✦ مرافقة شخصية حتى بوابة الطائرة
+                        {{ __('hardcoded_search.flights.pillar.fast_track.highlight') }}
                     </div>
                 </div>
 
@@ -485,12 +486,12 @@
                     <div class="inline-flex size-12 items-center justify-center rounded-xl bg-accent/20 text-accent font-mono text-xl font-bold">
                         🌐
                     </div>
-                    <h3 class="font-display text-lg font-bold text-white mt-4">هندسة المسارات المعقدة</h3>
+                    <h3 class="font-display text-lg font-bold text-white mt-4">{{ __('hardcoded_search.flights.pillar.multi_city.title') }}</h3>
                     <p class="mt-2 text-xs leading-relaxed text-white/70">
-                        تصميم مسارات سفر متعددة المحطات (Multi-City) تتضمن توقفات سياحية مدروسة وتنسيق الترانزيت بدقة لتوفير الوقت والمال بأعلى راحة ممكنة.
+                        {{ __('hardcoded_search.flights.pillar.multi_city.copy') }}
                     </p>
                     <div class="mt-4 text-[11px] font-bold text-accent">
-                        ✦ ربط دولي مرن ومضمون
+                        {{ __('hardcoded_search.flights.pillar.multi_city.highlight') }}
                     </div>
                 </div>
             </div>
@@ -505,10 +506,10 @@
             <div class="text-center max-w-2xl mx-auto">
                 <span class="section-index">03 · AIR TRAVEL PRIVILEGES</span>
                 <h2 id="aviation-privileges-title" class="type-section mt-2 text-heading">
-                    امتيازات السفر الجوي مع مدار
+                    {{ __('hardcoded_search.flights.privileges.title') }}
                 </h2>
                 <p class="section-lede mt-2 text-muted">
-                    نحول رحلتك الجوية من مجرد وسيلة تنقل إلى تجربة استجمام وترحيب فاخرة تبدأ من لحظة مغادرتك منزلك وحتى وصولك وجهتك.
+                    {{ __('hardcoded_search.flights.privileges.lede') }}
                 </p>
             </div>
 
@@ -518,9 +519,9 @@
                     <div class="size-14 mx-auto rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-2xl text-accent">
                         🛋️
                     </div>
-                    <h3 class="font-display text-base font-bold text-heading mt-4">دخول صالات كبار الشخصيات</h3>
+                    <h3 class="font-display text-base font-bold text-heading mt-4">{{ __('hardcoded_search.flights.privilege.lounge.title') }}</h3>
                     <p class="mt-2 text-xs text-muted leading-relaxed">
-                        استرخاء تام ووجبات ذواقة وخدمات إنترنت فائقة في أكثر من 1,200 صالة مطار حول العالم قبل الصعود للطائرة.
+                        {{ __('hardcoded_search.flights.privilege.lounge.copy') }}
                     </p>
                 </div>
 
@@ -529,9 +530,9 @@
                     <div class="size-14 mx-auto rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-2xl text-accent">
                         🧳
                     </div>
-                    <h3 class="font-display text-base font-bold text-heading mt-4">أولوية مناولة الأمتعة</h3>
+                    <h3 class="font-display text-base font-bold text-heading mt-4">{{ __('hardcoded_search.flights.privilege.baggage.title') }}</h3>
                     <p class="mt-2 text-xs text-muted leading-relaxed">
-                        أوزان حقائب إضافية مع بطاقات الأولوية لضمان خروج أمتعتك أولاً فور هبوط الطائرة دون أي انتظار.
+                        {{ __('hardcoded_search.flights.privilege.baggage.copy') }}
                     </p>
                 </div>
 
@@ -540,9 +541,9 @@
                     <div class="size-14 mx-auto rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-2xl text-accent">
                         🔄
                     </div>
-                    <h3 class="font-display text-base font-bold text-heading mt-4">مرونة التعديل والإلغاء</h3>
+                    <h3 class="font-display text-base font-bold text-heading mt-4">{{ __('hardcoded_search.flights.privilege.flexibility.title') }}</h3>
                     <p class="mt-2 text-xs text-muted leading-relaxed">
-                        سياسات تذاكر مرنة تتيح لك إعادة جدولة مواعيد الرحلات بكل سلاسة ويسر عند طروء أي تغيير في خططك.
+                        {{ __('hardcoded_search.flights.privilege.flexibility.copy') }}
                     </p>
                 </div>
 
@@ -551,9 +552,9 @@
                     <div class="size-14 mx-auto rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-2xl text-accent">
                         👨‍✈️
                     </div>
-                    <h3 class="font-display text-base font-bold text-heading mt-4">مستشار طيران مخصص 24/7</h3>
+                    <h3 class="font-display text-base font-bold text-heading mt-4">{{ __('hardcoded_search.flights.privilege.advisor.title') }}</h3>
                     <p class="mt-2 text-xs text-muted leading-relaxed">
-                        فريق خبراء طيران يتابع معك حالة الرحلة، بوابات الصعود، والتأخيرات الجوية لحظة بلحظة حتى وصولك الآمن.
+                        {{ __('hardcoded_search.flights.privilege.advisor.copy') }}
                     </p>
                 </div>
             </div>
@@ -574,22 +575,22 @@
             <div class="relative z-10 max-w-2xl">
                 <span class="section-index !text-accent">04 · PRIVATE JET CHARTERS</span>
                 <h2 class="type-section mt-3 !text-white !text-2xl sm:!text-3xl">
-                    هل تحتاج إلى استئجار طائرة خاصة لرحلة عمل أو عائلية؟
+                    {{ __('hardcoded_search.flights.charter.title') }}
                 </h2>
                 <p class="mt-4 text-sm leading-relaxed text-white/80">
-                    يقدم كونسيرج مدار لخدمات الطيران الخاص أسطولاً من أحدث الطائرات النفاثة الخفيفة والمتوسطة والعابرة للقارات، مع طاقم ضيافة مخصص وخصوصية وسرية مطلقة لك ولضيوفك.
+                    {{ __('hardcoded_search.flights.charter.copy') }}
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center gap-4">
                     @if (\Illuminate\Support\Facades\Route::has('contact.create'))
                         <a href="{{ route('contact.create') }}" class="btn-primary">
-                            <span>طلب تسعير طائرة خاصة فوراً</span>
+                            <span>{{ __('hardcoded_search.flights.charter.quote_cta') }}</span>
                             <span class="flip-icon" aria-hidden="true">&rarr;</span>
                         </a>
                     @endif
                     @if (\Illuminate\Support\Facades\Route::has('booking.create'))
                         <a href="{{ route('booking.create', ['service_type' => 'flight']) }}" class="btn border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:border-accent hover:text-accent transition-all">
-                            <span>طلب حجز تذاكر جماعية</span>
+                            <span>{{ __('hardcoded_search.flights.charter.group_cta') }}</span>
                         </a>
                     @endif
                 </div>
@@ -597,10 +598,10 @@
                 <div class="mt-6 flex items-center gap-3 text-xs text-white/60">
                     <span class="flex items-center gap-1">
                         <span class="size-1.5 rounded-full bg-emerald-400"></span>
-                        <span>جاهزية الإقلاع خلال ساعتين من التأكيد</span>
+                        <span>{{ __('hardcoded_search.flights.charter.ready') }}</span>
                     </span>
                     <span>·</span>
-                    <span>تنسيق التصاريح الجوية والدبلوماسية بالكامل</span>
+                    <span>{{ __('hardcoded_search.flights.charter.permits') }}</span>
                 </div>
             </div>
         </div>

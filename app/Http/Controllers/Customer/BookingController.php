@@ -6,6 +6,7 @@ use App\Actions\Bookings\CancelBooking;
 use App\Actions\Quotes\AcceptQuote;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\BookingRequest;
 use App\Models\Quote;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -19,13 +20,33 @@ final class BookingController extends Controller
 
     public function index()
     {
+        $userId = auth()->id();
+        $user = auth()->user();
+        $customerId = $user?->customer?->id;
+
         $bookings = Booking::query()
             ->with(['currency', 'customer'])
-            ->whereHas('customer', fn ($q) => $q->where('user_id', auth()->id()))
+            ->where(function ($q) use ($userId, $customerId) {
+                $q->whereHas('customer', fn ($sq) => $sq->where('user_id', $userId));
+                if ($customerId) {
+                    $q->orWhere('customer_id', $customerId);
+                }
+            })
             ->latest()
-            ->paginate(config('madar.pagination'));
+            ->paginate(config('madar.pagination'), ['*'], 'bookings_page');
 
-        return view('customer.bookings.index', compact('bookings'));
+        $requests = BookingRequest::query()
+            ->with(['booking', 'customer'])
+            ->where(function ($q) use ($userId, $customerId) {
+                $q->whereHas('customer', fn ($sq) => $sq->where('user_id', $userId));
+                if ($customerId) {
+                    $q->orWhere('customer_id', $customerId);
+                }
+            })
+            ->latest()
+            ->paginate(config('madar.pagination'), ['*'], 'requests_page');
+
+        return view('customer.bookings.index', compact('bookings', 'requests'));
     }
 
     public function show(Booking $booking)

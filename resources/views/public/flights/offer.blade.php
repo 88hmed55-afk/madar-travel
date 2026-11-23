@@ -79,13 +79,13 @@
             </div>
 
             <aside>
-                <div class="card-pad lg:sticky lg:top-24">
+                <div class="card-pad lg:sticky sticky-below-header">
                     <p class="text-xs text-muted">{{ __('messages.common.subtotal') }}</p>
-                    <p class="text-2xl font-bold text-heading">{{ madar_money($offer->price, $currencyCode) }}</p>
+                    <p class="text-2xl font-bold text-heading">{{ madar_display_money($offer->price, $currencyCode) }}</p>
                     <div class="divider my-4"></div>
                     <dl class="space-y-2 text-sm">
-                        <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.common.taxes') }}</dt><dd class="font-medium text-heading">{{ madar_money($offer->taxes ?? 0, $currencyCode) }}</dd></div>
-                        <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.common.total') }}</dt><dd class="font-semibold text-heading">{{ madar_money(($offer->price ?? 0) + ($offer->taxes ?? 0), $currencyCode) }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.common.taxes') }}</dt><dd class="font-medium text-heading">{{ madar_display_money($offer->taxes ?? 0, $currencyCode) }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.common.total') }}</dt><dd class="font-semibold text-heading">{{ madar_display_money(($offer->price ?? 0) + ($offer->taxes ?? 0), $currencyCode) }}</dd></div>
                         <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.flights.results.updated') }}</dt><dd class="text-heading">{{ madar_date_label($offer->queried_at, true) }}</dd></div>
                         <div class="flex justify-between gap-3"><dt class="text-muted">{{ __('messages.common.expires_at') }}</dt><dd class="text-heading">{{ madar_date_label($offer->expires_at, true) }}</dd></div>
                     </dl>

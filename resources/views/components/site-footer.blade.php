@@ -65,16 +65,16 @@
                     <div class="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                         <div class="flex items-center gap-2">
                             <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <p class="text-xs font-bold text-[var(--text-heading)]">مكتب الكونسيرج 24/7</p>
+                            <p class="text-xs font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.footer.concierge_office') }}</p>
                         </div>
                         <span class="font-mono text-[10px] text-[var(--accent-gold)] font-bold">GMT+3</span>
                     </div>
                     <div class="flex items-center gap-2 text-xs">
-                        <span class="text-emerald-500 font-bold">واتساب:</span>
+                        <span class="text-emerald-500 font-bold">{{ __('hardcoded_home.footer.whatsapp') }}</span>
                         <a href="https://wa.me/967770661902" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-[var(--text-heading)] hover:text-emerald-500" dir="ltr">+967 770 661 902</a>
                     </div>
                     <div class="flex items-center gap-2 text-xs">
-                        <span class="text-[var(--accent-gold)] font-bold">البريد:</span>
+                        <span class="text-[var(--accent-gold)] font-bold">{{ __('hardcoded_home.footer.email') }}</span>
                         <a href="mailto:88hmed55@gmail.com" class="font-mono font-semibold text-[var(--text-heading)] hover:text-[var(--accent-gold)] truncate" dir="ltr">88hmed55@gmail.com</a>
                     </div>
                 </div>
@@ -92,29 +92,29 @@
                 <div class="flex items-center gap-3 rounded-xl border border-[var(--border-card)]/60 bg-[var(--surface)]/50 p-3">
                     <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] text-sm font-bold">🏛️</span>
                     <div>
-                        <p class="text-[11px] font-bold text-[var(--text-heading)]">رخصة سياحية معتمدة</p>
-                        <p class="text-[10px] text-[var(--text-muted)]">مرخصة رسمياً رقم 4829/YEM</p>
+                        <p class="text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.footer.license_title') }}</p>
+                        <p class="text-[10px] text-[var(--text-muted)]">{{ __('hardcoded_home.footer.license_text') }}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 rounded-xl border border-[var(--border-card)]/60 bg-[var(--surface)]/50 p-3">
                     <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] text-sm font-bold">✈️</span>
                     <div>
-                        <p class="text-[11px] font-bold text-[var(--text-heading)]">وكيل معتمد IATA</p>
-                        <p class="text-[10px] text-[var(--text-muted)]">إصدار تذاكر طيران دولية مباشرة</p>
+                        <p class="text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.footer.iata_title') }}</p>
+                        <p class="text-[10px] text-[var(--text-muted)]">{{ __('hardcoded_home.footer.iata_text') }}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 rounded-xl border border-[var(--border-card)]/60 bg-[var(--surface)]/50 p-3">
                     <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] text-sm font-bold">🔒</span>
                     <div>
-                        <p class="text-[11px] font-bold text-[var(--text-heading)]">دفع مشفر 256-Bit SSL</p>
-                        <p class="text-[10px] text-[var(--text-muted)]">حماية متطورة للبيانات المالية</p>
+                        <p class="text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.footer.ssl_title') }}</p>
+                        <p class="text-[10px] text-[var(--text-muted)]">{{ __('hardcoded_home.footer.ssl_text') }}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 rounded-xl border border-[var(--border-card)]/60 bg-[var(--surface)]/50 p-3">
                     <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] text-sm font-bold">💎</span>
                     <div>
-                        <p class="text-[11px] font-bold text-[var(--text-heading)]">ضمان شفافية الأسعار</p>
-                        <p class="text-[10px] text-[var(--text-muted)]">بدون رسوم خفية أو تكاليف غير معلنة</p>
+                        <p class="text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.footer.transparency_title') }}</p>
+                        <p class="text-[10px] text-[var(--text-muted)]">{{ __('hardcoded_home.footer.transparency_text') }}</p>
                     </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@
         {{-- Accepted Payment Brands & Social Connectivity --}}
         <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5">
             <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold text-[var(--text-muted)] me-2">وسائل الدفع المعتمدة:</span>
+                <span class="text-[11px] font-bold text-[var(--text-muted)] me-2">{{ __('hardcoded_home.footer.payment_methods') }}</span>
                 <span class="rounded-md border border-[var(--border-card)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-mono font-bold text-[var(--text-heading)]">VISA</span>
                 <span class="rounded-md border border-[var(--border-card)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-mono font-bold text-[var(--text-heading)]">MasterCard</span>
                 <span class="rounded-md border border-[var(--border-card)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-mono font-bold text-[var(--text-heading)]">Al-Kuraimi</span>
@@ -134,7 +134,7 @@
             <div class="flex items-center gap-3 text-xs text-[var(--text-muted)]">
                 <span class="flex items-center gap-1.5 font-medium">
                     <span class="size-2 rounded-full bg-emerald-500"></span>
-                    <span>الكونسيرج نشط ومتاح</span>
+                    <span>{{ __('hardcoded_home.footer.concierge_active') }}</span>
                 </span>
                 <span class="text-[var(--border-subtle)]">|</span>
                 <span class="font-mono text-[11px] text-[var(--accent-gold)]">MADAR TRAVEL ATELIER v2.0</span>

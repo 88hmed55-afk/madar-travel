@@ -37,7 +37,7 @@
             </div>
         @endif
 
-        <h1 class="mt-4 font-display font-black leading-tight text-white {{ $compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl' }} tracking-tight">
+        <h1 class="mt-4 max-w-[32ch] font-display font-bold text-white {{ $compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl' }}">
             {{ $title }}
         </h1>
 

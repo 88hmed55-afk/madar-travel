@@ -96,6 +96,91 @@ if (! function_exists('madar_money')) {
     }
 }
 
+if (! function_exists('madar_currency')) {
+    /**
+     * The currency the visitor selected for display. The session value is
+     * validated against active currencies so stale or invalid values never
+     * reach the UI. Results are cached on the current request only.
+     */
+    function madar_currency(): string
+    {
+        $request = request();
+
+        if ($request instanceof \Illuminate\Http\Request && $request->attributes->has('madar_display_currency')) {
+            return (string) $request->attributes->get('madar_display_currency');
+        }
+
+        $default = strtoupper((string) config('madar.base_currency', 'YER'));
+
+        try {
+            $stored = session('currency');
+        } catch (Throwable) {
+            $stored = null;
+        }
+
+        $code = strtoupper((string) ($stored ?: $default));
+
+        if (! \App\Models\Currency::where('code', $code)->where('is_active', true)->exists()) {
+            $code = \App\Models\Currency::where('code', $default)->where('is_active', true)->exists()
+                ? $default
+                : (\App\Models\Currency::active()->orderBy('code')->value('code') ?: $default);
+        }
+
+        if ($request instanceof \Illuminate\Http\Request) {
+            $request->attributes->set('madar_display_currency', $code);
+        }
+
+        return $code;
+    }
+}
+
+if (! function_exists('madar_convert_for_display')) {
+    /**
+     * Convert a catalogue price into the visitor's display currency.
+     * Historical financial records must keep using madar_money() directly.
+     *
+     * @return array{amount: string, currency: string}
+     */
+    function madar_convert_for_display($amount, ?string $sourceCurrency = null): array
+    {
+        $source = strtoupper((string) ($sourceCurrency ?: config('madar.base_currency', 'YER')));
+        $target = madar_currency();
+        $raw = trim((string) ($amount ?? '0'));
+
+        if ($raw === '') {
+            $raw = '0';
+        }
+
+        if ($source === $target) {
+            return ['amount' => $raw, 'currency' => $source];
+        }
+
+        try {
+            $converted = \App\Support\Fx::convert(
+                \App\Support\Money::make($raw, $source),
+                null,
+                $target,
+                true
+            );
+
+            return ['amount' => $converted->value(), 'currency' => $target];
+        } catch (Throwable) {
+            // No usable rate configured: show the authoritative amount rather
+            // than failing the whole page or inventing a converted number.
+            return ['amount' => $raw, 'currency' => $source];
+        }
+    }
+}
+
+if (! function_exists('madar_display_money')) {
+    function madar_display_money($amount, ?string $currency = null, ?string $locale = null): string
+    {
+        $converted = madar_convert_for_display($amount, $currency);
+
+        return madar_money($converted['amount'], $converted['currency'], $locale);
+    }
+}
+
 if (! function_exists('madar_setting')) {
     function madar_setting(string $key, $default = null)
     {

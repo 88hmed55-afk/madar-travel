@@ -41,10 +41,10 @@
         {{-- MORE FROM MADAR --}}
         @php
             $relatedLinks = [
-                ['services.index', 'messages.nav.services'],
-                ['offers.index', 'messages.nav.offers'],
-                ['blog.index', 'messages.nav.blog'],
-                ['faq.index', 'messages.common.faq'],
+                ['services.index', 'nav.services'],
+                ['offers.index', 'nav.offers'],
+                ['blog.index', 'nav.blog'],
+                ['faq.index', 'common.faq'],
             ];
         @endphp
         <section class="mx-auto mt-10 max-w-4xl border-t border-border-card pt-7" aria-labelledby="pages-related-title">

@@ -24,8 +24,8 @@
         </svg>
     </span>
 
-    <span class="flex flex-col leading-none">
-        <span class="font-display font-extrabold tracking-[0.2em] text-[var(--text-heading)] {{ $wordSize }}">MADAR</span>
+    <span class="flex flex-col leading-[1.15]">
+        <span class="font-display font-bold tracking-[0.2em] text-[var(--text-heading)] {{ $wordSize }}">MADAR</span>
         <span class="mt-1 flex items-center gap-2 text-[8px] font-bold uppercase tracking-[0.3em] text-[var(--accent-gold)]">
             <span class="h-px {{ $ruleWidth }} bg-current opacity-60"></span>
             {{ __('messages.brand.travel_tourism') }}

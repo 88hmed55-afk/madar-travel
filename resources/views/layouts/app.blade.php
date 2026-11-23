@@ -29,7 +29,8 @@
     @endif
     <title>{{ $pageTitle }} · {{ __('messages.app.name') }}</title>
 
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'alexandria-arabic-400' : 'dm-serif-display-latin-400' }}.woff2" crossorigin>
+    {{-- Preload the weights actually used by headings and UI --}}
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'alexandria-arabic-700' : 'dm-serif-display-latin-400' }}.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/{{ $locale === 'ar' ? 'ibm-plex-sans-arabic-arabic-400' : 'manrope-latin-400' }}.woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
     <script>

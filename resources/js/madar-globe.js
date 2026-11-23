@@ -10,6 +10,15 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
     const hudCard = document.getElementById(cardId);
     if (!container) return;
 
+    // Prices are formatted by Laravel so the globe follows the visitor's
+    // selected currency instead of carrying hardcoded USD labels.
+    let displayPrices = {};
+    try {
+        displayPrices = JSON.parse(container.dataset.globePrices || '{}');
+    } catch (error) {
+        displayPrices = {};
+    }
+
     // Reduced motion check
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,7 +32,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 25.4615,
             tagAr: 'ملاذ كلاسيكي · استرخاء',
             tagEn: 'Iconic Haven · Relaxation',
-            price: '$1,850',
             slug: 'santorini',
             color: 0xC2A36B
         },
@@ -35,7 +43,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 139.6503,
             tagAr: 'ثقافة واستكشاف مستقبلي',
             tagEn: 'Future Tech & Ancient Zen',
-            price: '$2,400',
             slug: 'tokyo',
             color: 0xC96F4A
         },
@@ -47,7 +54,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 7.7491,
             tagAr: 'قمم ثلجية وملاذات نقية',
             tagEn: 'Alpine Retreat · Serenity',
-            price: '$3,100',
             slug: 'swiss-alps',
             color: 0xC2A36B
         },
@@ -59,7 +65,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 35.4444,
             tagAr: 'عبق الحضارات والنجوم',
             tagEn: 'Nabataean Wonder · Heritage',
-            price: '$1,250',
             slug: 'petra',
             color: 0xC96F4A
         },
@@ -71,7 +76,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 115.1889,
             tagAr: 'طبيعة استوائية واستجمام',
             tagEn: 'Tropical Sanctuary',
-            price: '$1,400',
             slug: 'bali',
             color: 0x5B8A78
         },
@@ -83,7 +87,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 18.9553,
             tagAr: 'شفق قطبي وسحر الشمال',
             tagEn: 'Arctic Aurora Borealis',
-            price: '$2,750',
             slug: 'tromso',
             color: 0xC2A36B
         },
@@ -95,7 +98,6 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 2.3522,
             tagAr: 'فنون وأناقة خالدة',
             tagEn: 'Art & Grandeur',
-            price: '$2,100',
             slug: 'paris',
             color: 0xC2A36B
         },
@@ -107,11 +109,14 @@ export function initMadarGlobe(containerId = 'madar-globe-canvas', cardId = 'mad
             lon: 53.8237,
             tagAr: 'محمية عذرية وتنوع أسطوري',
             tagEn: 'Untouched Island Biosphere',
-            price: '$1,950',
             slug: 'socotra',
             color: 0x5B8A78
         }
     ];
+
+    destinations.forEach((destination) => {
+        destination.price = displayPrices[destination.id] ?? '';
+    });
 
     // Flight route connections
     const routes = [

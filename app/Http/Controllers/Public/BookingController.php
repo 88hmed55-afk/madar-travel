@@ -46,6 +46,8 @@ final class BookingController extends Controller
             'serviceType' => $serviceType,
             'service' => $service,
             'departures' => $departures,
+            'packages' => TravelPackage::published()->with(['translations', 'departures'])->latest()->take(6)->get(),
+            'hotelOffers' => HotelOffer::with('currency')->latest()->take(4)->get(),
             'paymentMethods' => PaymentMethod::where('is_active', true)->get(),
             'old' => old(),
             'requestRef' => 'bk-'.Str::lower(Str::random(12)),

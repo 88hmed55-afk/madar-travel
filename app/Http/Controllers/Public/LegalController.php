@@ -12,9 +12,9 @@ final class LegalController extends Controller
 {
     /** @var array<string, string> */
     private const PAGES = [
-        'terms' => 'legal.terms.title',
-        'privacy' => 'legal.privacy.title',
-        'cancellation-refund' => 'legal.cancellation.title',
+        'terms' => 'messages.legal.terms.title',
+        'privacy' => 'messages.legal.privacy.title',
+        'cancellation-refund' => 'messages.legal.cancellation.title',
     ];
 
     public function show(string $key): View
@@ -59,10 +59,10 @@ final class LegalController extends Controller
 
         $title = __(self::PAGES[$key]);
         $version = (string) madar_setting($key.'_version', 'pending-owner-approval');
-        $effective = $published ? $page->published_at->toDateString() : __('legal.pending_title');
-        $body = $published ? trim(preg_replace('/\n{3,}/', "\n\n", strip_tags($translation->body))) : __('legal.pending_body');
+        $effective = $published ? $page->published_at->toDateString() : __('messages.legal.pending_title');
+        $body = $published ? trim(preg_replace('/\n{3,}/', "\n\n", strip_tags($translation->body))) : __('messages.legal.pending_body');
 
-        $text = "{$title}\n".__('legal.version').": {$version}\n".__('legal.effective_date').": {$effective}\n\n{$body}\n";
+        $text = "{$title}\n".__('messages.legal.version').": {$version}\n".__('messages.legal.effective_date').": {$effective}\n\n{$body}\n";
 
         return response($text, 200, [
             'Content-Type' => 'text/plain; charset=utf-8',

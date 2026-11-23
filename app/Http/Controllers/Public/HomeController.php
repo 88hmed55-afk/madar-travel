@@ -40,7 +40,7 @@ final class HomeController extends Controller
             ->get();
 
         $featuredHotels = HotelProfile::published()
-            ->with(['translations', 'coverMedia', 'city.country', 'currency', 'offer'])
+            ->with(['translations', 'coverMedia', 'city.country', 'country', 'currency', 'offer'])
             ->orderBy('sort_order')
             ->limit(5)
             ->get();

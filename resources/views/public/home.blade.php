@@ -20,6 +20,16 @@
         $stories = ($recentPosts ?? collect())->values();
         $whyIcons = ['compass', 'shield', 'wallet', 'headset'];
         $serviceIcons = ['visa', 'car', 'shield', 'compass', 'plane', 'ticket'];
+        $globePrices = collect([
+            'santorini' => 1850,
+            'tokyo' => 2400,
+            'alps' => 3100,
+            'petra' => 1250,
+            'bali' => 1400,
+            'tromso' => 2750,
+            'paris' => 2100,
+            'socotra' => 1950,
+        ])->map(fn ($amount) => madar_display_money($amount, 'USD'))->all();
         $heroSlides = [
             [
                 'image' => 'hero-main',
@@ -102,7 +112,7 @@
         <div class="absolute inset-0 -z-10 bg-gradient-to-t from-carbon via-carbon/75 to-carbon/40"></div>
         <div class="absolute inset-0 -z-10 bg-radial at-center from-transparent via-carbon/40 to-carbon/90"></div>
 
-        <div class="container-madar relative z-10 flex min-h-[min(840px,calc(100svh-72px))] flex-col justify-between py-8 sm:py-12 lg:py-14">
+        <div class="container-madar hero-inner relative z-10 flex flex-col justify-between py-8 sm:py-12 lg:py-14">
             <div class="grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
                 <div class="max-w-3xl lg:col-span-7">
                     {{-- High-tech luxury beacon badge & Location Tag --}}
@@ -125,13 +135,12 @@
                     </div>
 
                     {{-- Stable Editorial Title --}}
-                    <h1 id="home-hero-title"
-                        class="type-display mt-5 !text-white leading-[1.08] tracking-tight">
+                    <h1 id="home-hero-title" class="hero-title mt-5">
                         {{ __('messages.hero.title') }}
                     </h1>
 
                     {{-- Stable Editorial Subtitle --}}
-                    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+                    <p class="hero-subtitle max-w-2xl text-white/85">
                         {{ __('messages.hero.subtitle') }}
                     </p>
 
@@ -160,9 +169,9 @@
                                 </span>
                                 <span class="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-white/10">01</span>
                             </div>
-                            <span class="mt-3 block font-display text-2xl font-black text-white tracking-tight sm:text-3xl">{{ __('messages.hero.metric1') }}</span>
+                            <span class="mt-3 block font-display text-2xl font-bold text-white sm:text-3xl">{{ __('messages.hero.metric1') }}</span>
                             <p class="mt-1 text-xs font-bold text-white/90">{{ __('messages.destinations.title') }}</p>
-                            <p class="mt-1 text-[10px] text-white/60 leading-tight">ملاذات مختارة بعناية فائقة</p>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.hero.metric1_caption') }}</p>
                         </div>
 
                         {{-- Card 2: Signature Journeys --}}
@@ -173,9 +182,9 @@
                                 </span>
                                 <span class="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-white/10">02</span>
                             </div>
-                            <span class="mt-3 block font-display text-2xl font-black text-white tracking-tight sm:text-3xl">{{ __('messages.hero.metric2') }}</span>
+                            <span class="mt-3 block font-display text-2xl font-bold text-white sm:text-3xl">{{ __('messages.hero.metric2') }}</span>
                             <p class="mt-1 text-xs font-bold text-white/90">{{ __('messages.journeys.title') }}</p>
-                            <p class="mt-1 text-[10px] text-white/60 leading-tight">مسارات حصرية وتجارب فريدة</p>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.hero.metric2_caption') }}</p>
                         </div>
 
                         {{-- Card 3: Exceptional Stays --}}
@@ -186,9 +195,9 @@
                                 </span>
                                 <span class="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent border border-white/10">03</span>
                             </div>
-                            <span class="mt-3 block font-display text-2xl font-black text-white tracking-tight sm:text-3xl">{{ __('messages.hero.metric3') }}</span>
+                            <span class="mt-3 block font-display text-2xl font-bold text-white sm:text-3xl">{{ __('messages.hero.metric3') }}</span>
                             <p class="mt-1 text-xs font-bold text-white/90">{{ __('messages.stays.title') }}</p>
-                            <p class="mt-1 text-[10px] text-white/60 leading-tight">منتجعات وأجنحة 5 نجوم</p>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.hero.metric3_caption') }}</p>
                         </div>
 
                         {{-- Card 4: Dedicated Concierge --}}
@@ -202,9 +211,9 @@
                                     <span>LIVE</span>
                                 </span>
                             </div>
-                            <span class="mt-3 block font-display text-2xl font-black text-accent tracking-tight sm:text-3xl">{{ __('messages.hero.metric4') }}</span>
+                            <span class="mt-3 block font-display text-2xl font-bold text-accent sm:text-3xl">{{ __('messages.hero.metric4') }}</span>
                             <p class="mt-1 text-xs font-bold text-white">{{ __('messages.footer.help') }}</p>
-                            <p class="mt-1 text-[10px] text-white/70 leading-tight">كونسيرج مباشر خطوة بخطوة</p>
+                            <p class="mt-1 text-xs text-white/75 leading-relaxed">{{ __('hardcoded_home.hero.metric4_caption') }}</p>
                         </div>
                     </div>
                 </div>
@@ -212,7 +221,7 @@
                 {{-- Intelligent Search Pod: opens into an organised panel --}}
                 <div class="lg:col-span-5">
                     <div class="hero-panel" x-data="madarSearch('packages')">
-                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-2">
+                        <div class="flex flex-col gap-3 p-2 xl:flex-row xl:items-center xl:justify-between">
                             <div class="flex flex-1 gap-1" role="tablist" aria-label="{{ __('messages.search.title') }}">
                                 @foreach (['packages', 'flights', 'hotels'] as $tab)
                                     <button type="button" role="tab" class="search-tab"
@@ -379,127 +388,36 @@
                 <div class="mt-6 grid gap-6 lg:grid-cols-12">
                     {{-- Grand Showcase 1 --}}
                     @if ($destinations->get(0))
-                        @php
-                            $d1 = $destinations->get(0);
-                            $d1Slug = madar_field($d1, 'slug', app()->getLocale(), (string) $d1->slug);
-                            $d1Country = $d1->city?->country ? madar_field($d1->city->country, 'name') : '';
-                        @endphp
-                        <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-lg transition-all duration-500 hover:border-accent hover:-translate-y-1 lg:col-span-7">
-                            <a href="{{ route('destinations.show', $d1Slug) }}" class="block">
-                                <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-sand">
-                                    <x-responsive-image :image="$d1->coverMedia ?? 'destination-sanaa'"
-                                                        :alt="madar_field($d1, 'title')"
-                                                        sizes="(max-width: 1024px) 100vw, 58vw"
-                                                        class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/40 to-transparent"></div>
-
-                                    <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-                                        <span class="rounded-full bg-accent/20 border border-accent/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent backdrop-blur-md">
-                                            {{ __('messages.hero.signature_label') }}
-                                        </span>
-                                        <span class="rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
-                                            {{ __('messages.hero.coordinate_label') }}
-                                        </span>
-                                    </div>
-
-                                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
-                                        @if ($d1Country)
-                                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">{{ $d1Country }}</p>
-                                        @endif
-                                        <h3 class="mt-1.5 font-display text-2xl font-black text-white sm:text-3xl">{{ madar_field($d1, 'title') }}</h3>
-                                        <p class="mt-2 line-clamp-2 text-xs sm:text-sm text-white/80 leading-relaxed">{{ madar_field($d1, 'summary', app()->getLocale(), '') }}</p>
-                                        <div class="mt-4 flex items-center justify-between">
-                                            <span class="text-xs font-semibold text-accent flex items-center gap-1.5">
-                                                <span>{{ __('messages.hero.best_time', ['period' => madar_field($d1, 'best_time', app()->getLocale(), __('messages.common.not_available'))]) }}</span>
-                                            </span>
-                                            <span class="btn-primary btn-sm">
-                                                {{ __('messages.common.view_details') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
+                        <x-featured-destination-card :destination="$destinations->get(0)"
+                                                     class="lg:col-span-7"
+                                                     fallback="destination-sanaa"
+                                                     badge="{{ __('messages.hero.signature_label') }}"
+                                                     badge-tone="accent"
+                                                     cta-style="button"
+                                                     :stagger="0" />
                     @endif
 
                     {{-- Grand Showcase 2 --}}
                     @if ($destinations->get(1))
-                        @php
-                            $d2 = $destinations->get(1);
-                            $d2Slug = madar_field($d2, 'slug', app()->getLocale(), (string) $d2->slug);
-                            $d2Country = $d2->city?->country ? madar_field($d2->city->country, 'name') : '';
-                        @endphp
-                        <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-lg transition-all duration-500 hover:border-accent hover:-translate-y-1 lg:col-span-5">
-                            <a href="{{ route('destinations.show', $d2Slug) }}" class="block">
-                                <div class="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden bg-sand min-h-[320px]">
-                                    <x-responsive-image :image="$d2->coverMedia ?? 'destination-maldives'"
-                                                        :alt="madar_field($d2, 'title')"
-                                                        sizes="(max-width: 1024px) 100vw, 42vw"
-                                                        class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/40 to-transparent"></div>
-
-                                    <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-                                        <span class="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                                            {{ __('messages.hero.mood_label') }}
-                                        </span>
-                                        <span class="rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
-                                            {{ __('messages.hero.coordinate_label') }}
-                                        </span>
-                                    </div>
-
-                                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
-                                        @if ($d2Country)
-                                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">{{ $d2Country }}</p>
-                                        @endif
-                                        <h3 class="mt-1.5 font-display text-2xl font-black text-white">{{ madar_field($d2, 'title') }}</h3>
-                                        <p class="mt-2 line-clamp-2 text-xs text-white/80 leading-relaxed">{{ madar_field($d2, 'summary', app()->getLocale(), '') }}</p>
-                                        <div class="mt-4 flex items-center justify-between">
-                                            <span class="text-xs font-semibold text-white/90">
-                                                {{ __('messages.hero.best_time', ['period' => madar_field($d2, 'best_time', app()->getLocale(), __('messages.common.not_available'))]) }}
-                                            </span>
-                                            <span class="inline-flex size-8 items-center justify-center rounded-full bg-accent text-carbon transition-transform group-hover:scale-110">
-                                                <span class="flip-icon text-xs font-bold" aria-hidden="true">&rarr;</span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
+                        <x-featured-destination-card :destination="$destinations->get(1)"
+                                                     class="lg:col-span-5"
+                                                     fallback="destination-maldives"
+                                                     badge="{{ __('messages.hero.mood_label') }}"
+                                                     badge-tone="light"
+                                                     cta-style="circle"
+                                                     :tall="true"
+                                                     :stagger="1" />
                     @endif
                 </div>
 
                 {{-- Secondary Seamless Mosaic Tier (4 Balanced Columns, No Empty Gaps) --}}
                 <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($destinations->slice(2, 4) as $dest)
-                        @php
-                            $dSlug = madar_field($dest, 'slug', app()->getLocale(), (string) $dest->slug);
-                            $dCountry = $dest->city?->country ? madar_field($dest->city->country, 'name') : '';
-                        @endphp
-                        <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-sm transition-all duration-300 hover:border-accent hover:-translate-y-1">
-                            <a href="{{ route('destinations.show', $dSlug) }}" class="block">
-                                <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
-                                    <x-responsive-image :image="$dest->coverMedia ?? 'destination-santorini'"
-                                                        :alt="madar_field($dest, 'title')"
-                                                        sizes="(max-width: 640px) 100vw, 25vw"
-                                                        class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/30 to-transparent"></div>
-
-                                    <div class="absolute inset-x-0 bottom-0 p-5 text-white">
-                                        @if ($dCountry)
-                                            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">{{ $dCountry }}</p>
-                                        @endif
-                                        <h4 class="mt-1 font-display text-lg font-bold text-white group-hover:text-accent transition-colors">{{ madar_field($dest, 'title') }}</h4>
-                                        <div class="mt-2.5 flex items-center justify-between text-xs text-white/80">
-                                            <span>{{ madar_field($dest, 'best_time', app()->getLocale(), __('messages.common.not_available')) }}</span>
-                                            <span class="text-accent flex items-center gap-1 font-semibold">
-                                                <span>{{ __('messages.hero.explore') }}</span>
-                                                <span class="flip-icon" aria-hidden="true">&rarr;</span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
+                    @foreach ($destinations->slice(2, 4) as $index => $dest)
+                        <x-featured-destination-card :destination="$dest"
+                                                     variant="compact"
+                                                     fallback="destination-santorini"
+                                                     cta-style="text"
+                                                     :stagger="$index + 2" />
                     @endforeach
                 </div>
             @else
@@ -527,7 +445,9 @@
             <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-center">
                 {{-- Three.js Canvas Container (8 cols) --}}
                 <div class="relative overflow-hidden rounded-3xl border border-[var(--border-card)] bg-[#121513] shadow-2xl lg:col-span-8 aspect-[16/11] sm:aspect-[16/10] flex items-center justify-center">
-                    <canvas id="madar-globe-canvas" class="size-full cursor-grab active:cursor-grabbing"></canvas>
+                    <canvas id="madar-globe-canvas"
+                            class="size-full cursor-grab active:cursor-grabbing"
+                            data-globe-prices="{{ json_encode($globePrices, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"></canvas>
 
                     {{-- Subtle UI Overlay Controls --}}
                     <div class="absolute inset-x-0 bottom-4 flex items-center justify-between px-6 pointer-events-none">
@@ -544,11 +464,11 @@
                             <span data-hud-coords class="font-mono text-xs font-bold text-[var(--accent-gold)]">36.3932° N, 25.4615° E</span>
                         </div>
                         <div class="mt-4">
-                            <span data-hud-tag class="inline-block text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider">ملاذ كلاسيكي · استرخاء</span>
-                            <h3 data-hud-name class="mt-1 font-display text-xl font-bold text-[var(--text-heading)]">سانتوريني، اليونان</h3>
+                            <span data-hud-tag class="inline-block text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider">{{ __('hardcoded_home.globe.hud_tag') }}</span>
+                            <h3 data-hud-name class="mt-1 font-display text-xl font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.globe.hud_name') }}</h3>
                             <div class="mt-3 flex items-baseline justify-between">
                                 <span class="text-xs text-[var(--text-muted)]">{{ __('messages.globe.starting_from') }}</span>
-                                <span data-hud-price class="font-display text-2xl font-extrabold text-[var(--accent-gold)]">$1,850</span>
+                                <span data-hud-price class="font-display text-2xl font-bold text-[var(--accent-gold)]">{{ $globePrices['santorini'] }}</span>
                             </div>
                             <div class="mt-5">
                                 <a data-hud-link href="{{ route('destinations.index') }}" class="btn-primary w-full text-center">
@@ -563,11 +483,11 @@
                     <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)]/70 p-4 backdrop-blur-md">
                         <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">{{ __('messages.globe.hubs') }}</p>
                         <div class="mt-2.5 flex flex-wrap gap-1.5">
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">سانتوريني</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">طوكيو</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">الألب</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">سقطرى</span>
-                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">البتراء</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.globe.hub_santorini') }}</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.globe.hub_tokyo') }}</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.globe.hub_alps') }}</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.globe.hub_socotra') }}</span>
+                            <span class="rounded-lg border border-[var(--border-card)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.globe.hub_petra') }}</span>
                         </div>
                     </div>
                 </div>
@@ -605,7 +525,7 @@
                                                     class="size-full" />
                                 <span class="absolute inset-x-0 bottom-0 z-10 p-3 sm:p-4">
                                     <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-accent">0{{ $loop->iteration }}</span>
-                                    <span class="mt-1 block text-xs font-bold leading-tight text-white sm:text-sm">{{ __('messages.mood.'.$mood['slug']) }}</span>
+                                    <span class="mt-1 block text-xs font-bold text-white sm:text-sm">{{ __('messages.mood.'.$mood['slug']) }}</span>
                                 </span>
                             </button>
                         @endforeach
@@ -671,8 +591,8 @@
                                                 class="size-full object-cover" />
                         </div>
                         <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold)]">موسم 2026 الحصري</span>
-                            <span class="block text-xs font-bold text-[var(--text-heading)]">مسارات مدروسة بعناية</span>
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold)]">{{ __('hardcoded_home.journeys.exclusive_season') }}</span>
+                            <span class="block text-xs font-bold text-[var(--text-heading)]">{{ __('hardcoded_home.journeys.visual_caption') }}</span>
                         </div>
                     </div>
 
@@ -693,7 +613,7 @@
                                             class="size-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-carbon/70 via-transparent to-transparent lg:hidden"></div>
                         <div class="absolute top-4 start-4">
-                            <span class="rounded-full bg-accent text-carbon px-3 py-1 font-mono text-[10px] font-black uppercase tracking-wider shadow-lg">
+                            <span class="rounded-full bg-accent text-carbon px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
                                 SIGNATURE JOURNEY
                             </span>
                         </div>
@@ -708,7 +628,7 @@
                                     <span class="rounded-full bg-accent/20 border border-accent/40 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
                                         {{ __('messages.journeys.feature_label') }} · 01
                                     </span>
-                                    <span class="text-[11px] font-bold text-white/70">موسم 2026 الحصري</span>
+                                    <span class="text-[11px] font-bold text-white/70">{{ __('hardcoded_home.journeys.exclusive_season') }}</span>
                                 </div>
                                 <h3 class="type-editorial mt-3 !text-white !text-2xl sm:!text-3xl leading-snug">{{ madar_field($feature, 'title') }}</h3>
                                 <p class="mt-3 text-xs sm:text-sm leading-relaxed text-white/75">{{ madar_field($feature, 'summary', app()->getLocale(), '') }}</p>
@@ -737,12 +657,12 @@
                                                         class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/20 to-transparent"></div>
                                     <div class="absolute inset-x-0 bottom-0 p-3 text-white">
-                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-accent">لقطة حصرية من المسار</span>
-                                        <p class="text-xs font-bold text-white leading-tight">تجارب ضيافة خاصة وملاذات غير معلنة</p>
+                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-accent">{{ __('hardcoded_home.journeys.exclusive_shot') }}</span>
+                                        <p class="text-xs font-bold text-white">{{ __('hardcoded_home.journeys.exclusive_experiences') }}</p>
                                     </div>
                                 </div>
                                 <div class="rounded-xl border border-white/15 bg-white/5 p-2 text-center backdrop-blur-md">
-                                    <p class="text-[10px] font-semibold text-accent">✦ شامل الطيران، الفندق 5★، والمرشد</p>
+                                    <p class="text-[10px] font-semibold text-accent">{{ __('hardcoded_home.journeys.inclusions') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -788,19 +708,19 @@
                             x-on:click="activeCategory = 'all'"
                             class="rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer"
                             :class="activeCategory === 'all' ? 'bg-[var(--accent-gold)] text-white shadow-md' : 'border border-[var(--border-card)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-heading)]'">
-                        ✦ الملاذات المختارة
+                        {{ __('hardcoded_home.stays.filter_all') }}
                     </button>
                     <button type="button"
                             x-on:click="activeCategory = 'villas'"
                             class="rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer"
                             :class="activeCategory === 'villas' ? 'bg-[var(--accent-gold)] text-white shadow-md' : 'border border-[var(--border-card)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-heading)]'">
-                        🏖️ فيلات شاطئية
+                        {{ __('hardcoded_home.stays.filter_beach') }}
                     </button>
                     <button type="button"
                             x-on:click="activeCategory = 'alpine'"
                             class="rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer"
                             :class="activeCategory === 'alpine' ? 'bg-[var(--accent-gold)] text-white shadow-md' : 'border border-[var(--border-card)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-heading)]'">
-                        ⛰️ ملاذات جبلية
+                        {{ __('hardcoded_home.stays.filter_mountain') }}
                     </button>
                     @if (\Illuminate\Support\Facades\Route::has('hotels.search'))
                         <a href="{{ route('hotels.search') }}" class="link ms-2 text-xs font-bold">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
@@ -810,156 +730,20 @@
 
             @if ($stays->count() > 0)
                 @php $leadStay = $stays->first(); @endphp
-                {{-- Master Lead Stay Showcase (Grand Cinematic Atelier Feature) --}}
-                <div class="mt-8 overflow-hidden rounded-3xl border border-border-card bg-surface shadow-xl grid lg:grid-cols-12">
-                    {{-- Visual Cinema Column (7 cols) --}}
-                    <div class="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:col-span-7 bg-sand min-h-[380px] overflow-hidden group">
-                        <x-responsive-image :image="$leadStay->coverMedia ?? 'destination-maldives'"
-                                            :alt="madar_field($leadStay, 'name')"
-                                            sizes="(max-width: 1024px) 100vw, 58vw"
-                                            class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/30 to-transparent"></div>
-
-                        {{-- Top Floating Meta Badges --}}
-                        <div class="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-                            <span class="rounded-full bg-accent/90 px-3 py-1 font-mono text-[10px] font-black uppercase tracking-wider text-carbon shadow-md">
-                                PREMIER 5-STAR SELECTION
-                            </span>
-                            @if ($leadStay->city)
-                                <span class="rounded-full bg-black/50 border border-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
-                                    {{ madar_field($leadStay->city, 'name') }}
-                                </span>
-                            @endif
-                        </div>
-
-                        {{-- Inset Suite Snapshot & Room Highlights --}}
-                        <div class="absolute inset-x-0 bottom-0 p-6 text-white">
-                            <div class="flex items-center gap-1.5 text-accent mb-2">
-                                @for ($s = 0; $s < 5; $s++)
-                                    <svg class="size-4 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                @endfor
-                                <span class="ms-1 font-mono text-xs font-bold">5.0 / 5.0 LUXURY RATING</span>
-                            </div>
-                            <h3 class="font-display text-2xl font-black text-white sm:text-3xl">{{ madar_field($leadStay, 'name') }}</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-white/80 line-clamp-2 leading-relaxed">أجنحة خاصة مصممة لتجربة استرخاء لا تُضاهى، متضمنة كافة الخدمات الفندقية الراقية.</p>
-                        </div>
-                    </div>
-
-                    {{-- Concierge Privileges & Booking Column (5 cols) --}}
-                    <div class="p-6 sm:p-8 lg:col-span-5 flex flex-col justify-between bg-surface">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-border-subtle pb-4">
-                                <span class="type-meta">مزايا كونسيرج مدار الفندقية</span>
-                                <span class="rounded-full bg-[var(--accent-gold)]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent-gold)]">GUARANTEED</span>
-                            </div>
-
-                            {{-- 4 Live Atelier Privileges Grid --}}
-                            <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
-                                <div class="rounded-xl border border-border-card bg-[var(--surface-elevated)] p-3">
-                                    <span class="text-base">🍳</span>
-                                    <p class="mt-1 font-bold text-heading">إفطار يومي فاخر</p>
-                                    <p class="text-[10px] text-muted">لشخصين طوال الإقامة</p>
-                                </div>
-                                <div class="rounded-xl border border-border-card bg-[var(--surface-elevated)] p-3">
-                                    <span class="text-base">💎</span>
-                                    <p class="mt-1 font-bold text-heading">ترقية مجانية</p>
-                                    <p class="text-[10px] text-muted">حسب التوفر عند الوصول</p>
-                                </div>
-                                <div class="rounded-xl border border-border-card bg-[var(--surface-elevated)] p-3">
-                                    <span class="text-base">🛎️</span>
-                                    <p class="mt-1 font-bold text-heading">خدمة بتلر 24/7</p>
-                                    <p class="text-[10px] text-muted">مساعد شخصي لراحتك</p>
-                                </div>
-                                <div class="rounded-xl border border-border-card bg-[var(--surface-elevated)] p-3">
-                                    <span class="text-base">🕒</span>
-                                    <p class="mt-1 font-bold text-heading">تسجيل وصول مرن</p>
-                                    <p class="text-[10px] text-muted">تسجيل مبكر ومغادرة متأخرة</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Pricing and Action Section --}}
-                        <div class="mt-8 border-t border-border-subtle pt-6">
-                            <div class="flex items-baseline justify-between mb-4">
-                                <div>
-                                    <span class="text-xs text-muted block">{{ __('messages.common.per_night') }}</span>
-                                    <x-price :amount="$leadStay->price_from" :currency="$leadStay->currency?->code ?? config('madar.base_currency', 'YER')" size="lg" />
-                                </div>
-                                <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-                                    ✓ شامل الضرائب والمزايا
-                                </span>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row gap-3">
-                                @if ($leadStay->offer && \Illuminate\Support\Facades\Route::has('hotels.show'))
-                                    <a href="{{ route('hotels.show', $leadStay->offer->id) }}" class="btn-primary flex-1 text-center">
-                                        {{ __('messages.cta.stay') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
-                                    </a>
-                                @else
-                                    <a href="{{ route('contact.create') }}" class="btn-primary flex-1 text-center">
-                                        {{ __('messages.cta.stay') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
-                                    </a>
-                                @endif
-                                <a href="{{ route('contact.create') }}" class="btn border border-border-card text-heading hover:border-accent hover:text-accent px-4 py-2.5 text-xs font-bold text-center">
-                                    طلب تخصيص جناح
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{-- Shared, data-led editorial stay card --}}
+                <x-stay-card :hotel="$leadStay" variant="feature" position="center" :priority="true" />
 
                 {{-- Secondary Handpicked Stays Gallery (Balanced 4-Column Grid) --}}
                 @if ($stays->count() > 1)
                     <div class="mt-8">
                         <div class="flex items-center justify-between mb-4">
-                            <h4 class="font-display text-base font-bold text-heading">ملاذات أخرى مرشحة لك</h4>
-                            <span class="text-xs text-muted">{{ $stays->count() - 1 }} إقامات مختارة</span>
+                            <h4 class="font-display text-base font-bold text-heading">{{ __('hardcoded_home.stays.other_title') }}</h4>
+                            <span class="text-xs text-muted">{{ __('hardcoded_home.stays.selected_count', ['count' => $stays->count() - 1]) }}</span>
                         </div>
 
                         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                             @foreach ($stays->slice(1, 4) as $stay)
-                                @php
-                                    $stayCurrency = $stay->currency?->code ?: config('madar.base_currency', 'YER');
-                                    $stayOffer = $stay->offer ?? null;
-                                    $stayCity = $stay->city ? madar_field($stay->city, 'name') : '';
-                                @endphp
-                                <div class="group relative overflow-hidden rounded-2xl border border-border-card bg-surface shadow-sm transition-all duration-300 hover:border-accent hover:-translate-y-1">
-                                    <a href="{{ $stayOffer && \Illuminate\Support\Facades\Route::has('hotels.show') ? route('hotels.show', $stayOffer->id) : route('contact.create') }}" class="block">
-                                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand">
-                                            <x-responsive-image :image="$stay->coverMedia ?? null"
-                                                                :alt="madar_field($stay, 'name')"
-                                                                sizes="(max-width: 640px) 100vw, 25vw"
-                                                                class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                                            <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/30 to-transparent"></div>
-
-                                            <div class="absolute inset-x-0 top-0 p-3 flex items-center justify-between">
-                                                @if ($stayCity)
-                                                    <span class="rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-                                                        {{ $stayCity }}
-                                                    </span>
-                                                @endif
-                                                <div class="flex items-center gap-0.5 text-accent">
-                                                    @for ($st = 0; $st < 5; $st++)
-                                                        <svg class="size-3 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                                    @endfor
-                                                </div>
-                                            </div>
-
-                                            <div class="absolute inset-x-0 bottom-0 p-4 text-white">
-                                                <h5 class="font-display text-sm font-bold text-white group-hover:text-accent transition-colors line-clamp-1">{{ madar_field($stay, 'name') }}</h5>
-                                                <div class="mt-2 flex items-center justify-between border-t border-white/20 pt-2 text-xs">
-                                                    <span class="font-bold text-accent">
-                                                        {{ madar_money($stay->price_from, $stayCurrency) }}
-                                                        <span class="text-[9px] text-white/70 font-normal">/ ليلة</span>
-                                                    </span>
-                                                    <span class="inline-flex size-6 items-center justify-center rounded-full bg-accent text-carbon group-hover:scale-110 transition-transform">
-                                                        <span class="flip-icon text-[10px] font-bold" aria-hidden="true">&rarr;</span>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
+                                <x-stay-card :hotel="$stay" variant="grid" />
                             @endforeach
                         </div>
                     </div>
@@ -1097,7 +881,7 @@
             <div class="process-rail mt-10">
                 @for ($i = 1; $i <= 4; $i++)
                     <article class="process-step text-center reveal" style="--stagger-index: {{ $i }}">
-                        <div class="mx-auto flex size-12 items-center justify-center border-2 border-accent bg-carbon text-sm font-black text-accent shadow-md" style="border-radius: 50%">0{{ $i }}</div>
+                        <div class="mx-auto flex size-12 items-center justify-center border-2 border-accent bg-carbon text-sm font-bold text-accent shadow-md" style="border-radius: 50%">0{{ $i }}</div>
                         <h3 class="type-card mt-4 text-heading">{{ __('messages.process.'.$i.'.title') }}</h3>
                         <p class="muted mx-auto mt-2 max-w-xs text-xs leading-relaxed">{{ __('messages.process.'.$i.'.text') }}</p>
                     </article>
@@ -1149,20 +933,20 @@
                     <button type="button"
                             x-on:click="activeFilter = 'all'"
                             class="rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer"
-                            :class="activeFilter === 'all' ? 'bg-accent text-carbon font-black shadow-md' : 'border border-white/20 bg-white/5 text-white/80 hover:border-accent hover:text-white'">
-                        ✦ كافة المقالات
+                            :class="activeFilter === 'all' ? 'bg-accent text-carbon font-bold shadow-md' : 'border border-white/20 bg-white/5 text-white/80 hover:border-accent hover:text-white'">
+                        {{ __('hardcoded_home.journal.filter_all') }}
                     </button>
                     <button type="button"
                             x-on:click="activeFilter = 'heritage'"
                             class="rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer"
-                            :class="activeFilter === 'heritage' ? 'bg-accent text-carbon font-black shadow-md' : 'border border-white/20 bg-white/5 text-white/80 hover:border-accent hover:text-white'">
-                        🏛️ تراث واستكشاف
+                            :class="activeFilter === 'heritage' ? 'bg-accent text-carbon font-bold shadow-md' : 'border border-white/20 bg-white/5 text-white/80 hover:border-accent hover:text-white'">
+                        {{ __('hardcoded_home.journal.filter_heritage') }}
                     </button>
                     <button type="button"
                             x-on:click="activeFilter = 'guides'"
                             class="rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer"
-                            :class="activeFilter === 'guides' ? 'bg-accent text-carbon font-black shadow-md' : 'border border-white/20 bg-white/5 text-white/80 hover:border-accent hover:text-white'">
-                        🧭 أدلة السفر
+                            :class="activeFilter === 'guides' ? 'bg-accent text-carbon font-bold shadow-md' : 'border border-white/20 bg-white/5 text-white/80 hover:border-accent hover:text-white'">
+                        {{ __('hardcoded_home.journal.filter_guides') }}
                     </button>
                     @if (\Illuminate\Support\Facades\Route::has('blog.index'))
                         <a href="{{ route('blog.index') }}" class="link ms-2 text-xs font-bold !text-accent hover:underline">{{ __('messages.common.view_all') }} <span aria-hidden="true">&rarr;</span></a>
@@ -1189,35 +973,35 @@
                                 {{-- Floating Editorial Badge & Reading Metadata --}}
                                 <div class="absolute inset-x-0 top-0 p-5 sm:p-6 flex items-center justify-between">
                                     <div class="flex items-center gap-2">
-                                        <span class="rounded-full bg-accent text-carbon px-3 py-1 font-mono text-[10px] font-black uppercase tracking-wider shadow-md">
-                                            قصة الغلاف التحريرية
+                                        <span class="rounded-full bg-accent text-carbon px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-md">
+                                            {{ __('hardcoded_home.journal.cover_story') }}
                                         </span>
                                         <span class="rounded-full bg-black/50 border border-white/20 px-3 py-1 font-mono text-[10px] text-white/90 backdrop-blur-md">
-                                            العدد الفصلي 2026
+                                            {{ __('hardcoded_home.journal.quarterly_issue') }}
                                         </span>
                                     </div>
                                     <span class="flex items-center gap-1.5 rounded-full bg-black/50 border border-white/20 px-3 py-1 text-xs text-accent backdrop-blur-md">
                                         <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                        <span>5 دقائق قراءة</span>
+                                        <span>{{ __('hardcoded_home.journal.read_time') }}</span>
                                     </span>
                                 </div>
 
                                 {{-- Editorial Story Details & Pull-Quote --}}
                                 <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-white">
                                     <div class="max-w-3xl">
-                                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent">تقرير استكشافي ميداني</p>
-                                        <h3 class="mt-2 font-display text-2xl font-black text-white sm:text-4xl group-hover:text-accent transition-colors leading-tight">
+                                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent">{{ __('hardcoded_home.journal.field_report') }}</p>
+                                        <h3 class="mt-2 max-w-[32ch] font-display text-2xl font-bold text-white sm:text-4xl group-hover:text-accent transition-colors">
                                             {{ madar_field($leadStory, 'title') }}
                                         </h3>
                                         <p class="mt-3 text-xs sm:text-sm text-white/80 line-clamp-2 max-w-2xl leading-relaxed">
-                                            تحليلات وتجارب ميدانية توثق روح الوجهة، من عادات الضيافة الأصيلة إلى مسارات الاستكشاف غير المطروقة.
+                                            {{ __('hardcoded_home.journal.cover_excerpt') }}
                                         </p>
                                         <div class="mt-5 flex flex-wrap items-center gap-4">
                                             <span class="btn-primary btn-sm">
-                                                قراءة القصة الكاملة <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                                {{ __('hardcoded_home.journal.read_full') }} <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                             </span>
                                             <span class="text-xs text-white/60 font-mono">
-                                                {{ $leadStory->published_at ? madar_date_label($leadStory->published_at) : 'تحديث حصري' }}
+                                                {{ $leadStory->published_at ? madar_date_label($leadStory->published_at) : __('hardcoded_home.journal.exclusive_update') }}
                                             </span>
                                         </div>
                                     </div>
@@ -1235,7 +1019,7 @@
                             $s1 = $stories->get(1);
                             $s1Slug = madar_field($s1, 'slug', app()->getLocale(), (string) $s1->slug);
                         @endphp
-                        <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-md transition-all duration-300 hover:border-accent hover:-translate-y-1 shadow-lg flex flex-col justify-between">
+                        <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-md transition-all duration-300 hover:border-accent hover:-translate-y-1 shadow-lg editorial-stack">
                             <a href="{{ route('blog.show', $s1Slug) }}" class="block">
                                 <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-sand mb-4">
                                     <x-responsive-image :image="$s1->coverMedia ?? 'blog-travel-planning'"
@@ -1244,20 +1028,20 @@
                                                         class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-carbon/80 via-transparent to-transparent"></div>
                                     <span class="absolute top-3 start-3 rounded-full bg-accent/90 px-2.5 py-0.5 text-[10px] font-bold text-carbon">
-                                        دليل استكشاف
+                                        {{ __('hardcoded_home.journal.exploration_guide') }}
                                     </span>
                                 </div>
                                 <h4 class="font-display text-base font-bold text-white group-hover:text-accent transition-colors line-clamp-2">
                                     {{ madar_field($s1, 'title') }}
                                 </h4>
                                 <p class="mt-2 text-xs text-white/70 line-clamp-2 leading-relaxed">
-                                    رؤى عملية وتوصيات حصرية من استشاريي مدار لضمان الاستمتاع بأدق تفاصيل وجهتك.
+                                    {{ __('hardcoded_home.journal.story1_excerpt') }}
                                 </p>
                             </a>
                             <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-white/60">
-                                <span>{{ $s1->published_at ? madar_date_label($s1->published_at) : 'مقال حصري' }}</span>
+                                <span>{{ $s1->published_at ? madar_date_label($s1->published_at) : __('hardcoded_home.journal.exclusive_article') }}</span>
                                 <span class="text-accent flex items-center gap-1 font-semibold group-hover:underline">
-                                    <span>قراءة</span> <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                    <span>{{ __('hardcoded_home.journal.read') }}</span> <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                 </span>
                             </div>
                         </article>
@@ -1269,7 +1053,7 @@
                             $s2 = $stories->get(2);
                             $s2Slug = madar_field($s2, 'slug', app()->getLocale(), (string) $s2->slug);
                         @endphp
-                        <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-md transition-all duration-300 hover:border-accent hover:-translate-y-1 shadow-lg flex flex-col justify-between">
+                        <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-md transition-all duration-300 hover:border-accent hover:-translate-y-1 shadow-lg editorial-stack">
                             <a href="{{ route('blog.show', $s2Slug) }}" class="block">
                                 <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-sand mb-4">
                                     <x-responsive-image :image="$s2->coverMedia ?? 'destination-tokyo'"
@@ -1278,31 +1062,31 @@
                                                         class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-carbon/80 via-transparent to-transparent"></div>
                                     <span class="absolute top-3 start-3 rounded-full bg-accent/90 px-2.5 py-0.5 text-[10px] font-bold text-carbon">
-                                        أسرار الضيافة
+                                        {{ __('hardcoded_home.journal.hospitality_secrets') }}
                                     </span>
                                 </div>
                                 <h4 class="font-display text-base font-bold text-white group-hover:text-accent transition-colors line-clamp-2">
                                     {{ madar_field($s2, 'title') }}
                                 </h4>
                                 <p class="mt-2 text-xs text-white/70 line-clamp-2 leading-relaxed">
-                                    تجارب ملهمة تستعرض أسرار الفنادق التاريخية وقوائم التذوق العالمية المختارة.
+                                    {{ __('hardcoded_home.journal.story2_excerpt') }}
                                 </p>
                             </a>
                             <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-white/60">
-                                <span>{{ $s2->published_at ? madar_date_label($s2->published_at) : 'مقال حصري' }}</span>
+                                <span>{{ $s2->published_at ? madar_date_label($s2->published_at) : __('hardcoded_home.journal.exclusive_article') }}</span>
                                 <span class="text-accent flex items-center gap-1 font-semibold group-hover:underline">
-                                    <span>قراءة</span> <span class="flip-icon" aria-hidden="true">&rarr;</span>
+                                    <span>{{ __('hardcoded_home.journal.read') }}</span> <span class="flip-icon" aria-hidden="true">&rarr;</span>
                                 </span>
                             </div>
                         </article>
                     @endif
 
                     {{-- Smart Creative Innovation: Exclusive Madar Travel Dossier Download Card --}}
-                    <div class="relative overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-carbon via-carbon/95 to-accent/15 p-5 shadow-2xl flex flex-col justify-between">
+                    <div class="relative overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-carbon via-carbon/95 to-accent/15 p-5 shadow-2xl editorial-stack">
                         <div>
                             <div class="flex items-center justify-between">
                                 <span class="rounded-full bg-accent/20 border border-accent/40 px-3 py-1 font-mono text-[10px] font-bold text-accent">
-                                    إصدار رقمي حصري
+                                    {{ __('hardcoded_home.dossier.digital_issue') }}
                                 </span>
                                 <span class="text-xs">📖 PDF</span>
                             </div>
@@ -1314,13 +1098,13 @@
                                                     class="size-full object-cover" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/40 to-transparent"></div>
                                 <div class="absolute inset-x-0 bottom-0 p-3 text-white">
-                                    <p class="font-display text-xs font-bold text-accent">دليل مدار النخبوي للمسافر 2026</p>
-                                    <p class="text-[10px] text-white/80">50 وجهة سرية غير معلنة وتجارب استثنائية</p>
+                                    <p class="font-display text-xs font-bold text-accent">{{ __('hardcoded_home.dossier.title') }}</p>
+                                    <p class="text-[10px] text-white/80">{{ __('hardcoded_home.dossier.subtitle') }}</p>
                                 </div>
                             </div>
 
                             <p class="mt-3 text-xs text-white/75 leading-relaxed">
-                                كتيّب تحريري شامل أعده خبراؤنا يجمع أدلة الوجهات، مواسم السفر المثالية، وكيفية حجز أفضل الأجنحة دون وسيط.
+                                {{ __('hardcoded_home.dossier.description') }}
                             </p>
                         </div>
 
@@ -1329,17 +1113,17 @@
                                 <button type="button"
                                         x-on:click="dossierRequested = true"
                                         class="btn-primary w-full text-center text-xs !py-2.5 cursor-pointer">
-                                    <span>تحميل الدليل التحريري المجاني</span>
+                                    <span>{{ __('hardcoded_home.dossier.download') }}</span>
                                     <span class="flip-icon" aria-hidden="true">&darr;</span>
                                 </button>
                             </template>
                             <template x-if="dossierRequested">
                                 <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-2.5 text-center text-xs font-bold text-emerald-400">
-                                    ✓ تم إرسال رابط تحميل الدليل بنجاح
+                                    {{ __('hardcoded_home.dossier.success') }}
                                 </div>
                             </template>
                             <div class="mt-2.5 flex items-center justify-center gap-1.5 text-[10px] text-white/50">
-                                <span>🎙️ متاح أيضاً كبودكاست صوتي (12 دقيقة)</span>
+                                <span>{{ __('hardcoded_home.dossier.podcast') }}</span>
                             </div>
                         </div>
                     </div>
@@ -1359,7 +1143,7 @@
                                    class="!mt-3" />
                 <div class="mt-10 grid gap-6 lg:grid-cols-3">
                     @foreach ($testimonials as $testimonial)
-                        <figure class="card p-6 sm:p-8 reveal flex flex-col justify-between hover:border-accent hover:-translate-y-1 transition-all duration-300" style="--stagger-index: {{ $loop->index }}">
+                        <figure class="card p-6 sm:p-8 reveal editorial-stack hover:border-accent hover:-translate-y-1 transition-all duration-300" style="--stagger-index: {{ $loop->index }}">
                             <div>
                                 <div class="flex items-center gap-1 text-accent mb-4">
                                     @for ($st = 0; $st < 5; $st++)
@@ -1476,7 +1260,7 @@
                         <p class="type-meta !text-accent">MADAR ATELIER — BEYOND THE ORDINARY</p>
                         <div class="orbit-rule mt-3 opacity-60"></div>
                         <p class="type-editorial mt-3 !text-2xl !text-white">{{ __('messages.tagline') }}</p>
-                        <p class="mt-3 text-xs text-white/70 leading-relaxed">دار متخصصة في تنسيق الرحلات الاستثنائية والوجهات العالمية بمعايير شخصية رفيعة.</p>
+                        <p class="mt-3 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.final.atelier_description') }}</p>
                     </div>
                 </div>
             </div>
@@ -1487,29 +1271,29 @@
                     <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
                         <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">🛡️</span>
                         <div>
-                            <h4 class="text-xs font-bold text-white">استشارة خاصة مصممة لك</h4>
-                            <p class="mt-1 text-[11px] text-white/65 leading-snug">جلسة تخطيط شخصية مع استشاري سفر متمرس لتفصيل مسارك.</p>
+                            <h4 class="text-xs font-bold text-white">{{ __('hardcoded_home.final.assurance1_title') }}</h4>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.final.assurance1_text') }}</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
                         <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">⚡</span>
                         <div>
-                            <h4 class="text-xs font-bold text-white">تأكيد فوري وحجز مباشر</h4>
-                            <p class="mt-1 text-[11px] text-white/65 leading-snug">شراكات مع خطوط الطيران والفنادق تضمن سرعة الإصدار والمقاعد.</p>
+                            <h4 class="text-xs font-bold text-white">{{ __('hardcoded_home.final.assurance2_title') }}</h4>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.final.assurance2_text') }}</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
                         <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">💎</span>
                         <div>
-                            <h4 class="text-xs font-bold text-white">شفافية سعرية مطلقة</h4>
-                            <p class="mt-1 text-[11px] text-white/65 leading-snug">تسعير مفصل بدقة دون أي رسوم إضافية مخفية أو مفاجآت.</p>
+                            <h4 class="text-xs font-bold text-white">{{ __('hardcoded_home.final.assurance3_title') }}</h4>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.final.assurance3_text') }}</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
                         <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent font-bold">🌍</span>
                         <div>
-                            <h4 class="text-xs font-bold text-white">مرافقة حية على مدار 24/7</h4>
-                            <p class="mt-1 text-[11px] text-white/65 leading-snug">فريق كونسيرج طوارئ ومتابعة مستمرة طوال أيام رحلتك.</p>
+                            <h4 class="text-xs font-bold text-white">{{ __('hardcoded_home.final.assurance4_title') }}</h4>
+                            <p class="mt-1 text-xs text-white/70 leading-relaxed">{{ __('hardcoded_home.final.assurance4_text') }}</p>
                         </div>
                     </div>
                 </div>
@@ -1522,13 +1306,13 @@
                             <span class="relative inline-flex size-3 rounded-full bg-accent"></span>
                         </span>
                         <div>
-                            <p class="text-sm font-bold text-white">هل تفضل التخطيط المباشر عبر المحادثة الفورية؟</p>
-                            <p class="text-xs text-white/70">مستشارو مدار متواجدون الآن لمساعدتك في تنسيق رحلتك خطوة بخطوة.</p>
+                            <p class="text-sm font-bold text-white">{{ __('hardcoded_home.final.chat_title') }}</p>
+                            <p class="text-xs text-white/70">{{ __('hardcoded_home.final.chat_text') }}</p>
                         </div>
                     </div>
                     @if (\Illuminate\Support\Facades\Route::has('contact.create'))
                         <a href="{{ route('contact.create') }}" class="btn-primary shrink-0 self-start sm:self-auto !px-5 !py-2.5 text-xs">
-                            <span>تحدث مع المستشار الآن</span>
+                            <span>{{ __('hardcoded_home.final.chat_cta') }}</span>
                             <span class="flip-icon" aria-hidden="true">&rarr;</span>
                         </a>
                     @endif

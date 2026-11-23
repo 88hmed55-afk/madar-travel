@@ -912,6 +912,7 @@ return [
     'stays.title' => 'Where you stay is part of the journey',
     'stays.subtitle' => 'A small, deliberate collection of properties chosen for character, setting and the quality of a morning spent there.',
     'stays.note' => 'Illustrative sample rates for interface preview. Availability and confirmed prices are never shown here.',
+    'stays.amenities' => 'Amenities',
 
     'way.eyebrow' => 'Travel your way',
     'way.title' => 'Every detail, arranged around you',

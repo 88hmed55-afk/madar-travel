@@ -50,7 +50,7 @@
                 @endif
             </article>
 
-            <aside class="h-fit space-y-5 lg:sticky lg:top-6">
+            <aside class="h-fit space-y-5 lg:sticky sticky-below-header">
                 {{-- SLIM EDITORIAL PROMO --}}
                 <section class="card overflow-hidden border border-border-card bg-surface">
                     <div class="relative aspect-[16/10] overflow-hidden bg-sand">
