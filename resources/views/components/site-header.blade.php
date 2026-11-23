@@ -11,7 +11,7 @@
 <header class="site-header" x-data="madarHeader" :class="{ 'is-scrolled': scrolled }">
     {{-- Top Mission Control & Atelier Telemetry Bar --}}
     <div class="hidden border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)]/75 text-[var(--text-muted)] lg:block backdrop-blur-md">
-        <div class="container-madar flex h-9 items-center justify-between text-xs font-semibold">
+        <div class="header-top-row flex h-9 w-full items-center justify-between text-xs font-semibold">
             {{-- Left / Start: Atelier Live Status & Clock --}}
             <div class="flex items-center gap-3">
                 <span class="flex items-center gap-1.5 rounded-full bg-[var(--accent-gold)]/15 border border-[var(--accent-gold)]/30 px-2.5 py-0.5 text-[10px] font-bold text-[var(--accent-gold)]">
@@ -49,7 +49,7 @@
     </div>
 
     {{-- Main Luxury Navigation Bar --}}
-    <div class="container-madar header-main-row flex h-[80px] items-center justify-between gap-1 2xl:gap-4">
+    <div class="header-main-row flex h-[80px] w-full items-center justify-between gap-1 2xl:gap-4">
         {{-- Brand / Logo --}}
         <a href="{{ \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/') }}"
            class="group flex shrink-0 items-center gap-3"
