@@ -28,6 +28,83 @@
 
             {{-- Right / End: Direct Tracking & Quick Concierge Hotline --}}
             <div class="flex items-center gap-4">
+                {{-- Desktop placement of the header tools. The main row keeps its
+                     original typography, padding and buttons; tools are simply
+                     spread across the two existing header bars so nothing
+                     overlaps, gets cut off, or needs horizontal scrolling. --}}
+                <div class="flex items-center gap-2.5">
+                    {{-- Language Selector Dropdown --}}
+                    <div class="relative" x-data="{ open: false }" x-on:click.outside="open = false">
+                        <button type="button" class="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition-all hover:border-[var(--accent-gold)] hover:shadow-sm cursor-pointer"
+                                x-on:click="open = !open"
+                                x-bind:aria-expanded="open ? 'true' : 'false'"
+                                aria-haspopup="true">
+                            <svg class="size-3.5 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg>
+                            <span>{{ strtoupper($locale) }}</span>
+                            <svg class="size-3 transition-transform duration-200" :class="{ 'rotate-180': open }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div x-cloak x-show="open" x-transition.opacity.duration.180ms
+                             class="absolute end-0 top-full z-50 mt-2 w-36 rounded-xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-1.5 shadow-2xl backdrop-blur-xl">
+                            @foreach (['ar' => __('messages.languages.ar'), 'en' => __('messages.languages.en')] as $code => $label)
+                                <form method="POST" action="{{ route('language.switch', ['locale' => $code]) }}">
+                                    @csrf
+                                    <button type="submit" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition {{ $locale === $code ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] font-bold' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]' }}">
+                                        <span>{{ $label }}</span>
+                                        @if ($locale === $code)<span aria-hidden="true">✓</span>@endif
+                                    </button>
+                                </form>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    {{-- Currency Selector Dropdown --}}
+                    <div class="relative" x-data="{ open: false }" x-on:click.outside="open = false">
+                        <button type="button" class="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition-all hover:border-[var(--accent-gold)] hover:shadow-sm cursor-pointer"
+                                x-on:click="open = !open"
+                                x-bind:aria-expanded="open ? 'true' : 'false'"
+                                aria-haspopup="true">
+                            <span class="inline-flex size-4 items-center justify-center rounded-full bg-[var(--accent-gold)]/20 text-[9px] font-bold text-[var(--accent-gold)]">{{ substr($currentCurrency, 0, 1) }}</span>
+                            <span>{{ $currentCurrency }}</span>
+                            <svg class="size-3 transition-transform duration-200" :class="{ 'rotate-180': open }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div x-cloak x-show="open" x-transition.opacity.duration.180ms
+                             class="absolute end-0 top-full z-50 mt-2 max-h-64 w-44 overflow-auto rounded-xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-1.5 shadow-2xl backdrop-blur-xl">
+                            @forelse ($currencies as $currency)
+                                <form method="POST" action="{{ route('currency.switch', ['currency' => $currency->code]) }}">
+                                    @csrf
+                                    <button type="submit" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-bold transition {{ $currentCurrency === $currency->code ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)]' : 'text-[var(--text-body)] hover:bg-[var(--border-subtle)]' }}">
+                                        <span>{{ $currency->code }}</span>
+                                        <span class="text-[10px] text-[var(--text-muted)]">{{ $currency->name }}</span>
+                                    </button>
+                                </form>
+                            @empty
+                                <p class="px-3 py-2 text-xs text-muted">{{ __('messages.common.none') }}</p>
+                            @endforelse
+                        </div>
+                    </div>
+
+                    {{-- High-Tech Segmented Theme Switcher Dock --}}
+                    <div class="flex items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm" x-data="madarTheme">
+                        <button type="button" x-on:click="setMode('dark')" class="flex size-7 items-center justify-center rounded-lg transition-all cursor-pointer" :class="mode === 'dark' ? 'bg-[var(--accent-gold)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'" title="Dark Luxury Theme" aria-label="Dark Luxury Theme">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        </button>
+                        <button type="button" x-on:click="setMode('light')" class="flex size-7 items-center justify-center rounded-lg transition-all cursor-pointer" :class="mode === 'light' ? 'bg-[var(--accent-gold)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'" title="Light Platinum Theme" aria-label="Light Platinum Theme">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        </button>
+                        <button type="button" x-on:click="setMode('system')" class="flex size-7 items-center justify-center rounded-lg transition-all cursor-pointer" :class="mode === 'system' ? 'bg-[var(--accent-gold)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'" title="System Preference" aria-label="System Preference">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                        </button>
+                    </div>
+
+                    {{-- Admin panel button (desktop only in the original design) --}}
+                    @auth
+                        @if (auth()->user()->can('access.admin'))
+                            <a href="{{ route('admin.dashboard') }}" class="btn-tech hidden xl:inline-flex !h-9 !py-1.5 text-xs font-bold shadow-sm">
+                                <span>{{ __('messages.nav.admin') }}</span>
+                            </a>
+                        @endif
+                    @endauth
+                </div>
                 @if (\Illuminate\Support\Facades\Route::has('track.create'))
                     <a href="{{ route('track.create') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-heading)] hover:text-[var(--accent-gold)] transition-colors">
                         <svg class="size-3.5 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
@@ -49,7 +126,7 @@
     </div>
 
     {{-- Main Luxury Navigation Bar --}}
-    <div class="container-madar header-main-row flex h-[80px] items-center justify-between gap-4">
+    <div class="container-madar header-main-row flex h-[80px] items-center justify-between gap-2 md:gap-2 lg:gap-4">
         {{-- Brand / Logo --}}
         <a href="{{ \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/') }}"
            class="group flex shrink-0 items-center gap-3"
@@ -99,9 +176,9 @@
         </nav>
 
         {{-- Controls & Actions Cluster --}}
-        <div class="header-actions flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div class="header-actions flex shrink-0 items-center gap-2 sm:gap-2.5 md:gap-1.5 lg:gap-2.5">
             {{-- Language Selector Dropdown --}}
-            <div class="relative hidden sm:block" x-on:click.outside="languageOpen = false">
+            <div class="relative hidden sm:block lg:hidden" x-on:click.outside="languageOpen = false">
                 <button type="button" class="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition-all hover:border-[var(--accent-gold)] hover:shadow-sm cursor-pointer"
                         x-on:click="languageOpen = !languageOpen"
                         x-bind:aria-expanded="languageOpen ? 'true' : 'false'"
@@ -125,7 +202,7 @@
             </div>
 
             {{-- Currency Selector Dropdown --}}
-            <div class="relative hidden sm:block" x-on:click.outside="currencyOpen = false">
+            <div class="relative hidden sm:block lg:hidden" x-on:click.outside="currencyOpen = false">
                 <button type="button" class="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition-all hover:border-[var(--accent-gold)] hover:shadow-sm cursor-pointer"
                         x-on:click="currencyOpen = !currencyOpen"
                         x-bind:aria-expanded="currencyOpen ? 'true' : 'false'"
@@ -151,7 +228,7 @@
             </div>
 
             {{-- High-Tech Segmented Theme Switcher Dock --}}
-            <div class="flex items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm" x-data="madarTheme">
+            <div class="flex items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm lg:hidden" x-data="madarTheme">
                 <button type="button"
                         x-on:click="setMode('dark')"
                         class="flex size-7 items-center justify-center rounded-lg transition-all cursor-pointer"
@@ -180,11 +257,6 @@
 
             {{-- Auth / Profile & VIP Concierge Button --}}
             @auth
-                @if (auth()->user()->can('access.admin'))
-                    <a href="{{ route('admin.dashboard') }}" class="btn-tech hidden xl:inline-flex !h-9 !py-1.5 text-xs font-bold shadow-sm">
-                        <span>{{ __('messages.nav.admin') }}</span>
-                    </a>
-                @endif
                 <a href="{{ route('customer.dashboard') }}" class="btn-secondary hidden !h-9 !py-1.5 md:inline-flex text-xs font-bold shadow-sm">
                     <span class="size-2 rounded-full bg-emerald-400"></span>
                     <span>{{ __('messages.nav.dashboard') }}</span>

@@ -628,36 +628,20 @@ html[data-theme='dark'] {
         box-shadow: 0 0 10px rgba(168, 139, 90, 0.8);
     }
 
-    /* Keep the whole header on one line in both scripts. English labels are
-       wider than Arabic, so spacing and type scale fluidly with the viewport
-       instead of letting links overlap the action buttons. No colours, logo
-       or component structure changes. */
-    .header-main-row {
-        gap: clamp(0.5rem, 0.8vw, 1rem);
-    }
+    /* Header distribution only. The tools now live in the existing top
+       telemetry bar on desktop, so the menu keeps its original typography,
+       padding and buttons — no shrinking, no overlap, no horizontal
+       scrolling in either language. */
     .header-nav {
-        /* Absorbs leftover width instead of pushing the action cluster out.
-           English labels are wider than Arabic, so the menu is compacted
-           just enough to keep every link visible on one line in both
-           scripts. Scrolling remains only as a last-resort safety net. */
-        flex: 1 1 auto;
-        min-width: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
+        flex: 0 0 auto;
         /* Room for the active-link underline, which sits 10px below the link. */
         padding-block: 0.625rem;
         gap: clamp(0.125rem, 0.3vw, 0.375rem);
     }
-    .header-nav::-webkit-scrollbar { display: none; }
     /* No font-size, colour, padding or shape overrides here — the existing
        .nav-link and button styles are left exactly as they were. */
     .header-nav .nav-link {
         flex-shrink: 0;
-    }
-    .header-actions {
-        gap: clamp(0.375rem, 0.6vw, 0.625rem);
     }
 
     /* ---------- MADAR ORBIT (Signature Device) ---------- */
