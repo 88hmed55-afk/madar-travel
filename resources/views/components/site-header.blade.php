@@ -49,20 +49,20 @@
     </div>
 
     {{-- Main Luxury Navigation Bar --}}
-    <div class="container-madar flex h-[80px] items-center justify-between gap-3 xl:gap-4">
+    <div class="container-madar header-main-row flex h-[80px] items-center justify-between gap-4">
         {{-- Brand / Logo --}}
         <a href="{{ \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/') }}"
            class="group flex shrink-0 items-center gap-3"
            x-on:click="closeMobile()"
            aria-label="{{ __('messages.app.name') }}">
             <x-madar-logo compact class="transition-transform duration-500 group-hover:-translate-y-0.5" />
-            <span class="hidden 2xl:inline-block rounded-full border border-[var(--border-accent)] bg-[var(--surface-elevated)]/60 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--accent-gold)]">
+            <span class="hidden xl:inline-block rounded-full border border-[var(--border-accent)] bg-[var(--surface-elevated)]/60 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--accent-gold)]">
                 ATELIER
             </span>
         </a>
 
         {{-- Desktop Navigation (Spacious, Elegant, Technical with Micro-Badges) --}}
-        <nav class="hidden min-w-0 items-center gap-1 lg:flex xl:gap-1.5" aria-label="{{ __('messages.nav.menu') }}">
+        <nav class="header-nav hidden items-center gap-1 lg:flex xl:gap-1.5" aria-label="{{ __('messages.nav.menu') }}">
             <x-nav-link route="home" :label="__('messages.nav.home')" pattern="home" />
 
             <div class="relative group/nav">
@@ -98,8 +98,8 @@
             <x-nav-link route="contact.create" :label="__('messages.nav.contact')" pattern="contact.*" />
         </nav>
 
-        {{-- Controls & Actions Cluster: never let long English labels push it off screen --}}
-        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        {{-- Controls & Actions Cluster --}}
+        <div class="header-actions flex shrink-0 items-center gap-2 sm:gap-2.5">
             {{-- Language Selector Dropdown --}}
             <div class="relative hidden sm:block" x-on:click.outside="languageOpen = false">
                 <button type="button" class="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition-all hover:border-[var(--accent-gold)] hover:shadow-sm cursor-pointer"
@@ -151,7 +151,7 @@
             </div>
 
             {{-- High-Tech Segmented Theme Switcher Dock --}}
-            <div class="hidden items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm 2xl:flex" x-data="madarTheme">
+            <div class="flex items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm" x-data="madarTheme">
                 <button type="button"
                         x-on:click="setMode('dark')"
                         class="flex size-7 items-center justify-center rounded-lg transition-all cursor-pointer"
@@ -185,14 +185,10 @@
                         <span>{{ __('messages.nav.admin') }}</span>
                     </a>
                 @endif
-                {{-- Admins already have an explicit admin-panel button; skip the
-                    redundant dashboard link so the cluster fits in English. --}}
-                @unless (auth()->user()->can('access.admin'))
-                    <a href="{{ route('customer.dashboard') }}" class="btn-secondary hidden !h-9 !py-1.5 md:inline-flex text-xs font-bold shadow-sm">
-                        <span class="size-2 rounded-full bg-emerald-400"></span>
-                        <span>{{ __('messages.nav.dashboard') }}</span>
-                    </a>
-                @endunless
+                <a href="{{ route('customer.dashboard') }}" class="btn-secondary hidden !h-9 !py-1.5 md:inline-flex text-xs font-bold shadow-sm">
+                    <span class="size-2 rounded-full bg-emerald-400"></span>
+                    <span>{{ __('messages.nav.dashboard') }}</span>
+                </a>
                 @if (\Illuminate\Support\Facades\Route::has('logout'))
                     <form method="POST" action="{{ route('logout') }}" class="hidden md:block">
                         @csrf
