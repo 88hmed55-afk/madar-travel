@@ -202,6 +202,21 @@ final class AuthTest extends TestCase
         $response->assertSessionHas('success');
     }
 
+    public function test_local_two_factor_page_shows_the_current_code(): void
+    {
+        $google2fa = app(Google2FA::class);
+        $secret = $google2fa->generateSecretKey(32);
+        $admin = $this->makeUser([
+            'two_factor_secret' => $secret,
+            'two_factor_confirmed_at' => now(),
+        ], ['Super Admin']);
+
+        $this->actingAs($admin)
+            ->get($this->localRoute('2fa.verify'))
+            ->assertOk()
+            ->assertSee($google2fa->getCurrentOtp($secret));
+    }
+
     public function test_two_factor_verification_accepts_totp_and_single_use_recovery_codes(): void
     {
         $google2fa = app(Google2FA::class);

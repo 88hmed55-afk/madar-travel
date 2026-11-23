@@ -440,6 +440,8 @@ return [
     'auth.2fa.verify.title' => 'Two-factor verification',
     'auth.2fa.verify.intro' => 'Enter the six-digit code from your authenticator app.',
     'auth.2fa.code' => 'Verification code',
+    'auth.2fa.current_code' => 'Current code (local demo)',
+    'auth.2fa.current_code_hint' => 'Copy it into the field below within 30 seconds.',
     'auth.2fa.verify.button' => 'Verify',
     'auth.2fa.invalid' => 'That code was not accepted. Try again.',
 

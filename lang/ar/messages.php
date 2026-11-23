@@ -440,6 +440,8 @@ return [
     'auth.2fa.verify.title' => 'التحقق الثنائي',
     'auth.2fa.verify.intro' => 'أدخل الرمز المكوّن من ستة أرقام من تطبيق المصادقة.',
     'auth.2fa.code' => 'رمز التحقق',
+    'auth.2fa.current_code' => 'رمز التحقق الحالي (النسخة المحلية)',
+    'auth.2fa.current_code_hint' => 'انسخه في الخانة أدناه خلال 30 ثانية.',
     'auth.2fa.verify.button' => 'تحقق',
     'auth.2fa.invalid' => 'لم يُقبل هذا الرمز. حاول مجددًا.',
 

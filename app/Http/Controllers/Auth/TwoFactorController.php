@@ -61,9 +61,17 @@ final class TwoFactorController extends Controller
         return redirect()->route('admin.dashboard')->with('success', __('messages.two_factor_enabled'))->with('recoveryCodes', $codes);
     }
 
-    public function showVerify()
+    public function showVerify(Request $request)
     {
-        return view('auth.two-factor.verify');
+        // On the local demo site there is no authenticator app or mail relay,
+        // so surface the current code directly instead of making the owner
+        // hunt for it. Production never exposes it.
+        $code = null;
+        if (app()->environment('local', 'testing') && $request->user()?->two_factor_secret) {
+            $code = $this->google2fa->getCurrentOtp((string) $request->user()->two_factor_secret);
+        }
+
+        return view('auth.two-factor.verify', ['currentCode' => $code]);
     }
 
     public function verify(Request $request)
