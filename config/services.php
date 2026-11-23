@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        // Meta WhatsApp Cloud API. Leave empty to use the wa.me demo link.
+        'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+        'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'api_version' => env('WHATSAPP_API_VERSION', 'v21.0'),
+    ],
+
 ];

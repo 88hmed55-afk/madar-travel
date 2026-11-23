@@ -9,6 +9,7 @@ use App\Models\OtpCode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -19,7 +20,8 @@ final class TrackController extends Controller
     {
         return view('public.track.create', [
             'reference' => request('reference', ''),
-            'devCode' => null,
+            'devCode' => session('devCode'),
+            'whatsappLink' => session('whatsappLink'),
         ]);
     }
 
@@ -27,7 +29,7 @@ final class TrackController extends Controller
     {
         $data = $request->validate([
             'reference' => ['required', 'string', 'max:32'],
-            'channel' => ['required', 'in:email,phone'],
+            'channel' => ['required', 'in:email,phone,whatsapp'],
         ]);
 
         $key = 'otp|'.$request->ip().'|'.$data['reference'];
@@ -43,7 +45,10 @@ final class TrackController extends Controller
         }
 
         $snapshot = $bookingRequest->contact_snapshot ?? [];
-        $destination = $data['channel'] === 'email' ? ($snapshot['email'] ?? null) : ($snapshot['phone'] ?? null);
+        $destination = match ($data['channel']) {
+            'email' => $snapshot['email'] ?? null,
+            default => $snapshot['phone'] ?? null,
+        };
 
         if (! $destination) {
             return back()->with('success', __('messages.otp_sent_if_found'));
@@ -69,6 +74,8 @@ final class TrackController extends Controller
         $request->session()->put('madar.otp_channel.'.$bookingRequest->public_reference, $data['channel']);
 
         $delivery = $data['channel'] === 'phone' ? 'provider_not_configured' : 'sent';
+        $whatsappLink = null;
+
         if ($data['channel'] === 'email') {
             try {
                 Mail::to($destination)->send(
@@ -76,6 +83,46 @@ final class TrackController extends Controller
                 );
             } catch (\Throwable $e) {
                 report($e);
+                $delivery = 'failed';
+                $otp->delete();
+            }
+        }
+
+        if ($data['channel'] === 'whatsapp') {
+            $body = __('messages.track.otp_whatsapp_body', [
+                'reference' => $bookingRequest->public_reference,
+                'code' => $code,
+            ], app()->getLocale());
+
+            $digits = preg_replace('/\D+/', '', (string) $destination) ?? '';
+            $token = config('services.whatsapp.access_token');
+            $phoneNumberId = config('services.whatsapp.phone_number_id');
+
+            if ($token && $phoneNumberId && $digits !== '') {
+                try {
+                    Http::withToken($token)
+                        ->post(
+                            'https://graph.facebook.com/'.config('services.whatsapp.api_version').'/'.$phoneNumberId.'/messages',
+                            [
+                                'messaging_product' => 'whatsapp',
+                                'to' => $digits,
+                                'type' => 'text',
+                                'text' => ['preview_url' => false, 'body' => $body],
+                            ]
+                        )
+                        ->throw();
+
+                    $delivery = 'sent';
+                } catch (\Throwable $e) {
+                    report($e);
+                    $delivery = 'failed';
+                    $otp->delete();
+                }
+            } elseif ($digits !== '') {
+                // No Cloud API credentials: open a prefilled wa.me chat.
+                $delivery = 'link';
+                $whatsappLink = 'https://wa.me/'.$digits.'?text='.rawurlencode($body);
+            } else {
                 $delivery = 'failed';
                 $otp->delete();
             }
@@ -90,12 +137,17 @@ final class TrackController extends Controller
         ]);
 
         if ($delivery === 'failed') {
-            return back()->with('error', __('messages.track.otp_mail_failed'))
+            $errorKey = $data['channel'] === 'whatsapp'
+                ? 'messages.track.otp_whatsapp_failed'
+                : 'messages.track.otp_mail_failed';
+
+            return back()->with('error', __($errorKey))
                 ->with('reference', strtoupper($data['reference']));
         }
 
         return back()->with('success', __('messages.otp_sent_if_found'))
             ->with('reference', strtoupper($data['reference']))
+            ->with('whatsappLink', $whatsappLink)
             ->with('devCode', app()->environment('local') ? $code : null);
     }
 
@@ -122,7 +174,10 @@ final class TrackController extends Controller
             'madar.otp_channel.'.$bookingRequest->public_reference,
             isset($snapshot['email']) ? 'email' : 'phone'
         );
-        $destination = $channel === 'phone' ? ($snapshot['phone'] ?? null) : ($snapshot['email'] ?? null);
+        $destination = match ($channel) {
+            'email' => $snapshot['email'] ?? null,
+            default => $snapshot['phone'] ?? null,
+        };
 
         $otp = DB::transaction(fn () => OtpCode::where('purpose', 'track')
             ->where('channel', $channel)

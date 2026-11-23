@@ -45,9 +45,21 @@
                     <x-field name="channel" type="select" :label="__('messages.track.channel')" :value="old('channel')" :options="[
                         'email' => __('messages.track.channel.email'),
                         'phone' => __('messages.track.channel.phone'),
+                        'whatsapp' => __('messages.track.channel.whatsapp'),
                     ]" required />
                     <button class="btn-primary w-full" type="submit">{{ __('messages.track.send_code') }}</button>
                 </form>
+
+                @if (! empty($whatsappLink))
+                    <div class="mt-6">
+                        <x-alert tone="warning" :title="__('messages.track.channel.whatsapp')">
+                            <p class="mb-3 text-sm">{{ __('messages.track.otp_whatsapp_link_notice') }}</p>
+                            <a class="btn-tech inline-flex items-center gap-2" href="{{ $whatsappLink }}" target="_blank" rel="noopener">
+                                {{ __('messages.track.otp_whatsapp_open') }}
+                            </a>
+                        </x-alert>
+                    </div>
+                @endif
 
                 @if (! empty($devCode))
                     <div class="mt-6">

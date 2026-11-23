@@ -390,6 +390,7 @@ return [
     'track.channel' => 'قناة التحقق',
     'track.channel.email' => 'البريد الإلكتروني',
     'track.channel.phone' => 'الهاتف',
+    'track.channel.whatsapp' => 'واتساب',
     'track.otp' => 'رمز التحقق',
     'track.send_code' => 'إرسال الرمز',
     'track.verify' => 'تحقق',
@@ -402,6 +403,10 @@ return [
     'track.otp_mail_body' => 'رمز التحقق الخاص بطلبك :reference هو:',
     'track.otp_mail_footer' => 'الرمز صالح لمدة 10 دقائق فقط. إذا لم تطلب هذا الرمز، تجاهل هذه الرسالة.',
     'track.otp_mail_failed' => 'تعذّر إرسال الرمز عبر البريد الإلكتروني. حاول لاحقاً أو تواصل مع الدعم.',
+    'track.otp_whatsapp_body' => 'رمز التحقق الخاص بطلبك :reference هو :code. الرمز صالح 10 دقائق.',
+    'track.otp_whatsapp_failed' => 'تعذّر إرسال الرمز عبر واتساب. حاول لاحقاً أو تواصل مع الدعم.',
+    'track.otp_whatsapp_link_notice' => 'وضع تجريبي: اضغط الزر لفتح واتساب برسالة جاهزة تحتوي على الرمز ثم أرسلها.',
+    'track.otp_whatsapp_open' => 'فتح واتساب وإرسال الرمز',
 
     // Authentication
     'auth.login.title' => 'مرحبًا بعودتك',

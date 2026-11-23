@@ -390,6 +390,7 @@ return [
     'track.channel' => 'Verification channel',
     'track.channel.email' => 'Email',
     'track.channel.phone' => 'Phone',
+    'track.channel.whatsapp' => 'WhatsApp',
     'track.otp' => 'Verification code',
     'track.send_code' => 'Send code',
     'track.verify' => 'Verify',
@@ -402,6 +403,10 @@ return [
     'track.otp_mail_body' => 'The verification code for your request :reference is:',
     'track.otp_mail_footer' => 'This code expires in 10 minutes. If you did not request it, ignore this message.',
     'track.otp_mail_failed' => 'We could not send the code by email. Please try again later or contact support.',
+    'track.otp_whatsapp_body' => 'Your verification code for request :reference is :code. It expires in 10 minutes.',
+    'track.otp_whatsapp_failed' => 'We could not send the code via WhatsApp. Please try again later or contact support.',
+    'track.otp_whatsapp_link_notice' => 'Demo mode: tap the button to open WhatsApp with a ready message containing the code, then send it.',
+    'track.otp_whatsapp_open' => 'Open WhatsApp and send the code',
 
     // Authentication
     'auth.login.title' => 'Welcome back',
