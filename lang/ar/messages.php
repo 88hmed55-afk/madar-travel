@@ -397,6 +397,11 @@ return [
     'track.limited_notice' => 'تُعرض حالة مختصرة فقط هنا. سجّل الدخول للاطلاع على التفاصيل الكاملة.',
     'track.not_found' => 'لم نتمكن من العثور على طلب بهذه البيانات.',
     'track.code_invalid' => 'رمز التحقق غير صالح أو منتهي.',
+    'track.otp_mail_subject' => 'رمز تحقق طلبك في مدار',
+    'track.otp_mail_greeting' => 'مرحباً بك في مدار',
+    'track.otp_mail_body' => 'رمز التحقق الخاص بطلبك :reference هو:',
+    'track.otp_mail_footer' => 'الرمز صالح لمدة 10 دقائق فقط. إذا لم تطلب هذا الرمز، تجاهل هذه الرسالة.',
+    'track.otp_mail_failed' => 'تعذّر إرسال الرمز عبر البريد الإلكتروني. حاول لاحقاً أو تواصل مع الدعم.',
 
     // Authentication
     'auth.login.title' => 'مرحبًا بعودتك',

@@ -397,6 +397,11 @@ return [
     'track.limited_notice' => 'Only limited status information is shown here. Sign in for full details.',
     'track.not_found' => 'We could not find a request with those details.',
     'track.code_invalid' => 'The verification code is invalid or has expired.',
+    'track.otp_mail_subject' => 'Your MADAR request verification code',
+    'track.otp_mail_greeting' => 'Welcome to MADAR',
+    'track.otp_mail_body' => 'The verification code for your request :reference is:',
+    'track.otp_mail_footer' => 'This code expires in 10 minutes. If you did not request it, ignore this message.',
+    'track.otp_mail_failed' => 'We could not send the code by email. Please try again later or contact support.',
 
     // Authentication
     'auth.login.title' => 'Welcome back',

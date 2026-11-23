@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Mail\TrackingOtpMail;
 use App\Models\BookingRequest;
 use App\Models\OtpCode;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 
 final class TrackController extends Controller
@@ -47,7 +50,15 @@ final class TrackController extends Controller
         }
 
         $code = (string) random_int(100000, 999999);
-        OtpCode::create([
+
+        // Only the newest code for a destination should remain valid.
+        OtpCode::where('purpose', 'track')
+            ->where('channel', $data['channel'])
+            ->where('destination', $destination)
+            ->whereNull('used_at')
+            ->update(['used_at' => now()]);
+
+        $otp = OtpCode::create([
             'channel' => $data['channel'],
             'destination' => $destination,
             'purpose' => 'track',
@@ -57,12 +68,31 @@ final class TrackController extends Controller
 
         $request->session()->put('madar.otp_channel.'.$bookingRequest->public_reference, $data['channel']);
 
-        // No SMS/email credentials are configured by default. Never log the code.
+        $delivery = $data['channel'] === 'phone' ? 'provider_not_configured' : 'sent';
+        if ($data['channel'] === 'email') {
+            try {
+                Mail::to($destination)->send(
+                    new TrackingOtpMail($code, $bookingRequest->public_reference, app()->getLocale())
+                );
+            } catch (\Throwable $e) {
+                report($e);
+                $delivery = 'failed';
+                $otp->delete();
+            }
+        }
+
+        // Never write the plaintext code to the log.
         Log::info('MADAR tracking OTP dispatched', [
             'reference' => $bookingRequest->public_reference,
             'channel' => $data['channel'],
+            'delivery' => $delivery,
             'correlation' => madar_correlation(),
         ]);
+
+        if ($delivery === 'failed') {
+            return back()->with('error', __('messages.track.otp_mail_failed'))
+                ->with('reference', strtoupper($data['reference']));
+        }
 
         return back()->with('success', __('messages.otp_sent_if_found'))
             ->with('reference', strtoupper($data['reference']))
@@ -94,14 +124,14 @@ final class TrackController extends Controller
         );
         $destination = $channel === 'phone' ? ($snapshot['phone'] ?? null) : ($snapshot['email'] ?? null);
 
-        $otp = OtpCode::where('purpose', 'track')
+        $otp = DB::transaction(fn () => OtpCode::where('purpose', 'track')
             ->where('channel', $channel)
             ->where('destination', $destination)
             ->whereNull('used_at')
             ->where('expires_at', '>', now())
             ->latest('id')
             ->lockForUpdate()
-            ->first();
+            ->first());
 
         if (! $otp) {
             return back()->with('error', __('messages.invalid_otp'));
@@ -128,6 +158,8 @@ final class TrackController extends Controller
 
     public function show(Request $request, string $reference)
     {
+        $reference = strtoupper($reference);
+
         abort_unless($request->session()->has('madar.tracked.'.$reference), 403, __('messages.forbidden'));
 
         $bookingRequest = BookingRequest::with(['booking'])
