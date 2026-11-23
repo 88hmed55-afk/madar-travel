@@ -49,7 +49,7 @@
     </div>
 
     {{-- Main Luxury Navigation Bar --}}
-    <div class="container-madar flex h-[80px] items-center justify-between gap-2 xl:gap-4">
+    <div class="container-madar flex h-[80px] items-center justify-between gap-3 xl:gap-4">
         {{-- Brand / Logo --}}
         <a href="{{ \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/') }}"
            class="group flex shrink-0 items-center gap-3"
@@ -62,7 +62,7 @@
         </a>
 
         {{-- Desktop Navigation (Spacious, Elegant, Technical with Micro-Badges) --}}
-        <nav class="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="{{ __('messages.nav.menu') }}">
+        <nav class="hidden min-w-0 items-center gap-1 lg:flex xl:gap-1.5" aria-label="{{ __('messages.nav.menu') }}">
             <x-nav-link route="home" :label="__('messages.nav.home')" pattern="home" />
 
             <div class="relative group/nav">
@@ -99,7 +99,7 @@
         </nav>
 
         {{-- Controls & Actions Cluster: never let long English labels push it off screen --}}
-        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-2.5">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {{-- Language Selector Dropdown --}}
             <div class="relative hidden sm:block" x-on:click.outside="languageOpen = false">
                 <button type="button" class="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--surface)] px-2.5 text-xs font-bold text-[var(--text-heading)] transition-all hover:border-[var(--accent-gold)] hover:shadow-sm cursor-pointer"
@@ -151,7 +151,7 @@
             </div>
 
             {{-- High-Tech Segmented Theme Switcher Dock --}}
-            <div class="hidden items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm xl:flex" x-data="madarTheme">
+            <div class="hidden items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface)] p-0.5 shadow-sm 2xl:flex" x-data="madarTheme">
                 <button type="button"
                         x-on:click="setMode('dark')"
                         class="flex size-7 items-center justify-center rounded-lg transition-all cursor-pointer"
