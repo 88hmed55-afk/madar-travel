@@ -609,7 +609,7 @@ html[data-theme='dark'] {
     }
 
     .nav-link {
-        @apply relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-1.5 xl:py-2 text-xs xl:text-[13px] font-bold transition-all duration-200;
+        @apply relative inline-flex items-center gap-1 px-2 xl:px-2.5 py-1.5 xl:py-2 text-xs xl:text-[13px] font-bold transition-all duration-200 whitespace-nowrap;
         color: var(--text-muted);
         border-radius: var(--radius-sm);
     }
